@@ -1,0 +1,219 @@
+{
+  "ESSAYS": [
+    {
+      "id": "infinite-games",
+      "featured": true,
+      "year": "2025",
+      "tag": {
+        "zh": "思想随笔 · 哲学",
+        "en": "Philosophy",
+        "fr": "Philosophie"
+      },
+      "title": {
+        "zh": "有限与无限的游戏：能源转型的真正尺度",
+        "en": "Finite and Infinite Games in Energy Transition",
+        "fr": "Jeux finis et infinis dans la transition énergétique"
+      },
+      "excerpt": {
+        "zh": "专利布局、市场份额与季度考核是有明确边界的有限游戏；而推动全球能源脱碳、维系欧亚之间的信任与科学合作，则是一场没有终点的无限游戏。",
+        "en": "Patents and quarterly targets are finite games. Decarbonizing infrastructure and sustaining trust between Europe and Asia is an infinite game.",
+        "fr": "Brevets et parts de marché sont des jeux finis. Décarboner l’économie et maintenir la confiance entre Europe et Asie est un jeu infini."
+      },
+      "body": {
+        "zh": [
+          "假如有一天，我开着一辆在德国租的电动车去法国，到了充电站，插上枪，刷卡，充完电就走。回来以后，有人问我这趟旅行怎么样，我大概会讲讲沿途的风景，压根想不起来在哪里充过电。",
+          "我在联合国欧洲经济委员会参与的工作，有一部分恰恰是希望人们忘掉这件事。",
+          "研究充电支付和定价，绕不开一些琐碎的问题。插枪之前，我能不能知道这一度电多少钱？没有当地运营商的会员卡，能不能付钱？账单上多出来的几欧元，是停车费，还是充完电以后占着车位的费用？",
+          "以前在实验室，我很喜欢有终点的事情。两组数据放在一起，哪种材料表现更好，差多少，误差有多大。论文被接收的那天，也确实值得庆祝。",
+          "读詹姆斯·卡斯的《有限与无限的游戏》时，我一直在想，充电站的那笔账，究竟算哪一种游戏？",
+          "一笔交易当然有终点。可等这辆车换了主人，运营商换了计费方式，甚至当初设计支付系统的公司已经不在了，下一位路过这里的司机，手里那张卡还能不能用？",
+          "要我说，能源转型最难把握的尺度，恐怕是时间。我们习惯在项目验收那天拍一张合影，却很少在十年后，回到同一个地方再拍一张。",
+          "我倒很想看看第二张照片。最好，画面里只有一辆再普通不过的车，司机站在旁边，正低头琢磨午饭吃什么。"
+        ],
+        "en": [
+          "Suppose I rented an electric car in Germany and drove to France. At a charging station I plugged in, tapped my card, charged and left. Back home, I’d probably tell you about the scenery. I doubt I’d remember where I charged.",
+          "Part of my work at the UN Economic Commission for Europe is about making that stop forgettable.",
+          "Charging and pricing come down to small questions. Can I see the price per kilowatt-hour before I plug in? Can I pay without joining the local network? Are those extra euros for parking, or for staying in the bay after the battery was full?",
+          "In the lab I liked things with a finish line. Put two sets of data side by side. Which material performed better? By how much? With what uncertainty? The day a paper was accepted was worth celebrating, too.",
+          "Reading James P. Carse’s Finite and Infinite Games, I kept wondering which game I was playing at the charger.",
+          "A transaction has an end. But suppose the car changes hands, the operator revises its tariffs and the company that built the payment system has gone out of business. Will the next driver’s card still work?",
+          "Of all the scales involved in the energy transition, I find time the hardest to grasp. We take a group photograph when a project is signed off. We rarely go back ten years later to take another.",
+          "I’d love to see that second photograph. Ideally, just an ordinary car and a driver looking down at a menu, wondering what to have for lunch."
+        ],
+        "fr": [
+          "Imaginons que je loue une voiture électrique en Allemagne pour aller en France. À une borne, je branche la voiture, je passe ma carte, je recharge et je repars. Au retour, je raconterai sans doute les paysages. Je serais bien incapable de dire où j’ai rechargé.",
+          "Une partie de mon travail à la Commission économique des Nations Unies pour l’Europe consiste justement à rendre cet arrêt oubliable.",
+          "La tarification et le paiement soulèvent des questions toutes simples. Avant de me brancher, puis-je connaître le prix du kilowattheure ? Puis-je payer sans être abonné au réseau local ? Ces quelques euros en plus, est-ce le stationnement ou le temps passé sur la place une fois la batterie pleine ?",
+          "Au laboratoire, j’aimais les choses qui avaient une fin. Deux séries de mesures côte à côte. Quel matériau se comporte le mieux ? De combien ? Avec quelle incertitude ? L’acceptation d’un article méritait aussi de se fêter.",
+          "En lisant Jeux finis et infinis de James P. Carse, je me demandais à quel jeu je jouais devant la borne.",
+          "Une transaction a bien une fin. Mais quand la voiture aura changé de propriétaire, que l’opérateur aura revu ses tarifs et que le concepteur du système de paiement aura disparu, la carte du prochain automobiliste fonctionnera-t-elle encore ?",
+          "De toutes les échelles de la transition énergétique, le temps me paraît la plus difficile à saisir. À la clôture d’un projet, on prend une photo de groupe. On revient rarement dix ans après en prendre une autre.",
+          "J’aimerais voir cette deuxième photo. Une voiture tout à fait ordinaire suffirait, avec à côté un conducteur qui se demande ce qu’il va manger à midi."
+        ]
+      },
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"><circle cx=\"38\" cy=\"50\" r=\"24\"/><circle cx=\"62\" cy=\"50\" r=\"24\" stroke-dasharray=\"3 3\"/><circle cx=\"50\" cy=\"50\" r=\"3\" fill=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "xiangqi-strategy",
+      "year": "2024",
+      "tag": {
+        "zh": "博弈札记 · 战略",
+        "en": "NOTES · STRATEGY",
+        "fr": "NOTES · STRATÉGIE"
+      },
+      "title": {
+        "zh": "象棋、过河架桥与战略权衡",
+        "en": "Xiangqi, Tempo, and Strategic Trade-Offs",
+        "fr": "Xiangqi, tempo et arbitrages stratégiques"
+      },
+      "excerpt": {
+        "zh": "不同于单纯的子力堆砌，中国象棋更奖励先手、通畅的线路，以及为了过河架桥而主动取舍的决断。前沿技术转化为商业与政策路径遵循同样的逻辑。",
+        "en": "Xiangqi rewards tempo, open files, and disciplined sacrifice to bridge the river—the same grammar behind translating deep tech into strategy.",
+        "fr": "Le Xiangqi récompense le tempo et les sacrifices mesurés pour traverser la rivière — la même grammaire que la stratégie industrielle."
+      },
+      "body": {
+        "zh": [
+          "中国象棋里，有一个动作我觉得很有意思：兵过了河，忽然可以横着走了。",
+          "过河以前，面前要是堵着一枚己方的棋子，这个兵就只好等着。过了河，哪怕前面还是走不通，往旁边挪一步，可能就护住了一匹马，或者给身后的车让出一条直线。",
+          "当然，它再也退不回去了。",
+          "在牛津能源研究所比较中欧氢能产业的时候，我常常想到这个只能往前走的兵。比如，要让氢能重卡跑起来，究竟该先买车，还是先建加氢站？",
+          "站长想先看车队的采购合同。车队想先知道沿途哪里能加氢，多少钱一公斤。双方的算盘都没打错，棋盘上却一连几个月没有动静。",
+          "不妨换个走法。先把地图缩小到一座港口和附近的物流园。每天有多少辆车往返？在哪儿交班？能不能把加氢安排在司机原本就要停车的那段时间里？如果车队愿意承诺每天最低的用氢量，站长愿意给出多长时间的保价？",
+          "我把这几行字写下来，才发觉题目里的“架桥”有点奇怪。象棋里的兵，过河根本不需要桥。真要架桥的，是坐在谈判桌两边、谁也不愿意先承担风险的人。",
+          "复盘时，我最想问的也就换了一个问题。假如我是那个先落子的人，我这一步走完，对方是不是终于有了一步愿意走的棋？"
+        ],
+        "en": [
+          "There’s a move in Chinese chess that I find delightful. A soldier crosses the river and suddenly it can move sideways.",
+          "Before the crossing, a friendly piece in front leaves it stuck. On the far bank, even if the way ahead is blocked, one step sideways might protect a horse or clear a file for the chariot behind it.",
+          "It can never go back, of course.",
+          "While comparing hydrogen industries in China and Europe at the Oxford Institute for Energy Studies, I often thought of that soldier. To get hydrogen trucks on the road, do you buy the trucks first or build the station?",
+          "The station operator wants to see a fleet purchase agreement. The fleet manager wants to know where to refuel and what a kilogram will cost. Both sets of numbers make sense. The board can sit untouched for months.",
+          "Try a different move. Narrow the map to a port and a nearby logistics park. How many trucks make the round trip each day? Where do drivers change shifts? Could they refuel during a stop they already make? If the fleet commits to a minimum daily volume, how long will the operator guarantee a price?",
+          "Writing this down, I realise there’s something odd about the bridge in my Chinese title. A soldier in xiangqi needs no bridge to cross the river. The people who need one are across the negotiating table from each other, neither willing to take the first risk.",
+          "When I replay the game, I find myself asking a different question. If I go first, will my move finally give the other player a move they want to make?"
+        ],
+        "fr": [
+          "Un détail du xiangqi, les échecs chinois, me plaît beaucoup. Un soldat traverse la rivière et, soudain, il peut se déplacer de côté.",
+          "Avant la traversée, une pièce de son camp devant lui suffit à le bloquer. Sur l’autre rive, même si la voie reste bouchée, un pas de côté peut protéger un cheval ou dégager une colonne pour le char derrière lui.",
+          "Bien sûr, il ne pourra jamais revenir en arrière.",
+          "À l’Oxford Institute for Energy Studies, en comparant les filières chinoise et européenne de l’hydrogène, je pensais souvent à ce soldat. Pour faire rouler des poids lourds à hydrogène, faut-il d’abord acheter les camions ou construire la station ?",
+          "L’exploitant de la station veut voir le bon de commande des camions. Le gestionnaire de flotte veut savoir où faire le plein et à quel prix au kilo. Chacun a bien fait ses calculs. Pourtant, des mois peuvent passer sans qu’une pièce bouge.",
+          "Essayons un autre coup. Resserrez la carte autour d’un port et d’une plateforme logistique voisine. Combien de camions font la navette chaque jour ? Où les chauffeurs se relaient-ils ? Pourrait-on faire le plein pendant un arrêt déjà prévu ? Si la flotte garantit un volume quotidien minimal, pour combien de temps la station garantira-t-elle un prix ?",
+          "En écrivant ces lignes, je souris au pont évoqué dans mon titre chinois. Au xiangqi, le soldat traverse la rivière sans pont. Ceux qui en ont besoin se font face à la table des négociations. Aucun ne veut prendre le premier risque.",
+          "En rejouant la partie, je me pose une autre question. Si je joue en premier, mon coup donnera-t-il enfin à l’autre un coup qu’il aura envie de jouer ?"
+        ]
+      },
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\"/><line x1=\"38\" y1=\"14\" x2=\"38\" y2=\"86\"/><line x1=\"62\" y1=\"14\" x2=\"62\" y2=\"86\"/><line x1=\"14\" y1=\"38\" x2=\"86\" y2=\"38\"/><line x1=\"14\" y1=\"62\" x2=\"86\" y2=\"62\"/><circle cx=\"62\" cy=\"38\" r=\"3.5\" fill=\"currentColor\"/></svg>"
+    },
+    {
+      "id": "lithium-hydrogen",
+      "year": "2022",
+      "tag": {"zh":"汇银资本 · 投资","en":"Huiyin Capital · Investment","fr":"Huiyin Capital · Investissement"},
+      "title": {"zh":"新能源太极图：锂电 vs 氢能，谁可摘得碳中和王冠？","en":"Lithium batteries vs. hydrogen: which will lead the race to carbon neutrality?","fr":"Batteries au lithium ou hydrogène : quelle voie vers la neutralité carbone ?"},
+      "url": "https://mp.weixin.qq.com/s/d3ittBYgANRRPPvhV20aCw"
+    },
+    {
+      "id": "leaving-the-lab",
+      "featured": true,
+      "month": "12",
+      "excerpt": {"zh":"要是想知道电堆里有没有积水，总不能把一辆重卡开进同步辐射光源。把手里最好用的仪器拿走，再试一次。","en":"You can hardly drive a truck into a synchrotron to check for water in its stack. Take away your best instrument and try again.","fr":"Difficile de faire entrer un camion dans un synchrotron. Et si je me passais de mon meilleur instrument ?"},
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M37 15h26m-21 0v27L16 81q-3 6 5 6h58q8 0 5-6L58 42V15M31 59h38M42 25h8m-8 7h5\"/><path d=\"M25 78l7-10 8 10 10-13 9 13 8-10 8 10\" opacity=\".45\"/><path class=\"beam\" d=\"M8 54h84\" stroke=\"var(--brand-orange)\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"54\" r=\"3\" fill=\"currentColor\"/></svg>",
+      "year": "2026",
+      "tag": {
+        "zh": "思想随笔 · 经历",
+        "en": "Journey",
+        "fr": "Parcours"
+      },
+      "title": {
+        "zh": "博士毕业之后，我为什么离开实验室",
+        "en": "Why I left the lab after my PhD",
+        "fr": "Pourquoi j’ai quitté le laboratoire après ma thèse"
+      },
+      "body": {
+        "zh": [
+          "如果把一张燃料电池的断层图放在我面前，我大概还是会先找水。",
+          "在瑞士光源做实验时，我和同事把一小片碳纸放大，逐帧看水从哪里冒出来，沿着哪条孔道走，又在哪里停下。把温度从 40 °C 调到 80 °C，再看一次。同一片碳纸，足够让人看上好几年。",
+          "所以，2021 年在苏黎世联邦理工大学拿到博士学位以后，为什么要离开实验室？",
+          "说来有点矛盾。让我想往外走的，恰恰是博士期间最喜欢的一部分工作：把我们在瑞士光源做的成像方法带到丰田。",
+          "写论文时，读者看到的是我挑出来的几帧图。把方法交到另一组工程师手上，我得反过来想：如果明天我不在场，他们能不能再做一遍？做完以后，凭这几帧图，能决定下一版电池该改哪里吗？",
+          "后来在科德宝做燃料电池研发，我又遇到了那滴水。只是这一次，要是想知道电堆里有没有积水，总不能把一辆重卡开进同步辐射光源。能不能从电池自身的电信号里听出一点端倪？",
+          "我喜欢这个问题。它给了我一道在实验室里很少主动给自己出的难题：把手里最好用的仪器拿走，再试一次。",
+          "如今在法兰克福，我关心一辆氢能重卡能少用多少铂，也关心几年以后，这些铂会回到谁的手里。偶尔我会想，要是当年一直留在实验室，我会把那滴水看得多清楚。",
+          "我还是挺想知道的。"
+        ],
+        "en": [
+          "Show me a tomogram of a fuel cell and I’ll probably still look for the water first.",
+          "At the Swiss Light Source we watched water emerge in a small piece of carbon paper, frame by frame. Which pore did it follow? Where did it stop? We raised the temperature from 40 °C to 80 °C and looked again. You could spend years looking at the same piece of paper.",
+          "So why leave the lab after finishing my doctorate at ETH Zurich in 2021?",
+          "Oddly enough, it was one of my favourite parts of the PhD that drew me outside: taking our imaging method from the Swiss Light Source to Toyota.",
+          "In a paper, readers see the frames I choose. Handing the method to another team made me work backwards. Could they repeat the experiment tomorrow without me? Would those frames tell them what to change in the next cell?",
+          "Later, working on fuel cells at Freudenberg, I met that drop again. You can hardly drive a truck into a synchrotron to check for water in its stack. Could the cell’s electrical signals give it away?",
+          "I liked the constraint. Take away your best instrument and try again.",
+          "These days in Frankfurt I wonder how much platinum we can spare in a hydrogen truck, and whose hands it will pass through years later. Sometimes I wonder how clearly I’d see that drop by now if I’d stayed in the lab.",
+          "I’d still quite like to know."
+        ],
+        "fr": [
+          "Devant une coupe tomographique de pile à combustible, je chercherais sans doute encore l’eau en premier.",
+          "À la Source de Lumière Suisse, nous suivions l’eau dans un petit morceau de papier carbone, image par image. Par quel pore passait-elle ? Où s’arrêtait-elle ? On passait de 40 °C à 80 °C et on regardait à nouveau. De quoi passer des années sur le même bout de papier.",
+          "Alors pourquoi quitter le laboratoire après mon doctorat à l’ETH Zurich en 2021 ?",
+          "Curieusement, c’est un de mes moments préférés de la thèse qui m’a donné envie de partir : le transfert de notre méthode d’imagerie chez Toyota.",
+          "Dans un article, le lecteur voit les images que je choisis. En confiant la méthode à d’autres ingénieurs, j’ai dû inverser le raisonnement. Pourraient-ils reproduire l’expérience demain sans moi ? Ces images leur diraient-elles quoi modifier sur la prochaine cellule ?",
+          "Chez Freudenberg, j’ai retrouvé cette goutte. Difficile de faire entrer un poids lourd dans un synchrotron pour vérifier si l’eau s’accumule dans la pile. Les signaux électriques de la pile pourraient-ils la trahir ?",
+          "Cette contrainte me plaisait. Retirer le meilleur instrument dont je disposais, puis recommencer.",
+          "À Francfort, je me demande aujourd’hui combien de platine on peut économiser par camion et entre quelles mains il passera dans quelques années. Parfois je me demande avec quelle précision je verrais cette goutte si j’étais resté au laboratoire.",
+          "J’aimerais bien le savoir."
+        ]
+      }
+    },
+    {
+      "id": "light-and-photography",
+      "featured": true,
+      "month": "12",
+      "excerpt": {"zh":"做断层成像时，我总希望保留尽可能多的信息。轮到自己拍照，最费时间的却常常是决定哪些东西不要。","en":"In tomography I wanted to keep as much information as possible. With a camera I spend ages deciding what to leave out.","fr":"En tomographie, je voulais conserver le plus d’informations possible. Avec mon appareil, je passe un temps fou à décider quoi éliminer."},
+      "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"41\"/><circle cx=\"50\" cy=\"50\" r=\"36\"/><g transform=\"rotate(0 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(60 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(120 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(180 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(240 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(300 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><circle cx=\"50\" cy=\"50\" r=\"3.5\" fill=\"var(--brand-orange)\" stroke=\"none\"/></svg>",
+      "year": "2026",
+      "tag": {
+        "zh": "思想随笔 · 摄影",
+        "en": "Photography",
+        "fr": "Photographie"
+      },
+      "title": {
+        "zh": "光与摄影：另一种观察世界的实验",
+        "en": "Light and photography: another experiment in seeing",
+        "fr": "Lumière et photographie : une autre expérience du regard"
+      },
+      "body": {
+        "zh": [
+          "我在瑞士用过一台很大的「相机」。大到每次想拍几张照片，都得先申请机时。",
+          "那是瑞士光源。拍的是燃料电池，光是 X 射线。为了看清两帧之间水的位置变了多少，最好让光源、样品和探测器都安分一点。否则，怎么知道动的是水，还是相机？",
+          "到了街上，我倒希望光变一变。",
+          "比如在法兰克福，站在美因河边，隔着河看对岸的玻璃楼。太阳还高的时候，你看得见楼的轮廓。再晚一点，玻璃上会浮出另一座楼。等里面亮了灯，反光淡下去，一层一层的办公室露出来，有时还能看见一个人。",
+          "我喜欢想象把这三张照片并排放在桌上。第一张可以认出法兰克福，第二张很难说拍的是哪座楼，第三张我可能只想裁出那一扇窗。",
+          "做断层成像时，我总希望保留尽可能多的信息。轮到自己拍照，最费时间的却常常是决定哪些东西不要。往左挪半步，把路牌让出去。再往右挪回来一点，因为忽然觉得那块路牌上的德语，过几年也许会比天际线更让我想起这里。",
+          "在不同的国家住过之后，我对一张照片好不好的判断也有些动摇。刚到一座城市时，我想拍下它和别的地方有多不一样。等到快离开的时候，我想拍的可能只是每天回家都会经过的那个路口。",
+          "如果只能留一张，我会选哪一张？"
+        ],
+        "en": [
+          "In Switzerland I used a very large camera. So large that I had to apply for beamtime before I could take pictures.",
+          "It was the Swiss Light Source. The subject was a fuel cell and the light was X-rays. To see how far water had moved between frames, we wanted the source, sample and detector to behave. Otherwise, had the water moved or had the camera?",
+          "Out on the street I find myself hoping the light will change.",
+          "Stand by the Main in Frankfurt and look across at a glass tower. In the afternoon you can trace its outline. A little later, another building appears in the glass. As the lights come on inside, the reflection fades. Offices appear floor by floor. Sometimes you can make out a person.",
+          "I like to imagine laying those three prints on a table. In the first you recognise Frankfurt. In the second it’s hard to tell which building I photographed. In the third I might crop everything but that one window.",
+          "In tomography I wanted to keep as much information as possible. With a camera I spend ages deciding what to leave out. Half a step left to lose a street sign. A little back to the right, because in a few years the German on that sign might bring me back here more vividly than the skyline.",
+          "Living in different countries has unsettled my idea of a good photograph. When I arrive in a city I want to capture what makes it unlike anywhere else. By the time I leave I may just want a picture of the crossing I walk past on my way home.",
+          "If I could keep only one, which would it be?"
+        ],
+        "fr": [
+          "En Suisse, j’ai utilisé un très grand appareil photo. Si grand qu’il fallait demander du temps de faisceau pour prendre quelques clichés.",
+          "C’était la Source de Lumière Suisse. Le sujet : une pile à combustible. La lumière : des rayons X. Pour suivre l’eau entre deux images, mieux valait que la source, l’échantillon et le détecteur restent bien sages. Sinon, qui avait bougé, l’eau ou l’appareil ?",
+          "Dans la rue, j’espère au contraire que la lumière va changer.",
+          "À Francfort, depuis les rives du Main, regardez une tour de verre sur l’autre rive. Le soleil encore haut en dessine la silhouette. Un peu plus tard, un autre immeuble apparaît dans le verre. Quand les lumières s’allument à l’intérieur, le reflet s’efface. Les bureaux se dévoilent étage par étage. On distingue parfois quelqu’un.",
+          "J’imagine ces trois tirages côte à côte sur une table. Sur le premier, on reconnaît Francfort. Sur le deuxième, difficile de dire quel immeuble j’ai photographié. Sur le troisième, je ne garderais peut-être que cette fenêtre.",
+          "En tomographie, je voulais conserver le plus d’informations possible. Avec mon appareil, je passe un temps fou à décider quoi éliminer. Un demi-pas à gauche pour écarter un panneau. Un peu à droite finalement : dans quelques années, ces mots en allemand me rappelleront peut-être mieux cet endroit que les gratte-ciel.",
+          "Après avoir vécu dans plusieurs pays, je ne sais plus très bien ce qui fait une bonne photo. En arrivant dans une ville, je veux saisir ce qui la distingue des autres. Au moment du départ, j’ai parfois juste envie de photographier le carrefour que je traverse chaque soir en rentrant.",
+          "Si je ne pouvais en garder qu’une, laquelle choisirais-je ?"
+        ]
+      }
+    }
+  ]
+}

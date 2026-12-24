@@ -1,0 +1,354 @@
+/*
+ * 阿拉伯语站点专用 RTL 布局修正。
+ * 所有规则都限定在 lang="ar" 下，避免影响其他语言版本。
+ */
+
+html[lang="ar"] {
+  direction: rtl;
+}
+
+html[lang="ar"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="ar"] .header-top,
+html[lang="ar"] .site-navbar,
+html[lang="ar"] .simplified-navbar,
+html[lang="ar"] .main-nav {
+  direction: rtl;
+}
+
+/* 顶部品牌区：Logo 靠右，社交链接靠左。 */
+html[lang="ar"] .header-top > .container > .row {
+  direction: rtl;
+}
+
+html[lang="ar"] .header-top > .container > .row > .col-lg-6:first-child {
+  justify-content: flex-start;
+}
+
+html[lang="ar"] .header-top > .container > .row > .col-lg-6:nth-child(2) {
+  justify-content: flex-end !important;
+}
+
+html[lang="ar"] .header-top .site-logo img {
+  display: block;
+  max-width: min(210px, 100%);
+  object-fit: contain;
+}
+
+/* 桌面导航：品牌/菜单/语言控制形成稳定的 RTL 导航轨道。 */
+html[lang="ar"] .site-navbar .container > .d-flex {
+  position: relative;
+  direction: rtl;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+html[lang="ar"] .site-navbar .container > .d-flex > .mr-auto,
+html[lang="ar"] .site-navbar .container > .d-flex > .ml-auto {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+html[lang="ar"] .site-navbar .site-navigation {
+  direction: rtl;
+  text-align: right !important;
+}
+
+html[lang="ar"] .site-navbar .site-navigation .site-menu {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(20px, 2.2vw, 34px);
+  margin: 0 !important;
+  padding: 0 !important;
+  direction: rtl;
+  white-space: nowrap;
+}
+
+html[lang="ar"] .site-navbar .site-navigation .site-menu > li {
+  display: block;
+  margin: 0;
+}
+
+html[lang="ar"] .site-navbar .site-navigation .site-menu > li > a {
+  padding: 8px 0 !important;
+  letter-spacing: 0;
+  text-align: right !important;
+  text-transform: none;
+}
+
+html[lang="ar"] .site-navbar select,
+html[lang="ar"] .simplified-navbar select {
+  direction: rtl;
+  text-align: right !important;
+  text-align-last: right !important;
+}
+
+html[lang="ar"] .site-navbar select option,
+html[lang="ar"] .simplified-navbar select option {
+  direction: rtl;
+  text-align: right !important;
+}
+
+/* 滚动 Logo 原来使用负 left 定位，会压住导航；RTL 下改为右侧保留位。 */
+html[lang="ar"] .site-navbar #scroll-logo {
+  top: 50% !important;
+  right: 0 !important;
+  left: auto !important;
+  width: auto !important;
+  height: 46px !important;
+  transform: translateY(-50%);
+}
+
+html[lang="ar"] body.video-nav-solid .site-navbar .site-navigation,
+html[lang="ar"] .sticky-wrapper.is-sticky .site-navbar .site-navigation {
+  padding-inline-start: 64px;
+}
+
+/* 阿拉伯语首页文案放在画面右侧，并翻转遮罩的明暗方向。 */
+html[lang="ar"] body.video-hero-page .video-hero::after {
+  background:
+    linear-gradient(
+      270deg,
+      rgba(0, 25, 55, 0.72) 0%,
+      rgba(0, 25, 55, 0.48) 26%,
+      rgba(0, 25, 55, 0.16) 56%,
+      rgba(0, 25, 55, 0) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 25, 55, 0.46) 0%,
+      rgba(0, 25, 55, 0.22) 34%,
+      rgba(0, 0, 0, 0.06) 100%
+    );
+}
+
+html[lang="ar"] body.video-hero-page .video-hero__copy {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="ar"] body.video-hero-page .video-hero__divider {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+html[lang="ar"] body.video-hero-page .video-hero__actions {
+  direction: rtl;
+  justify-content: flex-start;
+}
+
+/* 首页新闻日期独立成窄列，避免英文月份紧贴阿拉伯语标题。 */
+html[lang="ar"] body.video-hero-page #home-news-section .trend-entry {
+  column-gap: 12px;
+}
+
+html[lang="ar"] body.video-hero-page #home-news-section .trend-contents {
+  min-width: 0;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* 新闻时间线：让国旗覆盖右侧节点圆点，而不是落到内容左边。 */
+html[lang="ar"] #news-timeline.timeline--rtl .timeline-item:not(.period) .timeline-info .timeline-flag,
+html[lang="ar"] #news-timeline.timeline--rtl .timeline-item:not(.period) .timeline-info > img {
+  top: 3px !important;
+  right: -5px !important;
+  left: auto !important;
+}
+
+@media (min-width: 576px) {
+  html[lang="ar"] .site-navbar .container > .d-flex > .mr-auto {
+    order: 1;
+  }
+
+  html[lang="ar"] .site-navbar .container > .d-flex > .ml-auto {
+    order: 2;
+  }
+
+  /* RTL 下用容器间距隔开右侧旗帜与语言下拉框。 */
+  html[lang="ar"] .site-navbar .container > .d-flex > .ml-auto > span {
+    gap: 8px;
+  }
+
+  html[lang="ar"] .site-navbar .desktop-language-flags,
+  html[lang="ar"] .site-navbar #languages-2 {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html[lang="ar"] .open-main-nav {
+    right: auto !important;
+    left: 16px !important;
+  }
+
+  /* 普通内页：第一行放品牌与菜单，第二行保留语言/栏目切换。 */
+  html[lang="ar"] body:not(.video-hero-page) .header-top > .container {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top > .container > .row {
+    min-height: 118px;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top > .container > .row > .col-12.col-lg-6 {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top .site-logo img {
+    width: auto !important;
+    height: 72px !important;
+    max-width: 150px;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top .social-icons-container,
+  html[lang="ar"] body:not(.video-hero-page) .header-top .social-icons-container > .top-social {
+    width: 100%;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top .social-icons-container > .top-social > .text-right {
+    display: none;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top .ml-auto.d-inline-block.d-lg-none {
+    display: flex !important;
+    direction: rtl;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    margin: 6px 0 0 !important;
+  }
+
+  html[lang="ar"] body:not(.video-hero-page) .header-top #languages,
+  html[lang="ar"] body:not(.video-hero-page) .header-top #content-list {
+    margin: 0 !important;
+  }
+
+  /* 首页首屏只保留品牌与菜单入口，去掉会与二者重叠的社交链接。 */
+  html[lang="ar"] body.video-hero-page .header-top > .container > .row > .col-12.col-lg-6:first-child {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: 14px;
+    z-index: 1150;
+    display: block !important;
+    width: auto;
+    padding: 0;
+  }
+
+  html[lang="ar"] body.video-hero-page .header-top > .container > .row > .col-12.col-lg-6:nth-child(2),
+  html[lang="ar"] body.video-hero-page .header-top .top-social {
+    display: none !important;
+  }
+
+  html[lang="ar"] body.video-hero-page .header-top .site-logo img {
+    width: auto !important;
+    height: 58px !important;
+    max-width: 142px;
+  }
+
+  /* 全屏菜单从右向左进入，菜单项保持自然的阿拉伯语对齐。 */
+  html[lang="ar"] .main-nav::before {
+    right: 0;
+    left: 0;
+    transform: translateX(100%);
+    transform-origin: right center;
+  }
+
+  html[lang="ar"] .main-nav.is-open::before {
+    transform: translateX(0);
+  }
+
+  html[lang="ar"] .main-nav ul {
+    position: relative;
+    z-index: 1;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 84px 28px 40px;
+    transform: none;
+  }
+
+  html[lang="ar"] .main-nav li {
+    width: 100%;
+    text-align: right;
+    transform: none;
+  }
+
+  html[lang="ar"] .main-nav a {
+    font-size: 1.08rem;
+  }
+
+  /* 滚动后的移动导航：Logo 在右，两个选择框在左。 */
+  html[lang="ar"] .simplified-navbar {
+    direction: rtl;
+    min-height: 72px;
+    padding: 9px 12px;
+  }
+
+  html[lang="ar"] .simplified-navbar > div {
+    position: relative;
+    min-height: 53px;
+  }
+
+  html[lang="ar"] .simplified-navbar > div > a:first-child {
+    top: 4px !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+
+  html[lang="ar"] .simplified-navbar > div > a:first-child .site-logo {
+    width: auto !important;
+    height: 48px !important;
+    max-width: 92px;
+    object-fit: contain;
+  }
+
+  html[lang="ar"] .simplified-navbar > div > div:last-child {
+    position: absolute;
+    top: 13px;
+    right: auto;
+    left: 0;
+    display: flex !important;
+    direction: rtl;
+    align-items: center;
+    gap: 5px;
+  }
+
+  html[lang="ar"] .simplified-navbar select {
+    max-width: 112px;
+    margin: 0 !important;
+    font-size: 12px !important;
+  }
+
+  html[lang="ar"] body.video-hero-page .video-hero__copy {
+    right: 20px;
+    left: 20px;
+    max-width: none;
+  }
+
+  html[lang="ar"] body.video-hero-page .video-hero__title {
+    font-size: clamp(31px, 9.4vw, 40px);
+    line-height: 1.2;
+  }
+
+  html[lang="ar"] body.video-hero-page .video-hero__actions {
+    gap: 10px;
+  }
+
+  html[lang="ar"] body.video-hero-page .video-hero__button {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}

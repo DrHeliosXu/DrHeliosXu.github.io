@@ -1,30 +1,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="js/site-debug.js"></script>
-  <meta charset="utf-8">
-  <title>Dr. Hong Xu | Clean Energy</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <script defer src="js/responsive_media_loader.js"></script>
-  <script defer src="js/language-entry.js?v=20260715-force-ip-refresh"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Xu | Energy materials and industrial strategy</title>
+  <script>
+    // 分享链接可指定语言；普通访问只看浏览器首选语言，不读取定位或旧缓存。
+    (() => {
+      const requested = new URLSearchParams(location.search).get('lang');
+      const preferred = (navigator.language || 'en').toLowerCase().split('-');
+      const tags = {en:'en', fr:'fr', zh:'zh-Hans', tw:'zh-Hant'};
+      let locale = 'en';
+      if (preferred[0] === 'fr') locale = 'fr';
+      if (preferred[0] === 'zh') {
+        const [, variant] = preferred;
+        locale = ['hant','tw','hk','mo'].includes(variant) ? 'tw' : 'zh';
+      }
+      if (Object.hasOwn(tags, requested)) locale = requested;
+      document.documentElement.dataset.locale = locale;
+      document.documentElement.lang = tags[locale];
+      if (locale === 'zh' || locale === 'tw') {
+        const font = document.createElement('link');
+        font.rel = 'preload';
+        font.as = 'font';
+        font.type = 'font/woff2';
+        font.crossOrigin = 'anonymous';
+        font.href = './assets/title-' + (locale === 'zh' ? 'cn' : 'tw') + '.woff2?v=2';
+        document.head.append(font);
+      }
+    })();
 
-  <!-- seo:managed:start -->
-  <meta name="description" content="Multilingual entry page for the academic website of Dr. Hong Xu.">
-  <link rel="canonical" href="https://dr.h-xu.com/">
-  <link rel="alternate" hreflang="zh-CN" href="https://dr.h-xu.com/cn.html">
-  <link rel="alternate" hreflang="en" href="https://dr.h-xu.com/en.html">
-  <link rel="alternate" hreflang="de" href="https://dr.h-xu.com/de.html">
-  <link rel="alternate" hreflang="es" href="https://dr.h-xu.com/es.html">
-  <link rel="alternate" hreflang="fr" href="https://dr.h-xu.com/fr.html">
-  <link rel="alternate" hreflang="it" href="https://dr.h-xu.com/it.html">
-  <link rel="alternate" hreflang="ja" href="https://dr.h-xu.com/jp.html">
-  <link rel="alternate" hreflang="ko" href="https://dr.h-xu.com/kr.html">
-  <link rel="alternate" hreflang="ru" href="https://dr.h-xu.com/ru.html">
-  <link rel="alternate" hreflang="th" href="https://dr.h-xu.com/th.html">
-  <link rel="alternate" hreflang="ar" href="https://dr.h-xu.com/ar.html">
-  <link rel="alternate" hreflang="vi" href="https://dr.h-xu.com/vi.html">
-  <link rel="alternate" hreflang="x-default" href="https://dr.h-xu.com/index.html">
-  <!-- seo:managed:end -->
+    // 默认浅色，仅在访客手动选择后使用深色。
+    (() => {
+      let choice;
+      try { choice = localStorage.getItem('pb:theme'); } catch {}
+      const theme = choice === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="stylesheet" href="./style.css?v=topics133">
+  <link rel="stylesheet" href="./hero.css?v=reading109">
+  <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+  <link rel="modulepreload" href="./js/hero.js?v=tour2">
+  <link rel="modulepreload" href="./js/main.js?v=elements133">
+  <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
+  <link rel="preload" as="fetch" href="./data/interface.json" crossorigin>
+
 </head>
-<body></body>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Hong Xu Home">
+          <img class="brand-seal" src="./assets/logo.png" width="34" height="38" alt="">
+          <div class="brand-label">
+            <span><span class="brand-zh">徐泓 · </span>Dr. Hong Xu</span>
+          </div>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <a href="#about"><span class="nav-sym">H</span><span data-i18n="nav_about">About</span></a>
+          <a href="#scale"><span class="nav-sym">Sc</span><span data-i18n="nav_scale">Scale</span></a>
+          <a href="#atlas"><span class="nav-sym">At</span><span data-i18n="nav_atlas">Atlas</span></a>
+          <a href="#game"><span class="nav-sym">Ga</span><span data-i18n="nav_game">Gambit</span></a>
+          <a href="#publications"><span class="nav-sym">Co</span><span data-i18n="nav_works">Contributions</span></a>
+          <a href="#essays"><span class="nav-sym">Es</span><span data-i18n="nav_essays">Essays</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="lang-btn" id="themeBtn" aria-label="Switch theme">
+            <span class="theme-moon" aria-hidden="true"></span>
+            <span class="theme-sun" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lang-btn" id="siteSearchBtn" aria-haspopup="dialog" aria-controls="siteSearch" aria-label="Search this site">
+            <!-- Lucide Search, ISC -->
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g id="searchGlyph"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></g></svg>
+          </button>
+          <div class="lang-wrap" id="langWrap">
+            <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="flag-ico" id="langCurrentFlag"></span>
+              <span id="langCurrentLabel">English</span>
+              <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5L6 8l3.5-3.5" />
+              </svg>
+            </button>
+            <div class="lang-menu" id="langMenu" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-mobile-strip">
+        <div class="nav-mobile-inner"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero-dark" id="heroSection">
+      <div id="stage" class="container">
+        <div class="hero-identity">
+            <h1 class="hero-title"><span data-i18n="hero_title">Dr. Hong Xu</span><span data-i18n="hero_name_alt">徐泓</span></h1>
+            <p class="hero-degree" data-i18n="hero_degree">PhD in Renewable Energy · ETH Zürich</p>
+        </div>
+        <div class="scene-space">
+          <div class="scene-art">
+            <div id="starfield"></div>
+            <img id="scenePoster" alt="">
+            <canvas id="view" aria-label="A Droplet of Water"></canvas>
+            <svg id="annotations" viewBox="575 0 1064 828" fill="none" aria-hidden="true"></svg>
+            <span id="phase"></span>
+            <span id="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></span>
+            <span id="loading" hidden></span>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="scene-value"><span>10<sup id="power">−6</sup> <small>m</small></span><span id="measure"></span></div>
+          <div class="scene-heading"><h2 id="sceneTitle">A Droplet of Water</h2></div>
+          <p class="scene-summary"><strong id="topic"></strong><span id="sceneText"></span></p>
+        </div>
+        <div class="scene-actions">
+          <a id="sceneLink" href="#about"><span></span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a>
+        </div>
+        <div class="scene-controls">
+          <button id="figureNotes" type="button"></button>
+          <button id="marks" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button id="play" type="button"></button>
+          <button id="immerse" type="button"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+        <div class="scene-track">
+          <span id="rulerHint" aria-hidden="true"></span>
+          <div id="travel"></div>
+          <div id="dock">
+            <button type="button" aria-current="step"><span>10<sup>−6</sup> m</span><strong></strong></button>
+            <button type="button"><span>10<sup>−1</sup> m</span><strong></strong></button>
+            <button type="button"><span>10<sup>3</sup> m</span><strong></strong></button>
+            <button type="button"><span>10<sup>7</sup> m</span><strong></strong></button>
+            <button type="button"><span>10<sup>∞</sup> m</span></button>
+          </div>
+        </div>
+      </div>
+      <script id="firstFrame" type="application/json">{"en":{"strings":{"nav_about":"About","nav_scale":"Scale","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essays","hero_title":"Dr. Hong Xu","hero_name_alt":"徐泓","hero_degree":"PhD in Renewable Energy · ETH Zürich","page_title":"Hong Xu | Energy materials and industrial strategy"},"measure":"Carbon fibre scale","sceneTitle":"A Droplet of Water","sceneText":"Does water cross carbon-fibre pores as liquid or vapour?","topic":"X-ray Physics","link":"Enter site","note":"Figure notes","reset":"Start over","scales":["Materials","Devices","Energy systems","Climate & energy transition"],"flag":"gb","label":"English"},"fr":{"strings":{"nav_about":"Profil","nav_scale":"Échelles","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essais","hero_title":"Dr. Hong Xu","hero_name_alt":"徐泓","hero_degree":"Doctorat en énergies renouvelables · ETH Zurich","page_title":"Hong Xu | Matériaux et stratégie énergétique"},"measure":"Fibre de carbone","sceneTitle":"Une goutte d’eau","sceneText":"Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?","topic":"Physique des rayons X","link":"Accéder au site","note":"Lire la figure","reset":"Recommencer","scales":["Matériaux","Pile","Systèmes énergétiques","Climat et transition énergétique"],"flag":"fr","label":"Français"},"zh":{"strings":{"nav_about":"关于","nav_scale":"纵深","nav_atlas":"经纬","nav_game":"棋局","nav_works":"成果","nav_essays":"随笔","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"苏黎世联邦理工 · 新能源博士","page_title":"徐泓博士 | 清洁能源、材料与产业战略"},"measure":"碳纤维尺度","sceneTitle":"一滴水的物理学","sceneText":"水穿过碳纤维微孔时，是液体还是蒸气？","topic":"","link":"进入主页","note":"图示说明","reset":"回到起点","scales":["微观材料","关键器件","能源系统","气候与能源转型"],"flag":"cn","label":"简体中文"},"tw":{"strings":{"nav_about":"關於","nav_scale":"縱深","nav_atlas":"經緯","nav_game":"棋局","nav_works":"成果","nav_essays":"隨筆","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"蘇黎世聯邦理工 · 新能源博士","page_title":"徐泓博士 | 清潔能源、材料與產業戰略"},"measure":"碳纖維尺度","sceneTitle":"一滴水的物理學","sceneText":"水穿過碳纖維微孔時，是液體還是蒸氣？","topic":"","link":"進入主頁","note":"圖示說明","reset":"回到起點","scales":["微觀材料","關鍵器件","能源系統","氣候與能源轉型"],"flag":"hk","label":"繁體中文"}}</script>
+      <script>
+        // 在浏览器绘制海报前填好首屏，不等待模块、成果列表或 WebGL。
+        (() => {
+          const el = id => document.getElementById(id);
+          const frame = JSON.parse(el('firstFrame').textContent)[document.documentElement.dataset.locale];
+          document.title = frame.strings.page_title;
+          document.querySelectorAll('#siteHeader [data-i18n], #stage [data-i18n]').forEach(node => {
+            node.textContent = frame.strings[node.dataset.i18n];
+          });
+          const nav = document.querySelector('.nav-mobile-inner');
+          nav.replaceChildren(
+            ...Array.from(document.querySelectorAll('.nav-desktop a'), link => link.cloneNode(true))
+          );
+          // 首帧和语言切换共用同一套宽度计算，避免窄屏法语短暂换行。
+          function fitMobileNav() {
+            if (!nav.clientWidth) return;
+            nav.style.removeProperty('font-size');
+            const style = getComputedStyle(nav);
+            const available = nav.clientWidth - 2 * parseFloat(style.paddingLeft)
+              - (nav.childElementCount - 1) * parseFloat(style.columnGap);
+            const width = [...nav.children].reduce((sum, a) => sum + a.getBoundingClientRect().width, 0);
+            if (width > available) {
+              nav.style.fontSize = Math.max(10, Math.floor(parseFloat(style.fontSize) * available / width * 10) / 10) + 'px';
+            }
+          }
+          new ResizeObserver(fitMobileNav).observe(nav.parentElement);
+          new MutationObserver(fitMobileNav).observe(nav, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-current']});
+          document.fonts.ready.then(fitMobileNav);
+          const flag = new Image(18, 12);
+          flag.alt = '';
+          flag.src = './images/wflags_svg/' + frame.flag + '.svg';
+          el('langCurrentFlag').append(flag);
+          el('langCurrentLabel').textContent = frame.label;
+          el('langBtn').setAttribute('aria-label', frame.label);
+          for (const id of ['measure','sceneTitle','topic','sceneText']) el(id).textContent = frame[id];
+          el('sceneLink').firstElementChild.textContent = frame.link;
+          el('figureNotes').textContent = frame.note;
+          el('dock').querySelectorAll('strong').forEach((node, i) => {
+            const label = frame.scales[i];
+            if (i === 3) {
+              const end = document.createElement('span');
+              end.textContent = document.documentElement.dataset.locale === 'en' ? 'Energy transition' : document.documentElement.dataset.locale === 'fr' ? 'Transition énergétique' : label.slice(3);
+              const prefix = document.createElement('span');
+              prefix.className = 'climate-prefix';
+              end.className = 'climate-short';
+              prefix.textContent = label;
+              node.replaceChildren(prefix, end);
+            } else if (i===2 && document.documentElement.dataset.locale==='fr') {
+              node.innerHTML='<span class="scale-full"></span><span class="scale-short">Systèmes</span>';
+              node.firstChild.textContent=label;
+            } else node.textContent = label;
+          });
+        })();
+      </script>
+      <dialog id="modal" aria-labelledby="figureTitle">
+        <form method="dialog"><button id="closeFigure">×</button></form>
+        <h2 id="figureTitle"></h2>
+        <div id="wetting" hidden>
+          <label for="contactAngle"><span></span><output for="contactAngle"></output></label>
+          <input type="range" id="contactAngle" min="40" max="160" step="1" value="125">
+          <div><span></span><span></span></div>
+        </div>
+        <p id="figureText"></p>
+        <label id="dispersion"><input type="checkbox"> <span></span></label>
+        <div id="figureSources"></div>
+      </dialog>
+
+      <div class="hero-bottom-bar">
+        <div class="container hero-bottom-inner">
+          <p id="guestWelcome"><span></span><strong></strong></p>
+          <span id="guestNumber"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-block" aria-labelledby="hongName">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">1</span>
+              <span class="el-sym">H</span>
+              <span class="el-name">Hong</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" id="hongName"><span data-i18n="hong_name">徐泓</span><small class="hong-degree">博士</small></h2>
+              <p class="section-sub"><span data-i18n="hong_other">Dr. Hong Xu</span><span data-i18n="hong_role"></span></p>
+            </div>
+          </div>
+          <div class="sdos-logos" id="hongLogos"></div>
+        </div>
+        <h3 class="section-lead" data-i18n="hong_intro"></h3>
+        <div class="hong-profile">
+          <figure>
+            <img src="./assets/sls-experiment-1440.webp"
+                 srcset="./assets/sls-experiment-840.webp 840w, ./assets/sls-experiment-1440.webp 1440w"
+                 sizes="(max-width:760px) 90vw, (max-width:1320px) 46vw, 610px"
+                 width="1440" height="878" decoding="async" alt="">
+            <figcaption>
+              <span data-i18n="hong_photo"></span>
+              <span data-i18n="hong_short"></span>
+              <span><span data-i18n="hong_place"></span><time datetime="2018">2018</time> <img src="./images/wflags_svg/ch.svg" width="18" height="12" alt=""></span>
+            </figcaption>
+          </figure>
+          <div class="hong-story">
+            <p data-i18n="hong_industry"></p>
+            <p data-i18n="hong_now"></p>
+            <p data-i18n="hong_policy"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scale" class="section-block" aria-labelledby="scaleHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">21</span>
+              <span class="el-sym">Sc</span>
+              <span class="el-name">Scale</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" id="scaleHeading" data-i18n="sec_scale_title">纵深</h2>
+            </div>
+          </div>
+          <div class="case-picker field-topics">
+            <span id="fieldLabel" data-i18n="sec_scale_sub">跨国研究</span>
+            <div class="topic-tabs field-tabs" id="fieldTabs" role="tablist" aria-labelledby="fieldLabel"></div>
+          </div>
+          <details class="field-picker">
+            <summary id="fieldSelect" aria-controls="fieldOptions"></summary>
+            <div id="fieldOptions"></div>
+          </details>
+        </div>
+
+        <div id="fieldStories" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section id="atlas" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">85</span>
+              <span class="el-sym">At</span>
+              <span class="el-name">Atlas</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" data-i18n="sec_atlas_title">经纬</h2>
+            </div>
+          </div>
+          <div class="atlas-modes">
+            <button type="button" data-view="city" aria-controls="atlasReading" aria-pressed="true"></button>
+            <button type="button" data-view="all" aria-controls="atlasReading" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="atlas-intro">
+          <h3 class="section-lead" data-i18n="atlas_lead">山海为经，岁月为纬，在能源转型中经历自我转型</h3>
+          <div id="atlasLegend"></div>
+        </div>
+        <div class="atlas-rail">
+          <div class="atlas-track-wrap">
+            <div class="atlas-cities" id="atlasCities"></div>
+          </div>
+          <!-- Lucide chevron-left / chevron-right, ISC -->
+          <button type="button" class="atlas-arrow" data-step="-1" aria-controls="atlasCities" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="atlas-arrow" data-step="1" aria-controls="atlasCities" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" id="atlasSound" hidden>
+            <!-- Lucide volume-2 / volume-x, ISC -->
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H2v6h4l5 4z"/>
+              <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <div id="atlasReading" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="game" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">31</span>
+              <span class="el-sym">Ga</span>
+              <span class="el-name">Gambit</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" id="gameHeading" data-i18n="sec_game_title">棋局</h2>
+            </div>
+          </div>
+
+          <div class="case-picker">
+            <span id="caseLabel" data-i18n="sec_game_sub">技术经济分析</span>
+            <div id="teaCases" class="topic-tabs" role="group" aria-labelledby="caseLabel"></div>
+          </div>
+        </div>
+
+        <h3 class="section-lead" id="teaHeadline" hidden></h3>
+        <div id="boardLegend" aria-hidden="true"></div>
+        <div class="tea-figure" id="teaGraph" role="group" aria-labelledby="gameHeading"></div>
+        <div id="marketDesk" hidden></div>
+        <div class="tea-reading" aria-live="polite" aria-atomic="true">
+          <h3 id="teaQuestion"></h3>
+          <p id="teaAnalysis"></p>
+        </div>
+        <button type="button" id="labToggle" aria-controls="teaLab" aria-expanded="false">
+          <span class="lab-label"></span>
+          <span class="lab-prompt"></span>
+          <span class="lab-action"></span>
+        </button>
+        <div id="teaLab" hidden></div>
+        <div class="tea-sources" id="teaSources"></div>
+      </div>
+    </section>
+
+    <section id="publications" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">27</span>
+              <span class="el-sym">Co</span>
+              <span class="el-name">Contribution</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" data-i18n="sec_works_title">成果</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="works-frame">
+          <div class="metrics-strip" id="metricsStrip"></div>
+
+          <div class="works-filters">
+            <div class="work-selects">
+              <details id="worksYearFilters"></details>
+              <details id="worksScaleFilters"></details>
+              <details id="worksRegionFilters"></details>
+              <details id="worksDomainMenu"></details>
+              <label class="work-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#searchGlyph"/></svg>
+                <input id="worksSearch" type="search" autocomplete="off" aria-controls="worksList" aria-label="关键词搜索">
+              </label>
+              <button hidden type="button" class="wf-pill" id="resetFilters" data-i18n="filter_reset">清除筛选</button>
+            </div>
+
+            <div class="wf-group" id="worksDomainFilters"></div>
+          </div>
+
+          <div class="works-table-head">
+            <div data-i18n="col_year">年份</div>
+            <div data-i18n="col_scale">尺度</div>
+            <div data-i18n="col_type">类型</div>
+            <div aria-hidden="true"></div>
+            <div data-i18n="col_title">标题与载体</div>
+            <div style="text-align:right;" data-i18n="col_region">区域</div>
+            <div></div>
+          </div>
+
+          <div id="worksList" tabindex="-1"></div>
+          <div class="works-bottom" hidden>
+            <div class="works-summary"><span id="workCount" role="status" aria-atomic="true"></span></div>
+            <nav id="worksPages"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="essays" class="section-block" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="element-title-group">
+            <button type="button" class="element-tile">
+              <span class="el-num">99</span>
+              <span class="el-sym">Es</span>
+              <span class="el-name">Essays</span>
+              <span class="atom" aria-hidden="true"></span>
+            </button>
+            <div class="section-title-text">
+              <h2 class="section-heading" data-i18n="sec_essays_title">随笔</h2>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-lead" data-i18n="essays_lead">科研与工作之余，记录下彼时的想法与思绪</h3>
+        <div class="essay-card-grid" id="essayGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="siteSearch">
+    <div class="search-head">
+      <!-- 沿用导航栏的 Lucide 图标。 -->
+      <svg class="search-lens" viewBox="0 0 24 24" aria-hidden="true"><use href="#searchGlyph"/></svg>
+      <input type="search" id="siteQuery" autocomplete="off" autofocus aria-controls="siteResults" enterkeyhint="search">
+      <button type="button" id="clearSearch" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-1.6-.8L1 12l5.4-6.2A2 2 0 0 1 8 5zM12 9l6 6m0-6-6 6"/></svg>
+      </button>
+      <button type="button" id="closeSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="search-caption"><span id="searchStatus" role="status" aria-atomic="true"></span></div>
+    <div id="siteResults" role="group" aria-labelledby="searchStatus"></div>
+    <template id="searchArrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </template>
+    <template id="searchMail">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </template>
+  </dialog>
+  <dialog id="workImage" aria-labelledby="imageTitle">
+    <figure class="work-photos"></figure>
+    <div><span id="imageTitle"></span><button type="button" autofocus>×</button></div>
+  </dialog>
+  <dialog class="essay-modal" id="essayModal" role="dialog" aria-modal="true" aria-labelledby="emTitle">
+    <div class="em-dialog">
+      <div class="em-head">
+        <div>
+          <div class="sd-range" id="emMeta" style="font-family:var(--font-sans);font-size:0.68rem;margin-bottom:0.35rem;"></div>
+          <h3 class="em-title" id="emTitle" tabindex="-1" autofocus></h3>
+        </div>
+        <div class="ec-art" aria-hidden="true"></div>
+        <button type="button" class="em-close" id="emClose" aria-label="Close">✕</button>
+      </div>
+      <div class="em-prose" id="emProse"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer" id="contact">
+    <div class="impact-bands" aria-hidden="true"></div>
+    <a hidden href="https://info.flagcounter.com/D897" rel="noreferrer">
+      <img width="1" height="1" alt="" referrerpolicy="no-referrer" fetchpriority="low"
+        src="https://s01.flagcounter.com/count/D897/bg_FFFFFF/txt_193754/border_FFFFFF/columns_6/maxflags_12/viewers_3/labels_0/pageviews_1/flags_0/percent_0/">
+    </a>
+    <div class="impact-strip">
+        <a data-platform="zhihu" data-zh-href="https://www.zhihu.com/people/dr.of.nothing" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/zhihu.svg" alt="知乎" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="xiaohongshu" data-zh-href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/xiaohongshu-badge.svg?v=2" alt="小红书" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="linkedin" href="https://www.linkedin.com/in/xuhong/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/linkedin.svg" alt="LinkedIn" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="wechat" data-zh-href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/wechat.svg" alt="微信" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/instagram.svg" alt="Instagram" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="douyin" data-zh-href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/tiktok.svg" alt="抖音" width="18" height="18"><b></b>
+        </a>
+        <a data-platform="wechat_channels" data-zh-href="https://channels.weixin.qq.com/" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/wechat-channels.svg" alt="微信视频号" width="18" height="18"><b></b>
+        </a>
+      </div>
+    <div class="container">
+      <div class="ft-main">
+        <div class="ft-place" id="weatherHome">
+          <h3><span class="flag-ico"></span><span></span></h3>
+          <div class="ft-link"><span class="ft-key"></span><a class="ft-email" href="mailto:h.xu@tum.de">h.xu@tum.de</a></div>
+          <div class="ft-link"><span class="ft-key"></span><a href="https://www.linkedin.com/in/xuhong">linkedin.com/in/xuhong</a></div>
+          <div class="ft-link"><span class="ft-key"></span><span>EthEnergy</span></div>
+          <div class="ft-local">
+            <div class="ft-calendar"></div>
+            <div class="ft-weather">
+              <span><span class="ft-city"></span> <span class="ft-temp"></span></span>
+              <span class="ft-clock">- <time></time></span>
+            </div>
+
+          </div>
+        </div>
+        <div class="ft-place" id="weatherGuest">
+          <h3><span class="flag-ico"></span><span></span></h3>
+          <div class="ft-link"><span class="ft-key"></span><span id="guestOrigin">—</span></div>
+          <div class="ft-link"><span class="ft-key"></span><span id="guestDistance">—</span></div>
+          <div class="ft-link"><span class="ft-key"></span><span id="guestFootprint">—</span></div>
+          <div class="ft-local">
+            <div class="ft-calendar"></div>
+            <div class="ft-weather">
+              <span><span class="ft-city"></span> <span class="ft-temp"></span></span>
+              <span class="ft-clock">- <time></time></span>
+            </div>
+
+          </div>
+        </div>
+        <div class="ft-visitors">
+          <div class="map-frame"><svg id="visitorMap" viewBox="-1 -1 182 74"></svg><span id="mapFlag" title="Open-Meteo · amCharts (CC BY 4.0)"><span class="map-country"></span><span class="ft-sky"></span><span class="ft-temp"></span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-base">
+      <div class="container ft-line">
+        <span>2016–<span id="copyrightYear"></span> © Dr. Hong Xu</span>
+        <script>document.getElementById('copyrightYear').textContent = new Date().getFullYear();</script>
+        <a href="#top" data-i18n="ft_top">↑ 返回顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./js/chinese_lunar_calendar.min.js"></script>
+  <script type="module" src="./js/main.js?v=elements133"></script>
+</body>
 </html>

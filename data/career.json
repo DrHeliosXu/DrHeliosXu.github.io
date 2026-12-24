@@ -1,0 +1,1114 @@
+{
+  "ORG_LOGOS": {
+    "BJTU": {
+      "name": {
+        "zh": "北京交通大学",
+        "en": "Beijing Jiaotong University",
+        "fr": "Université Jiaotong de Pékin"
+      },
+      "file": "bjtu.png",
+      "sourceWidth": 387,
+      "crop": [
+        0,
+        0,
+        387,
+        96
+      ],
+      "width": 146,
+      "url": "https://www.bjtu.edu.cn/"
+    },
+    "DSSC": {
+      "name": {"zh":"北京德胜太阳能","en":"Desheng Solar","fr":"Desheng Solar"},
+      "wordmark": "DSSC"
+    },
+    "CAS": {
+      "name": {
+        "zh": "中国科学院",
+        "en": "Chinese Academy of Sciences",
+        "fr": "Académie des sciences de Chine"
+      },
+      "file": "cas.png",
+      "sourceWidth": 614,
+      "crop": [
+        0,
+        0,
+        613,
+        139
+      ],
+      "width": 159,
+      "url": "https://www.cas.cn/"
+    },
+    "TIAOZHANBEI": {
+      "name": {
+        "zh": "挑战杯",
+        "en": "Challenge Cup",
+        "fr": "Challenge Cup"
+      },
+      "file": "tiaozhanbei.png",
+      "sourceWidth": 255,
+      "crop": [
+        4,
+        5,
+        248,
+        88
+      ],
+      "width": 107,
+      "url": "https://www.tiaozhanbei.net/"
+    },
+    "ERASMUS": {
+      "name": {
+        "zh": "欧盟伊拉斯谟世界计划",
+        "en": "Erasmus Mundus",
+        "fr": "Erasmus Mundus"
+      },
+      "file": "erasmus.png",
+      "sourceWidth": 385,
+      "crop": [
+        0,
+        0,
+        385,
+        109
+      ],
+      "width": 117,
+      "url": "https://erasmus-plus.ec.europa.eu/"
+    },
+    "TUM": {
+      "name": {
+        "zh": "慕尼黑工业大学",
+        "en": "TU Munich",
+        "fr": "TU Munich"
+      },
+      "file": "tum.png",
+      "sourceWidth": 3900,
+      "crop": [
+        0,
+        0,
+        3900,
+        1040
+      ],
+      "width": 128,
+      "url": "https://www.tum.de/"
+    },
+    "LMU": {
+      "name": {
+        "zh": "慕尼黑大学",
+        "en": "LMU Munich",
+        "fr": "LMU Munich"
+      },
+      "file": "lmu.png",
+      "sourceWidth": 281,
+      "crop": [
+        0,
+        0,
+        281,
+        113
+      ],
+      "width": 78,
+      "url": "https://www.lmu.de/"
+    },
+    "XFEL": {
+      "name": {
+        "zh": "欧洲 XFEL",
+        "en": "European XFEL",
+        "fr": "European XFEL"
+      },
+      "file": "eu_xfel.png",
+      "sourceWidth": 110,
+      "crop": [
+        0,
+        0,
+        110,
+        109
+      ],
+      "width": 34,
+      "url": "https://www.xfel.eu/"
+    },
+    "ENPC": {
+      "name": {
+        "zh": "法国路桥大学",
+        "en": "École des Ponts",
+        "fr": "École des Ponts"
+      },
+      "file": "enpc.png",
+      "sourceWidth": 487,
+      "crop": [
+        0,
+        0,
+        487,
+        466
+      ],
+      "width": 38,
+      "url": "https://www.ecoledesponts.fr/"
+    },
+    "INFINEON": {
+      "name": {
+        "zh": "英飞凌",
+        "en": "Infineon",
+        "fr": "Infineon"
+      },
+      "file": "infineon.png",
+      "sourceWidth": 214,
+      "crop": [
+        0,
+        0,
+        214,
+        95
+      ],
+      "width": 75,
+      "url": "https://www.infineon.com/"
+    },
+    "ETH": {
+      "name": {
+        "zh": "苏黎世联邦理工大学",
+        "en": "ETH Zurich",
+        "fr": "ETH Zurich"
+      },
+      "file": "eth.png",
+      "sourceWidth": 497,
+      "crop": [
+        0,
+        0,
+        497,
+        83
+      ],
+      "width": 134.19,
+      "url": "https://ethz.ch/"
+    },
+    "PSI": {
+      "name": {
+        "zh": "瑞士保罗谢勒研究所",
+        "en": "Paul Scherrer Institut",
+        "fr": "Paul Scherrer Institut"
+      },
+      "file": "PSI.png",
+      "sourceWidth": 1287,
+      "crop": [
+        0,
+        0,
+        1287,
+        458
+      ],
+      "width": 77.22,
+      "url": "https://www.psi.ch/"
+    },
+    "SNSF": {
+      "name": {
+        "zh": "瑞士国家科学基金会",
+        "en": "SNSF",
+        "fr": "FNS"
+      },
+      "file": "snsf.png",
+      "sourceWidth": 317,
+      "crop": [
+        0,
+        0,
+        317,
+        81
+      ],
+      "width": 114,
+      "url": "https://www.snf.ch/"
+    },
+    "TOYOTA": {
+      "name": {
+        "zh": "丰田汽车",
+        "en": "Toyota Central R&D",
+        "fr": "Toyota R&D"
+      },
+      "file": "toyota.png",
+      "sourceWidth": 595,
+      "crop": [
+        0,
+        0,
+        595,
+        96
+      ],
+      "width": 186.3,
+      "url": "https://www.tytlabs.co.jp/"
+    },
+    "ECS": {
+      "name": {
+        "zh": "美国电化学学会",
+        "en": "The Electrochemical Society",
+        "fr": "The Electrochemical Society"
+      },
+      "file": "ecs.png",
+      "sourceWidth": 625,
+      "crop": [
+        0,
+        0,
+        625,
+        416
+      ],
+      "width": 53,
+      "url": "https://www.electrochem.org/"
+    },
+    "QUANTIC": {
+      "name": {
+        "zh": "美国昆藤商学院",
+        "en": "Quantic School of Business and Technology",
+        "fr": "Quantic School of Business and Technology"
+      },
+      "file": "quantic.png",
+      "sourceWidth": 89,
+      "crop": [
+        0,
+        0,
+        89,
+        96
+      ],
+      "width": 31,
+      "url": "https://quantic.edu/"
+    },
+    "OXFORD": {
+      "name": {
+        "zh": "牛津能源研究所",
+        "en": "Oxford OIES",
+        "fr": "Oxford OIES"
+      },
+      "file": "oies.png",
+      "sourceWidth": 275,
+      "crop": [
+        0,
+        0,
+        275,
+        117
+      ],
+      "width": 99,
+      "url": "https://www.oxfordenergy.org/"
+    },
+    "FREUDENBERG": {
+      "name": {
+        "zh": "科德宝动力系统",
+        "en": "Freudenberg",
+        "fr": "Freudenberg"
+      },
+      "file": "freudenberg.png",
+      "sourceWidth": 352,
+      "crop": [
+        0,
+        0,
+        352,
+        123
+      ],
+      "width": 111,
+      "url": "https://www.freudenberg.com/"
+    },
+    "UNFCCC": {
+      "name": {
+        "zh": "联合国气候变化框架公约",
+        "en": "UNFCCC",
+        "fr": "CCNUCC"
+      },
+      "file": "unfccc.png",
+      "sourceWidth": 119,
+      "crop": [
+        0,
+        0,
+        119,
+        118
+      ],
+      "width": 44,
+      "url": "https://unfccc.int/"
+    },
+    "CDI": {
+      "name": {
+        "zh": "欧洲工程师商学院",
+        "en": "Collège des Ingénieurs",
+        "fr": "Collège des Ingénieurs"
+      },
+      "file": "cdi.png",
+      "sourceWidth": 351,
+      "crop": [
+        0,
+        0,
+        351,
+        329
+      ],
+      "width": 48,
+      "url": "https://www.cdi.eu/"
+    },
+    "HERAEUS": {
+      "name": {
+        "zh": "贺利氏贵金属",
+        "en": "Heraeus",
+        "fr": "Heraeus"
+      },
+      "file": "heraeus.png",
+      "sourceWidth": 612,
+      "crop": [
+        15,
+        5,
+        583,
+        196
+      ],
+      "width": 112,
+      "url": "https://www.heraeus-precious-metals.com/"
+    },
+    "UNECE": {
+      "name": {
+        "zh": "联合国欧洲经济委员会",
+        "en": "UNECE",
+        "fr": "CEE-ONU"
+      },
+      "file": "unece.png",
+      "sourceWidth": 119,
+      "crop": [
+        0,
+        0,
+        119,
+        119
+      ],
+      "width": 44,
+      "url": "https://unece.org/"
+    },
+    "IPCC": {
+      "name": {
+        "zh": "政府间气候变化专门委员会",
+        "en": "IPCC",
+        "fr": "GIEC"
+      },
+      "file": "ipcc.png",
+      "sourceWidth": 321,
+      "crop": [
+        7,
+        7,
+        305,
+        193
+      ],
+      "width": 58,
+      "url": "https://www.ipcc.ch/"
+    },
+    "STGALLEN": {
+      "name": {
+        "zh": "圣加仑论坛",
+        "en": "St. Gallen Symposium",
+        "fr": "St. Gallen Symposium"
+      },
+      "file": "st.gallen.png",
+      "sourceWidth": 379,
+      "crop": [
+        0,
+        61,
+        376,
+        91
+      ],
+      "width": 105,
+      "url": "https://symposium.org/"
+    },
+    "SALZBURG": {
+      "name": {
+        "zh": "萨尔茨堡全球论坛",
+        "en": "Salzburg Global",
+        "fr": "Salzburg Global"
+      },
+      "file": "salzburg.png",
+      "sourceWidth": 760,
+      "crop": [
+        4,
+        0,
+        671,
+        549
+      ],
+      "width": 54,
+      "url": "https://www.salzburgglobal.org/"
+    }
+  },
+  "CV_STAGES": [
+    {
+      "period": "2009 – 2013",
+      "academia": {
+        "cities": ["beijing"],
+        "logos": ["BJTU"],
+        "summary": {"zh":"北京交通大学材料化学学士","en":"BJTU BSc","fr":"Licence BJTU"},
+        "period": "2009 – 2013",
+        "flags": [
+          "CN"
+        ],
+        "education": true,
+        "org": {
+          "zh": "北京交通大学",
+          "en": "Beijing Jiaotong University",
+          "fr": "Université Jiaotong de Pékin"
+        },
+        "role": {
+          "zh": "材料化学学士",
+          "en": "BSc in Materials Chemistry",
+          "fr": "Licence en chimie des matériaux"
+        }
+      },
+      "industry": {
+        "cities": ["beijing"],
+        "logos": ["DSSC"],
+        "summary": {"zh":"北京德胜太阳能实习","en":"Desheng Solar internship","fr":"Stage chez Desheng Solar"},
+        "period": "2012 – 2013",
+        "flags": [
+          "CN"
+        ],
+        "org": {
+          "zh": "北京德胜太阳能",
+          "en": "Desheng Solar",
+          "fr": "Desheng Solar"
+        },
+        "role": {
+          "zh": "太阳能工程实习生",
+          "en": "Solar Engineering Intern",
+          "fr": "Stagiaire en ingénierie solaire"
+        }
+      },
+      "headline": {
+        "zh": "材料化学启蒙与早期能源工程实践",
+        "en": "Foundations in Materials & Solar Engineering",
+        "fr": "Bases en matériaux et énergie solaire"
+      },
+      "focus": {
+        "zh": "十六岁考入北京交通大学材料化学专业，并于中国科学院开展染料敏化太阳能电池与锂电池材料研究；同期在北京德胜太阳能完成光伏工程实践。",
+        "en": "Entered BJTU at 16 in Materials Chemistry, researched solar cells and batteries at CAS, and completed solar engineering training at Desheng Solar.",
+        "fr": "Entré à BJTU à 16 ans en chimie des matériaux, recherche à la CAS et premier stage solaire chez Desheng."
+      },
+      "activities": [
+        {
+          "cat": {
+            "zh": "科研训练",
+            "en": "Research",
+            "fr": "Recherche"
+          },
+          "val": {
+            "zh": "中国科学院理化/过程所光伏与储能材料实验",
+            "en": "Photovoltaic & battery materials lab at CAS Beijing",
+            "fr": "Laboratoire photovoltaïque et batteries à la CAS"
+          }
+        },
+        {
+          "cat": {
+            "zh": "早期发表",
+            "en": "Early Pubs",
+            "fr": "Premiers écrits"
+          },
+          "val": {
+            "zh": "发表 2 篇中文学术论文与清华大学研讨会报告",
+            "en": "2 journal articles & Tsinghua symposium presentation",
+            "fr": "2 articles scientifiques & symposium Tsinghua"
+          }
+        }
+      ],
+      "honors": {
+        "zh": [
+          "“挑战杯”国家级铜奖",
+          "本科创新奖学金"
+        ],
+        "en": [
+          "Challenge Cup National Bronze",
+          "Undergraduate Innovation Scholarship"
+        ],
+        "fr": [
+          "Bronze national Challenge Cup",
+          "Bourse d’innovation licence"
+        ]
+      }
+    },
+    {
+      "period": "2014 – 2016",
+      "academia": {
+        "cities": ["munich"],
+        "logos": ["TUM"],
+        "summary": {"zh":"慕尼黑工大硕士","en":"TUM MSc","fr":"Master TUM"},
+        "alternates": [{
+          "cities": ["paris"],
+          "logos": ["ENPC"],
+          "summary": {"zh":"法国路桥大学中法水资源合作","en":"ENPC water research","fr":"Projet franco-chinois à l’ENPC"},
+          "period": "2015",
+          "flags": ["FR"],
+          "org": {
+            "zh": "法国路桥大学",
+            "en": "École des Ponts",
+            "fr": "École des Ponts"
+          },
+          "role": {
+            "zh": "水质建模实习生",
+            "en": "Water Quality Modelling Intern",
+            "fr": "Stagiaire en modélisation de la qualité de l’eau"
+          }
+        }],
+        "period": "2014 – 2016",
+        "flags": [
+          "DE"
+        ],
+        "education": true,
+        "org": {
+          "zh": "慕尼黑工业大学",
+          "en": "TU Munich",
+          "fr": "TU Munich"
+        },
+        "role": {
+          "zh": "应用物理与软凝聚态硕士",
+          "en": "MSc Applied Physics / Soft Matter",
+          "fr": "Master physique appliquée"
+        }
+      },
+      "industry": {
+        "cities": ["munich"],
+        "logos": ["INFINEON"],
+        "alternates": [{
+          "cities": [
+            "hamburg"
+          ],
+          "logos": [
+            "XFEL"
+          ],
+          "track": "academia",
+          "note": {
+            "zh":"在汉堡，我参与设计并搭建了一套光学测试台，用来研究如何把一束激光分成两束，再精确控制它们抵达样品的时间差。",
+            "en":"In Hamburg, I helped design and build an optical test bench to split a laser pulse in two and control the delay between the pulses.",
+            "fr":"À Hambourg, j’ai contribué à concevoir et monter un banc optique pour séparer une impulsion laser en deux et régler leur décalage temporel."
+          },
+          "period": "2015",
+          "flags": [
+            "DE"
+          ],
+          "org": {
+            "zh": "欧洲自由电子激光器",
+            "en": "European XFEL",
+            "fr": "European XFEL"
+          },
+          "role": {
+            "zh": "暑期科研实习生",
+            "en": "Summer Research Intern",
+            "fr": "Stagiaire de recherche"
+          }
+        }],
+        "period": "2015 – 2016",
+        "flags": [
+          "DE"
+        ],
+        "org": {
+          "zh": "英飞凌科技",
+          "en": "Infineon",
+          "fr": "Infineon"
+        },
+        "role": {
+          "zh": "半导体失效分析学生助理",
+          "en": "Working Student, Semiconductor Failure Analysis",
+          "fr": "Étudiant salarié en analyse de défaillances"
+        }
+      },
+      "headline": {
+        "zh": "欧洲大科学装置训练与半导体诊断",
+        "en": "European Big-Science & Semiconductor Diagnostics",
+        "fr": "Grands instruments européens & diagnostic"
+      },
+      "focus": {
+        "zh": "赴欧攻读慕尼黑工业大学硕士，研究温敏二嵌段共聚物纳米复合薄膜，并在汉堡欧洲 XFEL 与 DESY 从事分束延迟激光光学研究；同期于英飞凌开展车规半导体物理诊断。",
+        "en": "Master studies at TU Munich in thermoresponsive soft matter, split-and-delay X-ray laser optics at European XFEL, and semiconductor failure analysis at Infineon.",
+        "fr": "Master à TU Munich en matière molle, optique laser X au European XFEL et analyse de défaillance chez Infineon."
+      },
+      "activities": [
+        {
+          "cat": {
+            "zh": "大科学访问",
+            "en": "Facilities",
+            "fr": "Installations"
+          },
+          "val": {
+            "zh": "欧洲 XFEL / DESY（汉堡）、SOLEIL（巴黎）、Elettra（的里雅斯特）",
+            "en": "European XFEL / DESY, SOLEIL Paris, Elettra Trieste",
+            "fr": "European XFEL / DESY, SOLEIL, Elettra"
+          }
+        },
+        {
+          "cat": {
+            "zh": "学术协会",
+            "en": "Societies",
+            "fr": "Sociétés"
+          },
+          "val": {
+            "zh": "德国物理学学会会员 (DPG, 2016)",
+            "en": "German Physical Society Member (DPG, 2016)",
+            "fr": "Membre de la DPG (2016)"
+          }
+        }
+      ],
+      "honors": {
+        "zh": [
+          "欧盟伊拉斯谟 Erasmus+ 奖学金",
+          "TUM 物理系资助"
+        ],
+        "en": [
+          "EU Erasmus+ Scholarship",
+          "TUM Physics Grant"
+        ],
+        "fr": [
+          "Bourse UE Erasmus+",
+          "Soutien physique TUM"
+        ]
+      }
+    },
+    {
+      "period": "2017 – 2021",
+      "academia": {
+        "cities": ["zurich"],
+        "logos": ["ETH"],
+        "note": {
+          "zh":"读博时，我在瑞士光源用 X 射线追踪燃料电池里的水。一帧帧断层图像，让我看清了水在碳纤维之间走过的路径。",
+          "en":"At the Swiss Light Source, I used X-ray tomography to follow water through a fuel cell, frame by frame, between the carbon fibres.",
+          "fr":"À la Source de Lumière Suisse, j’ai suivi par tomographie X, image après image, le trajet de l’eau entre les fibres de carbone d’une pile à combustible."
+        },
+        "alternates": [{
+          "cities": [
+            "washington"
+          ],
+          "logos": [
+            "QUANTIC"
+          ],
+          "note": {
+            "zh":"学习企业管理时，我把熟悉的能源技术放进财务报表里重新审视。材料性能的提升，最终还要看它如何改变企业的成本和投资决策。",
+            "en":"Studying management gave me another way to read a materials breakthrough: through its effect on costs, cash flow and investment decisions.",
+            "fr":"Ma formation en gestion m’a appris à lire une avancée technique à travers ses effets sur les coûts, la trésorerie et les décisions d’investissement."
+          },
+          "period": "2020",
+          "flags": [
+            "US"
+          ],
+          "education": true,
+          "org": {
+            "zh": "美国昆藤商学院",
+            "en": "Quantic",
+            "fr": "Quantic"
+          },
+          "role": {
+            "zh": "全奖MBA (线上)",
+            "en": "Full-scholarship MBA (online)",
+            "fr": "MBA sur bourse complète (en ligne)"
+          }
+        }, {
+          "cities": ["zurich"],
+          "logos": ["PSI"],
+          "flags": ["CH"],
+          "period": "2016 – 2021",
+          "org": {
+            "zh": "瑞士联邦PSI研究院",
+            "en": "Paul Scherrer Institute",
+            "fr": "Institut Paul Scherrer"
+          },
+          "role": {
+            "zh": "燃料电池成像研究",
+            "en": "Fuel cell imaging research",
+            "fr": "Imagerie des piles à combustible"
+          }
+        }],
+        "period": "2017 – 2021",
+        "flags": [
+          "CH"
+        ],
+        "education": true,
+        "org": {
+          "zh": "苏黎世联邦理工大学",
+          "en": "ETH Zurich",
+          "fr": "ETH Zurich"
+        },
+        "role": {
+          "zh": "可再生能源博士",
+          "en": "PhD in Renewable Energy",
+          "fr": "Doctorat en énergies renouvelables"
+        }
+      },
+      "industry": {
+        "cities": ["tokyo"],
+        "logos": ["TOYOTA"],
+        "note": {
+          "zh":"我负责把瑞士 PSI 开发的成像技术转移到日本，与丰田团队一起研究燃料电池工作时，水在碳材料中如何分布。",
+          "en":"I led the transfer of imaging techniques from PSI in Switzerland to Japan, working with Toyota to map water inside the carbon layers of an operating fuel cell.",
+          "fr":"J’ai piloté le transfert de techniques d’imagerie du PSI au Japon pour étudier avec Toyota la répartition de l’eau dans les couches de carbone d’une pile en fonctionnement."
+        },
+        "period": "2017 – 2019",
+        "flags": [
+          "JP"
+        ],
+        "org": {
+          "zh": "丰田汽车",
+          "en": "Toyota Central R&D",
+          "fr": "Toyota Central R&D"
+        },
+        "role": {
+          "zh": "成像技术转移项目负责人",
+          "en": "Imaging Technology Transfer Lead",
+          "fr": "Responsable du transfert technologique en imagerie"
+        }
+      },
+      "headline": {
+        "zh": "同步辐射四维成像突破与瑞日技术转移",
+        "en": "4D Operando Tomography & Swiss-Japanese Transfer",
+        "fr": "Tomographie 4D & transfert Suisse-Japon"
+      },
+      "focus": {
+        "zh": "在苏黎世联邦理工大学与瑞士光源（PSI）完成博士学位，突破亚秒级、亚微米原位 X 射线断层显微成像极限；并主导与丰田汽车的双边技术转移。",
+        "en": "PhD at ETH Zurich & Swiss PSI pioneering sub-second operando XTM, paired with bilateral 4D imaging hardware transfer to Toyota Central R&D at SPring-8.",
+        "fr": "Doctorat à l’ETH Zurich & PSI en tomographie X sub-seconde et transfert technologique vers Toyota à SPring-8."
+      },
+      "activities": [
+        {
+          "cat": {
+            "zh": "教学助教",
+            "en": "Teaching",
+            "fr": "Enseignement"
+          },
+          "val": {
+            "zh": "ETH Zurich 硕士课程《可再生能源技术 II》助教 (2017–2019)",
+            "en": "TA, Renewable Energy Technologies II (ETH, 2017–2019)",
+            "fr": "Assistant, Technologies renouvelables II (ETH)"
+          }
+        },
+        {
+          "cat": {
+            "zh": "学生指导",
+            "en": "Mentoring",
+            "fr": "Mentorat"
+          },
+          "mentoringPeriod": "2018–2019",
+          "val": {
+            "zh": "指导 Ms. Cristina Creţu（TUD 硕士 / PSI 实习生，2018–2019）",
+            "en": "Supervised Ms. Cristina Creţu (PSI intern, 2018–2019)",
+            "fr": "Encadrement de Mme Cristina Creţu (PSI)"
+          }
+        },
+        {
+          "cat": {
+            "zh": "学术协会",
+            "en": "Societies",
+            "fr": "Sociétés"
+          },
+          "val": {
+            "zh": "国际电化学学会 (ISE, 2018) · 美国电化学学会受邀作者 (ECS, 2019)",
+            "en": "ISE Member (2018) · ECS Invited Author (2019)",
+            "fr": "Membre ISE (2018) · Auteur invité ECS (2019)"
+          }
+        }
+      ],
+      "honors": {
+        "zh": [
+          "瑞士 SNSF 科研资助",
+          "丰田汽车项目资助",
+          "ECS 会议旅行奖"
+        ],
+        "en": [
+          "SNSF Research Grant",
+          "Toyota R&D Funding",
+          "ECS Travel Award"
+        ],
+        "fr": [
+          "Subvention FNS Suisse",
+          "Financement Toyota R&D",
+          "Prix voyage ECS"
+        ]
+      }
+    },
+    {
+      "period": "2021 – 2025",
+      "academia": {
+        "cities": ["oxford"],
+        "logos": ["OXFORD"],
+        "note": {
+          "zh":"在牛津访学时，我借用田忌赛马的思路，比较中国和欧洲如何根据各自的产业优势，选择发展氢能的切入点。",
+          "en":"At Oxford, I drew on the Chinese story of Tian Ji’s horse race to explore why China and Europe made different bets along the hydrogen value chain.",
+          "fr":"À Oxford, je me suis inspiré de la course de chevaux de Tian Ji pour étudier les choix industriels de la Chine et de l’Europe dans la filière hydrogène."
+        },
+        "alternates": [
+          {
+            "cities": [
+              "geneva"
+            ],
+            "logos": [
+              "UNECE"
+            ],
+            "track": "governance",
+            "note": {
+              "zh":"我与工作组同事共同牵头起草电动汽车充电支付与定价建议。",
+              "en":"I co-lead the drafting of recommendations on how drivers pay for EV charging and how prices are set.",
+              "fr":"Je copilote la rédaction de recommandations sur le paiement et la tarification de la recharge électrique."
+            },
+            "period": "2023 – 2026",
+            "summary": {
+              "zh": "UNECE 电动交通专家组成员、充电支付与定价专题联合负责人",
+              "en": "UNECE Expert Member · Co-lead on EV charging payments and pricing",
+              "fr": "Expert CEE-ONU · Co-responsable de la tarification et du paiement des recharges"
+            },
+            "flags": [
+              "UN"
+            ],
+            "org": {
+              "zh": "联合国欧洲经济委员会",
+              "en": "UNECE",
+              "fr": "CEE-ONU"
+            },
+            "role": {
+              "zh": "专家组成员 · 专题联合负责人",
+              "en": "Expert Member · Co-lead",
+              "fr": "Membre expert · Co-responsable"
+            }
+          },
+          {
+            "cities": ["bonn"],
+            "logos": ["UNFCCC"],
+            "track": "governance",
+            "note": {
+              "zh":"在波恩气候变化大会上，我主持了“中国能源转型与技术创新”平行分会，也以发言人的身份分享了中国的产业实践。",
+              "en":"At the Bonn Climate Change Conference, I chaired a session on China’s energy transition and technological innovation and spoke about Chinese industry’s experience.",
+              "fr":"À la conférence de Bonn sur le climat, j’ai présidé une session sur la transition énergétique et l’innovation en Chine et présenté des exemples issus de l’industrie chinoise."
+            },
+            "period": "2023 – 2024",
+            "flags": ["UN"],
+            "org": {"zh":"联合国气候变化大会","en":"UNFCCC","fr":"CCNUCC"},
+            "role": {"zh":"平行分会主席兼发言人","en":"Parallel Session Chair and Speaker","fr":"Président de session parallèle et intervenant"}
+          },
+          {
+            "cities": ["stgallen"],
+            "logos": ["STGALLEN"],
+            "track": "governance",
+            "note": {
+              "zh":"我为第 52、53 届圣加仑论坛的全球征文大赛审阅来稿。读这些文章，也是从不同国家年轻人的视角重新看待公共议题。",
+              "en":"I reviewed essays for the 52nd and 53rd symposia. Reading them let me see public questions through the eyes of students from around the world.",
+              "fr":"J’ai évalué les essais des 52ᵉ et 53ᵉ symposiums. Ces lectures m’ont permis de découvrir les enjeux de société à travers le regard d’étudiants du monde entier."
+            },
+            "period": "2023 – 2024",
+            "flags": ["CH"],
+            "org": {"zh":"圣加仑论坛","en":"St. Gallen Symposium","fr":"Symposium de Saint-Gall"},
+            "role": {"zh":"全球征文大赛学术评审","en":"Academic Jury","fr":"Jury académique"}
+          },
+          {
+            "cities": ["salzburg"],
+            "logos": ["SALZBURG"],
+            "track": "governance",
+            "note": {
+              "zh":"在萨尔茨堡，我和不同领域的学者讨论技术与社会的关系。对我而言，讨论从能源转型所需的关键矿产，延伸到电子废弃物的去向。",
+              "en":"In Salzburg, I explored the links between technology and society with fellows from other fields, from the minerals we need for clean energy to the fate of electronic waste.",
+              "fr":"À Salzbourg, j’ai discuté des liens entre technologie et société avec des spécialistes d’autres disciplines, des minerais de la transition au devenir des déchets électroniques."
+            },
+            "period": "2024",
+            "flags": ["AT"],
+            "org": {"zh":"萨尔茨堡全球论坛","en":"Salzburg Global","fr":"Salzburg Global"},
+            "role": {"zh":"全球学者 · Fellow","en":"Fellow","fr":"Fellow"}
+          }
+        ],
+        "period": "2023 – 2024",
+        "flags": [
+          "GB"
+        ],
+        "org": {
+          "zh": "牛津能源研究所",
+          "en": "Oxford OIES",
+          "fr": "Oxford OIES"
+        },
+        "role": {
+          "zh": "访问学者",
+          "en": "Visiting Fellow",
+          "fr": "Chercheur invité"
+        }
+      },
+      "industry": {
+        "cities": ["munich"],
+        "logos": ["FREUDENBERG"],
+        "period": "2021 – 2025",
+        "flags": [
+          "DE"
+        ],
+        "org": {
+          "zh": "科德宝动力系统",
+          "en": "Freudenberg",
+          "fr": "Freudenberg"
+        },
+        "role": {
+          "zh": "燃料电池研发工程师",
+          "en": "Fuel Cell R&D Engineer",
+          "fr": "Ingénieur R&D en piles à combustible"
+        }
+      },
+      "headline": {
+        "zh": "重卡燃料电池专利布局与牛津政策研究",
+        "en": "Heavy-Duty Fuel Cell IP & Oxford Energy Policy",
+        "fr": "Brevets poids lourds & politique énergétique"
+      },
+      "focus": {
+        "zh": "在科德宝动力系统主导重卡燃料电池水管理诊断与低温启停吹扫策略，提交欧洲专利申请；并以牛津能源研究所访问学者身份研究欧中氢能战略互补。",
+        "en": "Led heavy-duty fuel cell water management diagnostics and European patent applications at Freudenberg, while researching China-EU hydrogen strategy at Oxford OIES.",
+        "fr": "Direction de la stratégie hydrique et demandes de brevets européens chez Freudenberg ; recherche UE-Chine à Oxford OIES."
+      },
+      "activities": [
+        {
+          "cat": {
+            "zh": "顶刊审稿",
+            "en": "Peer Review",
+            "fr": "Évaluation"
+          },
+          "val": {
+            "zh": "Applied Energy、ECM、JPS 等 11 本能源顶刊审稿 55+ 篇",
+            "en": "55+ reviews across 11 journals (Applied Energy, ECM, JPS)",
+            "fr": "55+ relectures dans 11 revues majeures"
+          }
+        },
+        {
+          "cat": {
+            "zh": "学生指导",
+            "en": "Mentoring",
+            "fr": "Mentorat"
+          },
+          "val": {
+            "zh": "TUM Mentoring 硕士生导师（Ms. Aparna Rajeev，2023–2024）",
+            "en": "TUM Mentor for Ms. Aparna Rajeev (2023–2024)",
+            "fr": "Mentor TUM (Mme Aparna Rajeev)"
+          },
+          "mentoringPeriod": "2023–2024"
+        },
+        {
+          "cat": {
+            "zh": "国际协会",
+            "en": "Societies",
+            "fr": "Sociétés"
+          },
+          "val": {
+            "zh": "德国工程师协会会员 (VDI, 2023) · 联合国波恩气候大会分会主持",
+            "en": "VDI Member (2023) · UN Bonn Session Chair",
+            "fr": "Membre VDI (2023) · Président de session ONU Bonn"
+          }
+        }
+      ],
+      "honors": {
+        "zh": [
+          "KFAS–萨尔茨堡全球研讨会旅行奖",
+          "萨尔茨堡全球论坛学者"
+        ],
+        "en": [
+          "KFAS–Salzburg Travel Award",
+          "Salzburg Global Fellow"
+        ],
+        "fr": [
+          "Prix KFAS–Salzburg",
+          "Salzburg Global Fellow"
+        ]
+      }
+    },
+    {
+      "period": {"zh":"2026 - 至今","en":"2026 - Present","fr":"2026 - présent"},
+      "academia": {
+        "cities": ["munich","paris","turin"],
+        "logos": ["CDI"],
+        "alternates": [{
+          "cities": ["geneva"],
+          "logos": ["IPCC"],
+          "track": "governance",
+          "note": {
+            "zh":"在第七次评估周期中，我从能源技术与产业实践的角度审阅报告草稿。",
+            "en":"I review draft reports in the seventh assessment cycle from the perspective of energy technology and industry.",
+            "fr":"Pour le septième cycle d’évaluation, je relis les projets de rapport à la lumière de mon expérience industrielle."
+          },
+          "period": "2026 – 2027",
+          "flags": ["UN"],
+          "org": {"zh":"政府间气候变化委员会","en":"IPCC","fr":"GIEC"},
+          "role": {"zh":"报告专家审稿人","en":"Expert Reviewer","fr":"Expert relecteur"},
+          "summary": {"zh":"IPCC 报告专家审稿人","en":"IPCC Expert Reviewer","fr":"Expert relecteur du GIEC"}
+        }],
+        "summary": {"zh":"欧洲工程师商学院 MBA","en":"CDI MBA","fr":"MBA du CDI"},
+        "period": "2026",
+        "flags": [
+          "EU"
+        ],
+        "education": true,
+        "org": {
+          "zh": "欧洲工程师商学院",
+          "en": "Collège des Ingénieurs",
+          "fr": "Collège des Ingénieurs"
+        },
+        "role": {
+          "zh": "全奖MBA (线下)",
+          "en": "Full-scholarship MBA (in person)",
+          "fr": "MBA sur bourse complète (en présentiel)"
+        }
+      },
+      "industry": {
+        "cities": ["frankfurt"],
+        "logos": ["HERAEUS"],
+        "note": {
+          "zh":"在法兰克福，我把中国客户对性能、成本和交付周期的要求带回德国，与材料团队一起评估催化剂方案和铂族金属的回收路径。",
+          "en":"In Frankfurt, I bring Chinese customers’ requirements for performance, cost and delivery to our materials team in Germany. Together we assess catalysts and options for recovering precious metals.",
+          "fr":"À Francfort, je transmets à nos équipes les attentes des clients chinois en matière de performance, de coût et de délais. Ensemble, nous étudions les catalyseurs et la récupération des métaux précieux."
+        },
+        "current": true,
+        "period": {"zh":"2026 - 至今","en":"2026 - Present","fr":"2026 - présent"},
+        "flags": [
+          "DE"
+        ],
+        "org": {
+          "zh": "贺利氏贵金属",
+          "en": "Heraeus",
+          "fr": "Heraeus"
+        },
+        "role": {
+          "zh": "氢能市场战略与技术销售",
+          "en": "H₂ Strategy & Tech Sales",
+          "fr": "Stratégie H₂ & Ventes"
+        }
+      },
+      "headline": {
+        "zh": "商业战略跃升与欧亚气候治理",
+        "en": "Commercial Strategy & Eurasian Climate Governance",
+        "fr": "Stratégie commerciale & gouvernance climatique"
+      },
+      "focus": {
+        "zh": "在欧洲工程师商学院（巴黎、慕尼黑、都灵）与美国昆藤商学院拓展战略与金融视野；于贺利氏贵金属统筹中国氢能市场战略与铂族金属闭环回收经济性，立足技术销售连接催化方案与工业市场。",
+        "en": "Broadening strategic and financial leadership at CDI and Quantic; spearheading China hydrogen market strategy, PGM recycling economics, and Technical Sales at Heraeus.",
+        "fr": "Renforcement stratégique au CDI et Quantic ; stratégie hydrogène Chine, recyclage platinoïdes et ventes techniques chez Heraeus."
+      },
+      "activities": [
+        {
+          "cat": {
+            "zh": "气候评审",
+            "en": "Climate",
+            "fr": "Climat"
+          },
+          "val": {
+            "zh": "政府间气候变化专门委员会 (IPCC) AR7 专家审稿人 · 持续推进 UNECE 电动交通政策",
+            "en": "IPCC AR7 Expert Reviewer · UNECE e-Mobility policy co-lead",
+            "fr": "Relecteur expert GIEC AR7 · Co-responsable CEE-ONU"
+          }
+        },
+        {
+          "cat": {
+            "zh": "学生指导",
+            "en": "Mentoring",
+            "fr": "Mentorat"
+          },
+          "val": {
+            "zh": "TUM Mentoring 硕士生导师（Mr. Mert Dil，2026–2027）",
+            "en": "TUM Mentor for Mr. Mert Dil (2026–2027)",
+            "fr": "Mentor TUM (M. Mert Dil, 2026–2027)"
+          },
+          "mentoringPeriod": "2026–2027"
+        },
+        {
+          "cat": {
+            "zh": "国际交流",
+            "en": "Dialogue",
+            "fr": "Dialogue"
+          },
+          "val": {
+            "zh": "东京联合国大学 (UNU, 2025)",
+            "en": "UN University Tokyo (2025)",
+            "fr": "UNU Tokyo (2025)"
+          }
+        }
+      ],
+      "honors": {
+        "zh": [
+          "桑坦德银行奖学金",
+          "CDI 产业 MBA 学者资助"
+        ],
+        "en": [
+          "Santander Bank Scholarship",
+          "CDI Industrial Fellowship"
+        ],
+        "fr": [
+          "Bourse Santander",
+          "Bourse industrielle CDI"
+        ]
+      }
+    }
+  ]
+}

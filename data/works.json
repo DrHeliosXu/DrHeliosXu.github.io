@@ -1,0 +1,97 @@
+{
+  "TYPE_LABELS": {
+    "Academic_Article": {
+      "zh": "学术论文",
+      "en": "Article",
+      "fr": "Article"
+    },
+    "Patent": {
+      "zh": "专利申请",
+      "en": "Patent",
+      "fr": "Brevet"
+    },
+    "Academic_Conference": {
+      "zh": "会议活动",
+      "en": "Conference",
+      "fr": "Conférence"
+    },
+    "Equity_Research_Report": {
+      "zh": "行研报告",
+      "en": "Industry reports",
+      "fr": "Études sectorielles"
+    },
+    "Technical_Report": {
+      "zh": "技术转移",
+      "en": "Tech transfer",
+      "fr": "Transfert"
+    },
+    "Policy_Report": {
+      "zh": "政策报告",
+      "en": "Policy",
+      "fr": "Politique"
+    },
+    "Mentoring_Service": {
+      "zh": "带教学生",
+      "en": "Mentees",
+      "fr": "Mentorat"
+    },
+    "Review_Service": {
+      "zh": "专家评审",
+      "en": "Expert reviews",
+      "fr": "Expertises"
+    },
+    "Professional_Certification": {
+      "zh": "专业认证",
+      "en": "Certifications",
+      "fr": "Certifications"
+    },
+    "Institutional_Visit": {
+      "zh": "机构参访",
+      "en": "Institutional visits",
+      "fr": "Visites institutionnelles"
+    },
+    "Honor_Award": {
+      "zh": "学术荣誉",
+      "en": "Honors",
+      "fr": "Distinctions"
+    },
+    "Open_Dataset": {
+      "zh": "数据集",
+      "en": "Dataset",
+      "fr": "Données"
+    }
+  },
+  "HONOR_LEVELS": {
+    "Institutional": {"zh":"机构级","en":"Institutional","fr":"Institutionnel"},
+    "Regional": {"zh":"区域级","en":"Regional","fr":"Régional"},
+    "National": {"zh":"国家级","en":"National","fr":"National"},
+    "International": {"zh":"国际级","en":"International","fr":"International"}
+  },
+  "DOMAIN_MAP": {
+    "Functional_Materials": {
+      "zh": "功能材料",
+      "en": "Functional Materials",
+      "fr": "Matériaux"
+    },
+    "Electrochemistry": {
+      "zh": "电化学",
+      "en": "Electrochemistry",
+      "fr": "Électrochimie"
+    },
+    "New_Energy": {
+      "zh": "新能源",
+      "en": "New Energy",
+      "fr": "Énergies"
+    },
+    "Climate_Change": {
+      "zh": "气候变化",
+      "en": "Climate Change",
+      "fr": "Climat"
+    },
+    "AI_and_Computer_Vision": {
+      "zh": "AI与计算机视觉",
+      "en": "AI & Computer Vision",
+      "fr": "IA & Vision"
+    }
+  }
+}

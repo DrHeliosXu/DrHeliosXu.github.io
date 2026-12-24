@@ -1,0 +1,212 @@
+{
+  "HERO": {
+    "zh": {
+      "link": "进入主页",
+      "note": "图示说明",
+      "close": "关闭",
+      "angles": "使用原始色散角",
+      "ruler": "滑动探索不同尺度",
+      "marks": "科学标注",
+      "immerse": "沉浸探索",
+      "exit": "退出沉浸",
+      "prev": "上一场景",
+      "next": "下一场景",
+      "reset": "回到起点",
+      "scenes": [
+        [
+          "微观材料",
+          "碳纤维尺度",
+          "一滴水的物理学",
+          "水穿过碳纤维微孔时，是液体还是蒸气？"
+        ],
+        [
+          "关键器件",
+          "电池电堆尺度",
+          "一克铂的电化学",
+          "如何用更少的铂，让氢能重卡跑得更远？"
+        ],
+        [
+          "能源系统",
+          "工业尺度",
+          "一瓶氢的经济学",
+          "从一度绿电到一瓶绿氢，成本在哪里？"
+        ],
+        [
+          "气候与能源转型",
+          "地球尺度",
+          "一颗星球的能源转型",
+          "告别石油之后，世界将依赖哪些矿产？"
+        ],
+        [
+          "",
+          "",
+          "世界，始于一滴水",
+          "一滴水，是我研究能源的起点，也是我理解世界的方式\n上善若水"
+        ]
+      ],
+      "notes": [
+        "点击水滴可重放开场光束。左右拖动水滴，或将它向上提起，松手后观察落下与回弹。开场光束的灵感来自同步辐射实验。画面演示可见白光穿过水滴时的色散。\n\n按球冠截面的两次折射追迹；碰到纤维床的光线不再出射。为便于辨色，示意模式最多放大 48 倍；真实角差越大，放大倍数越小，勾选下方选项可查看真实角度。下方短刻度表示动画进度。典型碳纤维直径约为 6 至 8 微米。这里的尺度指纤维直径，水滴尺寸与接触角没有定量含义。\n\n博士论文采用同步辐射 X 射线断层成像，在燃料电池运行时跟踪液态水的三维分布及其随时间的变化。",
+        "分米级表示燃料电池电堆的尺度。质子交换膜两侧各有一层催化剂。图中以碳载铂（Pt/C）为例，亮点用于标识催化层，不表示单个铂颗粒的大小。图中为结构示意，层间距离和薄层厚度为了阅读而放大，密封件和紧固结构经过简化。车载安装位为示意，实际车型的电堆位置会有差异。",
+        "公里级描述园区与周边可再生电力设施的覆盖范围。为便于说明，图中压缩了风机、厂房、储罐与道路的间距。园区内，风电和光伏同时为电解槽和 AI 数据中心供电。后者直接使用绿电。场景将概念园区置于慕尼黑北部，便于追踪缩放位置。路网来自 OpenStreetMap，周边建筑按轮廓简化，部分高度为估算值。园区未对应实际项目。",
+        "地球直径约为 1.27 万千米。缩放路径穿过慕尼黑市区与阿尔卑斯山北麓。慕尼黑、苏黎世、巴黎、北京和上海均按经纬度定位。两架飞机分别从上海飞往巴黎、从苏黎世飞往北京。按住并拖动地球可改变视角。\n\n地表与云层来自 NASA Blue Marble，区域地表通过 NASA GIBS 获取，城市夜光来自 Black Marble。云带随纬度和高度以不同速度移动，低纬风暴和高纬降雪区随之演变。降水朝地心运动，闪电沿云层分支扩散。云层高度与天气演变速度为展示而放大。画面为示意，不代表实时天气或气候预测。航线弧高、飞行速度和跨尺度缩放比例均为展示而调整。"
+      ]
+    },
+    "en": {
+      "link": "Enter site",
+      "note": "Figure notes",
+      "close": "Close",
+      "angles": "Use true dispersion angles",
+      "ruler": "Slide to explore the scales",
+      "marks": "Labels",
+      "immerse": "Immersive view",
+      "exit": "Exit immersive view",
+      "prev": "Previous scene",
+      "next": "Next scene",
+      "reset": "Start over",
+      "scenes": [
+        [
+          "Materials",
+          "Carbon fibre scale",
+          "A Droplet of Water",
+          "Does water cross carbon-fibre pores as liquid or vapour?"
+        ],
+        [
+          "Devices",
+          "Fuel cell stack scale",
+          "A Gram of Platinum",
+          "Can a hydrogen truck go further with less platinum?"
+        ],
+        [
+          "Energy systems",
+          "Industrial scale",
+          "A Tank of Hydrogen",
+          "From green power to green hydrogen, where do costs arise?"
+        ],
+        [
+          "Climate & energy transition",
+          "Planetary scale",
+          "A Planet in Transition",
+          "After oil, which minerals will the world rely on?"
+        ],
+        [
+          "",
+          "",
+          "A World in a Droplet",
+          "A drop of water inspired my energy research and still shapes how I see the world\nBe kind. Be water."
+        ]
+      ],
+      "chapters": [
+        "X-ray Physics",
+        "Electrochemistry",
+        "Techno-Economics",
+        "Political Economy",
+        "Philosophy"
+      ],
+      "notes": [
+        "Click to replay the light beam. Drag the drop sideways or lift and release it. The opening evokes a synchrotron beamline. Rays refract at both surfaces of the spherical cap and stop at the fibre bed. Small angular separations are enlarged up to 48× and wider separations are magnified less unless true dispersion angles are selected. Minor ticks indicate animation progress. The scale refers to typical carbon fibres, about 6 to 8 micrometres in diameter. The water drop is an illustration, with no measured contact angle or diameter. My thesis used operando X-ray tomography to track liquid water in three dimensions over time.",
+        "The scale refers to the fuel cell stack. The membrane is coated on both sides with catalyst layers, illustrated here by platinum on carbon (Pt/C). The highlights indicate the coating, with no implied particle size. The gaps and layer thicknesses are exaggerated for readability. Seals and clamping hardware are simplified.",
+        "The kilometre scale describes the site and surrounding generation assets. Distances are compressed. Wind and solar power supply both the electrolyser and the AI data center. The latter uses renewable electricity directly. The illustrative park is placed in northern Munich. The map follows OpenStreetMap roads, with simplified building envelopes and some estimated heights. It does not represent an actual facility.",
+        "Earth is about 12,700 km across. Munich, Zürich, Paris, Beijing and Shanghai are positioned by latitude and longitude. The aircraft travel from Shanghai to Paris and from Zürich to Beijing. Drag the globe to change the view. NASA Blue Marble, GIBS and Black Marble provide surface, cloud and light textures. Clouds move with latitude-dependent winds. Precipitation falls toward Earth’s centre and lightning spreads within the cloud deck. Heights and weather evolution are exaggerated. No live weather or climate forecast is shown. Flight paths, travel times and scale changes are stylized."
+      ]
+    },
+    "fr": {
+      "link": "Accéder au site",
+      "note": "Lire la figure",
+      "close": "Fermer",
+      "angles": "Angles de dispersion réels",
+      "ruler": "Faites glisser pour changer d’échelle",
+      "marks": "Annotations",
+      "immerse": "Vue immersive",
+      "exit": "Quitter la vue immersive",
+      "prev": "Scène précédente",
+      "next": "Scène suivante",
+      "reset": "Recommencer",
+      "scenes": [
+        [
+          "Matériaux",
+          "Fibre de carbone",
+          "Une goutte d’eau",
+          "Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?"
+        ],
+        [
+          "Pile",
+          "Pile à combustible",
+          "Un gramme de platine",
+          "Un camion à hydrogène peut-il aller plus loin avec moins de platine ?"
+        ],
+        [
+          "Systèmes énergétiques",
+          "Échelle industrielle",
+          "Un réservoir d’hydrogène",
+          "De l’électricité verte à l’hydrogène vert, d’où viennent les coûts ?"
+        ],
+        [
+          "Climat et transition énergétique",
+          "Échelle planétaire",
+          "Une planète en transition",
+          "Après le pétrole, de quels minéraux dépendrons-nous ?"
+        ],
+        [
+          "",
+          "",
+          "Le monde dans une goutte d’eau",
+          "Une goutte d’eau a inspiré mes recherches sur l’énergie et façonne mon regard sur le monde\nSois bon. Sois l’eau."
+        ]
+      ],
+      "chapters": [
+        "Physique des rayons X",
+        "Électrochimie",
+        "Analyse technico-économique",
+        "Économie politique",
+        "Philosophie"
+      ],
+      "notes": [
+        "La lumière blanche visible illustre la dispersion dans une goutte. Le tracé suit les deux interfaces de la calotte et s’arrête au contact des fibres. À la sortie, les faibles écarts angulaires sont amplifiés jusqu’à 48 fois, les écarts plus larges le sont moins, sauf en mode angles réels. Le diamètre des fibres est de 6 à 8 µm. La taille de la goutte est illustrative. Pendant ma thèse, j’ai suivi l’eau liquide par tomographie aux rayons X.",
+        "L’échelle indiquée est celle de la pile à combustible. Le platine sur carbone illustre les couches catalytiques autour de la membrane. Les épaisseurs et les écarts sont exagérés.",
+        "Ce site fictif au nord de Munich est alimenté par l’éolien et le solaire. Les distances sont réduites et les bâtiments simplifiés. Le réseau routier provient d’OpenStreetMap.",
+        "La Terre mesure environ 12 700 km de diamètre. Les images proviennent de la NASA. Les nuages, les précipitations et les vols sont illustratifs : ce ne sont pas des données météo en temps réel."
+      ],
+      "labels": {
+        "Water": "Eau",
+        "Carbon fibre": "Fibre de carbone",
+        "Gas diffusion layer": "Couche de diffusion",
+        "Catalyst-coated membrane": "Membrane active",
+        "Platinum catalyst": "Platine",
+        "Bipolar plate": "Plaque bipolaire",
+        "Fuel cell stack": "Pile à combustible",
+        "Hydrogen tanks": "Réservoirs",
+        "Electrolysis": "Électrolyse",
+        "AI Data Center": "Centre de données",
+        "GREEN POWER": "ÉLECTRICITÉ VERTE",
+        "Truck refuelling": "Station H₂",
+        "Hydrogen hub": "Site hydrogène",
+        "CONCEPT SITE": "SCHÉMA",
+        "Carbon paper to single cell": "Du carbone à la cellule",
+        "Stack integration": "Montage de la pile",
+        "Play tour": "Lecture",
+        "Pause tour": "Pause",
+        "Beijing": "Pékin",
+        "Zurich": "Zurich"
+      }
+    },
+    "sources": [
+      {
+        "ETH Zürich": "https://www.research-collection.ethz.ch/entities/publication/9f87bba9-843c-4b7a-b40d-92238c45d962",
+        "Water optics": "https://misclab.umeoce.maine.edu/boss/classes/RT_Weizmann/Chapter3.pdf#page=27",
+        "PSI": "https://www.psi.ch/en/media/15977/download?attachment="
+      },
+      {
+        "DOE · PEM": "https://www.energy.gov/cmei/fuels/parts-fuel-cell"
+      },
+      {
+        "DOE · Electrolysis": "https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis",
+        "DOE · Delivery": "https://www.energy.gov/cmei/fuels/hydrogen-delivery"
+      },
+      {
+        "NASA · Blue Marble": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+        "NASA · Night": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+        "NASA GIBS": "https://www.earthdata.nasa.gov/data/tools/gibs"
+      }
+    ]
+  }
+}

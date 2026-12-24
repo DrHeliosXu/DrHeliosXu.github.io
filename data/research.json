@@ -1,0 +1,3677 @@
+{
+  "SCALE_EXPONENTS": [
+    -6,
+    -1,
+    3,
+    6
+  ],
+  "FIELD_STORIES": [
+    {
+      "id": "beijing-villigen",
+      "routeZh":"中瑞",
+      "shortTitle":{"zh":"从北京到苏黎世的电池材料研究","en":"Battery materials, from Beijing to Zurich","fr":"Les matériaux, de Pékin à Zurich"},
+      "tab": {"zh":"能源材料","en":"Energy Materials","fr":"Matériaux pour l’énergie"},
+      "title": {"zh":"从光伏、锂电到燃料电池，我始终从材料出发提升电池效能","en":"Solar, lithium-ion and fuel cells: I start with materials to improve performance","fr":"Solaire, lithium-ion, piles à combustible : améliorer le rendement par les matériaux"},
+      "role": {"zh":"研究方法","en":"Research approach","fr":"Méthode de recherche"},
+      "connection": {"zh":"从材料结构理解电池性能","en":"Relating material structure to cell performance","fr":"Relier la structure des matériaux aux performances des cellules"},
+      "sides": [
+        {
+          "country": "CN",
+          "place": {"zh":"北京","en":"Beijing","fr":"Pékin"},
+          "subject": {"zh":"太阳能电池与锂电池","en":"Solar cells and lithium batteries","fr":"Cellules solaires et batteries au lithium"},
+          "year": "2013",
+          "body": {"zh":"在北京交通大学和中科院，我用电镜观察二氧化锡微球的内部结构，研究这种多孔材料在太阳能电池和锂电池中的应用。","en":"At Beijing Jiaotong University and the Chinese Academy of Sciences, I studied how the pore structure of tin oxide affects the performance of solar cells and lithium batteries.","fr":"À l’Université Jiaotong de Pékin et à l’Académie chinoise des sciences, j’ai étudié l’effet de la porosité de l’oxyde d’étain sur les performances des cellules solaires et des batteries au lithium."},
+          "thumb": "scale/tin-oxide-detail.webp",
+          "print": [491,203,2,0,487,203],
+          "original": "works/A003-2.png",
+          "caption": {"zh":"电镜下的二氧化锡微球","en":"Tin oxide grains under the electron microscope","fr":"Billes d’oxyde d’étain au microscope électronique"},
+          "links": [
+            {"id":"A003","label":{"zh":"本科论文","en":"BSc thesis","fr":"Mémoire de licence"}}
+          ]
+        },
+        {
+          "country": "CH",
+          "place": {"zh":"苏黎世","en":"Zurich","fr":"Zurich"},
+          "subject": {"zh":"氢燃料电池","en":"Hydrogen fuel cells","fr":"Piles à hydrogène"},
+          "year": "2021",
+          "body": {"zh":"在苏黎世联邦理工读博时，我用 X 射线追踪氢燃料电池碳纸中的水，观察积水如何堵塞孔隙、阻碍氧气传输。","en":"During my PhD at ETH Zurich, I applied the same approach to hydrogen fuel cells. X-rays revealed where water blocked the paths oxygen takes through carbon paper.","fr":"Pendant ma thèse à l’ETH Zurich, j’ai appliqué la même approche aux piles à hydrogène. Les rayons X ont révélé où l’eau bloquait le passage de l’oxygène dans le papier carbone."},
+          "thumb": "scale/fuel-cell-detail.webp",
+          "print": [468,172,3,0,465,170],
+          "original": "scale/fuel-cell-water.jpg",
+          "caption": {"zh":"燃料电池中的液态水（蓝色）","en":"Liquid water in a fuel cell, shown in blue","fr":"L’eau liquide dans la pile apparaît en bleu"},
+          "links": [
+            {"id":"A015","label":{"zh":"博士论文","en":"PhD thesis","fr":"Thèse"}},
+            {"id":"A014","label":"J. Power Sources"},
+            {"id":"A010","year":2020,"label":"Scientific Reports"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paris-tianjin",
+      "routeZh":"中法",
+      "shortTitle":{"zh":"从巴黎到天津的蓝藻预警课","en":"A French water model in Tianjin","fr":"Un modèle français pour les eaux de Tianjin"},
+      "tab": {"zh":"水资源","en":"Water Management","fr":"Gestion de l’eau"},
+      "title": {"zh":"从巴黎到天津，我用水质模型讲授蓝藻预警","tw":"從巴黎到天津，我用水質模型講授藍藻預警","en":"From Paris to Tianjin: teaching algal bloom forecasting","fr":"De Paris à Tianjin : former à la prévision des blooms algaux"},
+      "role": {"zh":"技术培训","en":"Technical training","fr":"Formation technique"},
+      "connection": {"zh":"以水库实测资料讲授建模","en":"Teaching modelling with reservoir observations","fr":"Enseigner la modélisation à partir des mesures du réservoir"},
+      "sides": [
+        {
+          "country": "FR",
+          "place": {"zh":"巴黎","en":"Paris","fr":"Paris"},
+          "subject": {"zh":"水质建模","en":"Water quality modelling","fr":"Modélisation de la qualité de l’eau"},
+          "year": "2015",
+          "body": {"zh":"法国路桥大学的研究团队将水库进出水量和气象数据输入水质模型，模拟藻类生长，预测蓝藻可能暴发的时间。","en":"At École des Ponts, researchers used reservoir inflows, outflows and weather data to forecast blooms of blue-green algae.","fr":"À l’École des Ponts, les chercheurs combinaient les débits entrants et sortants du réservoir avec les données météo pour prévoir les proliférations de cyanobactéries."},
+          "thumb": "scale/yuqiao-model-detail.webp",
+          "print": [660,330,31,16,399,299],
+          "original": "scale/yuqiao-model.jpg",
+          "caption": {"zh":"项目报告中的水体与生态模型","en":"The lake and ecosystem model in the project report","fr":"Le modèle du lac et de son écosystème, extrait du rapport"}
+        },
+        {
+          "country": "CN",
+          "place": {"zh":"天津","en":"Tianjin","fr":"Tianjin"},
+          "subject": {"zh":"水库预警","en":"Reservoir early warning","fr":"Alerte au réservoir"},
+          "year": "2015",
+          "body": {"zh":"我负责中法水资源合作项目的技术培训，以于桥水库为例，向海河水利委员会的同事讲解如何用当地观测数据预警藻华。","en":"I led technical training for the French–Chinese water project. Using Yuqiao Reservoir as a case study, I showed colleagues at the Haihe Water Conservancy Commission how local observations could help predict blooms.","fr":"J’ai assuré la formation technique du projet franco-chinois. À Yuqiao, j’ai montré à mes collègues de la commission du bassin du Haihe comment exploiter les relevés locaux pour anticiper les proliférations."},
+          "thumb": "scale/yuqiao-basin-detail.webp",
+          "print": [360,262,0,0,360,262],
+          "original": "scale/yuqiao-model.jpg",
+          "caption": {"zh":"于桥水库及其汇水区","en":"Yuqiao Reservoir and its catchment","fr":"Le réservoir de Yuqiao et son bassin versant"},
+          "links": [
+            {"id":"T001","label":{"zh":"于桥水库项目报告","en":"Yuqiao report","fr":"Rapport de Yuqiao"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psi-toyota",
+      "routeZh":"瑞日",
+      "shortTitle":{"zh":"把瑞士的成像技术带到丰田","en":"From Swiss imaging to diagnostics at Toyota","fr":"L’imagerie suisse chez Toyota"},
+      "tab": {"zh":"电池诊断","en":"4D Diagnostics","fr":"Diagnostic 4D"},
+      "title": {"zh":"我把四维成像技术带到丰田，诊断燃料电池积水","en":"I brought 4D imaging to Toyota to detect fuel cell flooding","fr":"Transfert de l’imagerie 4D à Toyota pour le diagnostic des piles"},
+      "role": {"zh":"技术转移","en":"Technology transfer","fr":"Transfert de technologie"},
+      "connection": {"zh":"从原位成像到排水性能诊断","en":"From operando imaging to drainage diagnostics","fr":"De l’imagerie en fonctionnement au diagnostic du drainage"},
+      "sides": [
+        {
+          "country":"CH",
+          "place":{"zh":"瑞士 PSI","en":"Swiss PSI","fr":"PSI, Suisse"},
+          "subject":{"zh":"原位成像","en":"Operando imaging","fr":"Imagerie en fonctionnement"},
+          "year":"2018",
+          "body":{"zh":"在瑞士光源，我们用 X 射线连续扫描运行中的燃料电池，逐帧重建液态水在碳纸孔隙中积聚和排出的过程。","en":"At PSI’s Swiss Light Source, we took successive X-ray scans of an operating fuel cell to reconstruct how water collected in the carbon paper and drained away.","fr":"À la Source de Lumière Suisse du PSI, nous avons suivi par tomographie X l’accumulation et l’évacuation de l’eau dans le papier carbone d’une pile en fonctionnement."},
+          "thumb":"scale/materials.jpg","original":"scale/materials.jpg",
+          "print":[638,426,108,52,401,319],
+          "caption":{"zh":"瑞士光源的燃料电池成像装置","en":"Fuel cell imaging setup at the Swiss Light Source","fr":"Dispositif d’imagerie de la pile à la Source de Lumière Suisse"},
+          "links": [
+            {"id":"T004","label":{"zh":"瑞士基金项目","en":"SNSF project","fr":"Projet FNS"}}
+          ]
+        },
+        {
+          "country":"JP",
+          "place":{"zh":"日本丰田","en":"Toyota Japan","fr":"Toyota, Japon"},
+          "subject":{"zh":"排水诊断","en":"Drainage diagnostics","fr":"Diagnostic du drainage"},
+          "year":"2018",
+          "body":{"zh":"我负责将这项成像技术从瑞士 PSI 转移到日本丰田。通过测量水在孔隙中所占的比例，我们比较了不同碳纸的排水性能。","en":"I led the transfer of this imaging technique from PSI to Toyota. We compared how well different carbon papers drained by measuring the fraction of pore space filled with water.","fr":"J’ai piloté le transfert de cette technique du PSI à Toyota. Pour comparer le drainage de différents papiers carbone, nous avons mesuré la fraction des pores occupée par l’eau."},
+          "thumb":"scale/water-transport.jpg","original":"scale/water-transport.jpg",
+          "print":[544,327,1,1,542,325],
+          "caption":{"zh":"合作论文图解：气体扩散层中的水传输","en":"Water transport in the gas diffusion layer, from our joint paper","fr":"Transport de l’eau dans la couche de diffusion, figure de notre publication commune"},
+          "links": [
+            {"id":"T003","label":{"zh":"项目报告","en":"Report","fr":"Rapport"}},
+            {"id":"A014","label":{"zh":"成像论文","en":"Imaging","fr":"Imagerie"}},
+            {"id":"A018","label":{"zh":"水淹诊断","en":"Flooding","fr":"Diagnostic"}},
+            {"id":"P005","label":{"zh":"欧洲专利申请","en":"EP filing","fr":"Brevet EP"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id":"heraeus-china",
+      "hidden":true,
+      "routeZh":"德中",
+      "shortTitle":{"zh":"德国催化材料与中国客户","en":"German catalysts for Chinese customers","fr":"Des catalyseurs allemands pour les clients chinois"},
+      "tab":{"zh":"氢能市场","en":"H₂ market","fr":"Marché H₂"},
+      "shortTab":{"en":"Market","fr":"Marché"},
+      "title":{"zh":"推进德国贵金属技术在中国市场的商业化落地","en":"Bringing German precious metal technologies to market in China","fr":"Métaux précieux : vendre la technologie allemande en Chine"},
+      "role":{"zh":"市场战略与技术销售","en":"Market strategy and technical sales","fr":"Stratégie commerciale et vente technique"},
+      "connection":{"zh":"贺利氏贵金属与中国氢能客户","en":"Heraeus Precious Metals and hydrogen customers in China","fr":"Heraeus Precious Metals et ses clients chinois de la filière hydrogène"},
+      "sides":[
+        {
+          "country":"DE","place":{"zh":"德国贺利氏","en":"Heraeus, Germany","fr":"Heraeus, Allemagne"},
+          "subject":{"zh":"贵金属催化材料","en":"Precious metal catalysts","fr":"Catalyseurs à métaux précieux"},
+          "year":"2026",
+          "body":{"zh":"在贺利氏贵金属，我负责中国氢能市场战略与技术销售，协助客户比较相同功率下不同催化剂的铂用量、寿命和回收价值。","en":"At Heraeus Precious Metals, I lead hydrogen market strategy and technical sales for China. I help customers compare catalysts at the same power output by platinum use, service life and recovery value.","fr":"Chez Heraeus Precious Metals, je suis responsable de la stratégie et des ventes techniques pour l’hydrogène en Chine. À puissance égale, je compare avec les clients la quantité de platine, la durée de vie et la valeur de recyclage des catalyseurs."},
+          "thumb":"scale/supported-catalyst.svg","original":"scale/supported-catalyst.svg",
+          "print":[640,240,85,11,483,225],
+          "caption":{"zh":"碳载铂催化剂结构示意，非产品显微图","en":"Platinum on a carbon support · schematic, not a product micrograph","fr":"Platine sur support carboné : schéma de principe, et non micrographie du produit"},
+          "links": [
+            {"caseIndex":0,"label":{"zh":"铱与绿氢","en":"Iridium & H₂","fr":"Iridium et H₂"}}
+          ]
+        },
+        {
+          "country":"CN","place":{"zh":"中国","en":"China","fr":"Chine"},
+          "subject":{"zh":"氢能客户选材","en":"Customer requirements","fr":"Choix des matériaux"},
+          "year":"2026",
+          "body":{"zh":"中国氢能市场竞争激烈，电堆迭代快。我把客户的运行工况和验证周期反馈给德国研发团队，共同制定送样和测试方案。","en":"Competition in China is intense, and stack designs change quickly. I bring customers’ operating conditions and test schedules to our German team so we can decide which materials to send and how to test them.","fr":"En Chine, la concurrence est vive et les piles évoluent vite. Je transmets à l’équipe allemande les conditions d’utilisation et les délais de validation des clients pour choisir les échantillons et définir les essais."},
+          "thumb":"works/E012-2.png","original":"works/E012-2.png",
+          "print":[592,810,19,21,562,207],
+          "caption":{"zh":"市场研究背景：我的中欧氢能战略论文（2024）","en":"Market context: my paper on hydrogen strategy in China and Europe (2024)","fr":"Contexte du marché : mon étude sur les stratégies hydrogène en Chine et en Europe (2024)"},
+          "links": [
+            {"id":"E012","label":{"zh":"中欧氢能战略","en":"Hydrogen strategy","fr":"Stratégies H₂"}},
+            {"caseIndex":1,"label":{"zh":"重卡成本","en":"Truck costs","fr":"Coût des camions"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id":"china-eu",
+      "routeZh":"欧中","routeTw":"歐中",
+      "shortTitle":{"zh":"用田忌赛马读中欧氢能战略","en":"China and the EU in the hydrogen race","fr":"La Chine et l’UE dans la course à l’hydrogène"},
+      "tab":{"zh":"氢能战略","en":"H₂ Strategy","fr":"Stratégie H₂"},
+      "title":{"zh":"用田忌赛马读中欧氢能布局：各自的好马该放在哪一程","en":"China and the EU: two strategies in the hydrogen race","fr":"Hydrogène : sur quoi misent la Chine et l’UE ?"},
+      "role":{"zh":"氢能战略比较研究","en":"Comparative policy research","fr":"Analyse comparée des stratégies industrielles"},
+      "connection":{"zh":"田忌赛马与氢能价值链的产业分工","en":"Tian Ji’s horse race and the hydrogen value chain","fr":"La course de chevaux de Tian Ji et la chaîne de valeur de l’hydrogène"},
+      "sides":[
+        {
+          "country":"EU","place":{"zh":"欧盟","en":"EU","fr":"UE"},
+          "subject":{"zh":"从工业需求到技术与标准","en":"Industrial demand and standards","fr":"Usages industriels et normes"},"year":"2024",
+          "body":{"zh":"欧洲的优势在于电解技术和低碳认证。对莱茵河沿岸的钢厂和化工厂而言，采购绿氢的关键是能核实减排量。","en":"In my analogy with Tian Ji’s horse race, Europe’s strongest entries are electrolysis and certification. Steel and chemical plants along the Rhine need to know how much carbon they can save before committing to buy hydrogen.","fr":"Dans mon parallèle avec la course de chevaux de Tian Ji, l’Europe mise sur l’électrolyse et la certification. Avant d’acheter de l’hydrogène, les aciéries et les usines chimiques du Rhin doivent pouvoir chiffrer les émissions évitées."},
+          "thumb":"scale/rhine-hydrogen.webp","original":"scale/rhine-hydrogen.webp",
+          "print":[1269,614,17,58,514,505],
+          "caption":{"zh":"鹿特丹至莱茵工业区：氢与二氧化碳走廊规划 · 论文图 18","en":"Rotterdam to the Rhine: proposed hydrogen and CO₂ corridor · Fig. 18","fr":"De Rotterdam au Rhin : projet de corridor hydrogène et CO₂ · fig. 18"},
+          "links": [
+            {"id":"E012","url":"https://arxiv.org/abs/2408.08874","label":{"zh":"中欧氢能战略论文","en":"China–EU paper","fr":"Étude Chine–UE"}}
+          ]
+        },
+        {
+          "country":"CN","place":{"zh":"中国","en":"China","fr":"Chine"},
+          "subject":{"zh":"从设备制造到规模化","en":"Manufacturing at scale","fr":"Produire à grande échelle"},"year":"2024",
+          "body":{"zh":"中国依靠规模化制造降低电解槽成本，再通过「西氢东送」等项目，将内蒙古的风光制氢与京津冀的工业需求相连。","en":"The proposed west–east pipeline would link Inner Mongolia’s wind and solar resources to industrial demand around Beijing. China can draw on its ability to mass-produce electrolysers and coordinate large projects to bring costs down.","fr":"Le projet de canalisation d’hydrogène relierait les sites de production de Mongolie-Intérieure aux industries de la région de Pékin. La Chine peut réduire les coûts en fabriquant les électrolyseurs en série et en coordonnant de grands projets."},
+          "thumb":"scale/inner-mongolia-hydrogen.webp","original":"scale/inner-mongolia-hydrogen.webp",
+          "print":[1251,581,22,58,555,510],
+          "caption":{"zh":"内蒙古至京津冀：规划中的「西氢东送」线路 · 论文图 16","en":"Proposed west–east hydrogen route to the Beijing region · Fig. 16","fr":"Projet de liaison vers la région de Pékin · fig. 16"},
+          "links": [
+            {"id":"C011","label":{"zh":"波恩会议","en":"Bonn conference","fr":"Conférence de Bonn"}}
+          ]
+        }
+      ]
+    }
+  ],
+  "SCALES": [
+    {
+      "year": "2021",
+      "institution": "ETH Zürich · PSI",
+      "plate": "tomography",
+      "photo": "works/A015-2.png",
+      "title": {
+        "zh": "看见燃料电池里的水",
+        "en": "Seeing water inside a fuel cell",
+        "fr": "Voir l’eau dans une pile à combustible"
+      },
+      "description": {
+        "zh": "同一张碳纸，在 40 °C 和 80 °C 下，水会沿着相同的孔隙流动吗？在瑞士光源，我们用亚秒级 X 射线断层成像，逐帧重建燃料电池运行时液态水的三维分布。",
+        "en": "Does water follow the same paths through carbon paper at 40 °C and 80 °C? At the Swiss Light Source, we used subsecond X-ray tomography to reconstruct the distribution of liquid water in a working fuel cell, frame by frame.",
+        "fr": "À 40 °C et à 80 °C, l’eau suit-elle les mêmes chemins dans le papier carbone ? À la Source de Lumière Suisse, nous avons reconstitué en 3D, à intervalles de moins d’une seconde, la répartition de l’eau dans une pile en marche."
+      },
+      "alt": {
+        "zh": "40 °C 与 80 °C 下的断层图像及液态水三维重建",
+        "en": "X-ray slices and 3D water maps at 40 °C and 80 °C",
+        "fr": "Coupes et cartes 3D de l’eau à 40 °C et 80 °C"
+      },
+      "links": [
+        {
+          "id": "A015",
+          "label": {
+            "zh": "博士论文 · ETH Zürich",
+            "en": "ETH doctoral thesis",
+            "fr": "Thèse · ETH Zurich"
+          }
+        },
+        {
+          "id": "A014",
+          "label": "Journal of Power Sources"
+        },
+        {
+          "id": "A010",
+          "label": "Scientific Reports"
+        }
+      ]
+    },
+    {
+      "year": "2024–2025",
+      "institution": "Freudenberg Power Systems",
+      "photo": "works/A018-2.png",
+      "title": {
+        "zh": "怎样提前发现燃料电池水淹？",
+        "en": "Detecting flooding before a fuel cell fails",
+        "fr": "Comment détecter le noyage d’une pile ?"
+      },
+      "description": {
+        "zh": "水太少，膜会变干；水太多，氧气又到不了催化层。我们把电池的阻抗信号按弛豫时间分解，在运行中区分膜干燥和阴极水淹，并进一步研究如何监测水淹程度。",
+        "en": "Too little water dries out the membrane. Too much blocks oxygen transport. By separating impedance signals by relaxation time, we distinguished drying from cathode flooding in an operating cell and explored how to monitor its severity.",
+        "fr": "Trop peu d’eau assèche la membrane, trop d’eau freine l’arrivée d’oxygène. L’analyse des temps de relaxation du signal d’impédance nous a permis de distinguer l’assèchement du noyage de la cathode en fonctionnement."
+      },
+      "alt": {
+        "zh": "从电化学阻抗谱到弛豫时间分布",
+        "en": "From impedance spectra to relaxation times",
+        "fr": "Du spectre d’impédance aux temps de relaxation"
+      },
+      "links": [
+        {
+          "id": "A018",
+          "label": "Journal of Power Sources"
+        },
+        {
+          "id": "P005",
+          "label": {
+            "zh": "欧洲专利申请 EP4841721A1",
+            "en": "Patent application EP4841721A1",
+            "fr": "Demande de brevet EP4841721A1"
+          }
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "institution": "Heraeus Precious Metals",
+      "plate": "platinum",
+      "photo": "scale/industry.jpg",
+      "title": {
+        "zh": "贵金属催化剂，从实验室到量产",
+        "en": "Scaling up precious metal catalysts",
+        "fr": "Produire des catalyseurs à grande échelle"
+      },
+      "description": {
+        "zh": "一辆氢能重卡少用一克铂，车队能省下多少钱？在贺利氏，我关注德国研发的催化材料如何进入中国市场，把用铂量、金属价格和回收价值放在一起算。",
+        "en": "What is a gram of platinum worth across a fleet of hydrogen trucks? At Heraeus, I study how catalysts developed in Germany can reach the Chinese market, weighing platinum loading against metal prices and recovery value.",
+        "fr": "Que vaut un gramme de platine à l’échelle d’une flotte de camions à hydrogène ? Chez Heraeus, j’étudie le marché chinois pour des catalyseurs développés en Allemagne, en tenant compte du prix du platine et de sa valeur au recyclage."
+      },
+      "alt": {
+        "zh": "产业技术展厅",
+        "en": "Industrial technology exhibition",
+        "fr": "Exposition de technologies industrielles"
+      },
+      "links": [
+        {
+          "caseIndex": 1,
+          "label": {
+            "zh": "氢能重卡成本推演",
+            "en": "Compare truck costs",
+            "fr": "Comparer les coûts des camions"
+          }
+        },
+        {
+          "caseIndex": 0,
+          "label": {
+            "zh": "铱与绿氢",
+            "en": "Iridium and green hydrogen",
+            "fr": "Iridium et hydrogène vert"
+          }
+        }
+      ]
+    },
+    {
+      "year": "2023–2024",
+      "institution": "UNFCCC · IRENA-IEW",
+      "photo": "scale/policy.jpg",
+      "title": {
+        "zh": "中欧氢能产业的不同选择",
+        "en": "Hydrogen strategies in China and Europe",
+        "fr": "Les choix de la Chine et de l’Europe pour l’hydrogène"
+      },
+      "description": {
+        "zh": "同样是发展氢能，应该先扩大制氢规模，还是先找到愿意买氢的用户？我借用田忌赛马的故事，比较中国和欧洲如何根据各自的产业基础，选择优先投入的环节。",
+        "en": "Should investment in hydrogen start with production capacity or with securing buyers? Drawing on the story of Tian Ji’s horse race, I compare where China and Europe can put their industrial strengths to work along the hydrogen value chain.",
+        "fr": "Faut-il d’abord produire davantage d’hydrogène ou trouver des acheteurs ? À partir du récit de la course de chevaux de Tian Ji, je compare les investissements que la Chine et l’Europe pourraient privilégier selon leurs atouts industriels."
+      },
+      "alt": {
+        "zh": "联合国气候变化大会 · 波恩，2023",
+        "en": "UN Climate Change Conference · Bonn, 2023",
+        "fr": "Conférence de l’ONU sur le climat · Bonn, 2023"
+      },
+      "links": [
+        {
+          "id": "E012",
+          "label": {
+            "zh": "中欧氢能战略 · 论文",
+            "en": "Strategy paper · arXiv",
+            "fr": "Étude · arXiv"
+          }
+        },
+        {
+          "id": "C011",
+          "label": {
+            "zh": "波恩会议 · UNFCCC",
+            "en": "Bonn conference · UNFCCC",
+            "fr": "Conférence de Bonn · CCNUCC"
+          }
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "institution": "PSI · Toyota Motor Europe",
+      "photo": "scale/materials.jpg",
+      "title": {
+        "zh": "把四维成像技术带到丰田",
+        "en": "Bringing 4D imaging to Toyota",
+        "fr": "Le transfert de l’imagerie 4D à Toyota"
+      },
+      "description": {
+        "zh": "要比较两种碳纸的排水性能，既要看清微小的孔隙，也要跟得上水的移动。在 PSI 与丰田的合作中，我负责四维 X 射线成像技术转移，用这套方法测量燃料电池气体扩散层的含水饱和度。",
+        "en": "Comparing how two carbon papers drain requires fine spatial detail and fast scans. In a collaboration between PSI and Toyota, I led the transfer of 4D X-ray imaging technology to measure water saturation in fuel cell gas diffusion layers.",
+        "fr": "Pour comparer le drainage de deux papiers carbone, il faut distinguer les pores et suivre l’eau en mouvement. Dans le cadre de la collaboration entre le PSI et Toyota, j’ai piloté le transfert de l’imagerie X en 4D pour mesurer la saturation en eau des couches de diffusion de gaz."
+      },
+      "alt": {
+        "zh": "瑞士光源 · 燃料电池原位成像实验装置",
+        "en": "Fuel cell imaging setup at the Swiss Light Source",
+        "fr": "Dispositif d’imagerie à la Source de Lumière Suisse"
+      },
+      "links": [
+        {
+          "id": "T003",
+          "label": {
+            "zh": "技术转移记录 · T003",
+            "en": "Transfer record · T003",
+            "fr": "Fiche de transfert · T003"
+          }
+        },
+        {
+          "id": "T004",
+          "label": {
+            "zh": "相关研究 · 瑞士国家科学基金",
+            "en": "Related research · SNSF",
+            "fr": "Projet associé · FNS"
+          }
+        }
+      ]
+    }
+  ],
+  "CITIES": [
+    {
+      "id": "washington",
+      "airports": ["IAD", "DCA", "BWI"],
+      "greeting": "Yo! Sup?",
+      "flag": "US",
+      "lat": "38.9°N",
+      "lon": "77.0°W",
+      "tz": "America/New_York",
+      "tzAbbr": "EST",
+      "name": {
+        "zh": "华盛顿",
+        "en": "Washington",
+        "fr": "Washington"
+      },
+      "body": {
+        "zh": "美国昆藤商学院 · MBA 全额奖学金",
+        "en": "Quantic MBA scholarship",
+        "fr": "Bourse MBA de Quantic"
+      },
+      "scaleIndex": 3
+    },
+    {
+      "id": "oxford",
+      "airports": ["OXF", "LHR"],
+      "greeting": "Good Morrow!",
+      "flag": "GB",
+      "lat": "51.8°N",
+      "lon": "1.3°W",
+      "tz": "Europe/London",
+      "tzAbbr": "GMT",
+      "name": {
+        "zh": "牛津",
+        "en": "Oxford",
+        "fr": "Oxford"
+      },
+      "body": {
+        "zh": "牛津能源研究所访学 · 中欧氢能战略",
+        "en": "China–EU hydrogen strategies at OIES",
+        "fr": "Stratégies hydrogène Chine–UE à l’OIES"
+      }
+    },
+    {
+      "id": "paris",
+      "airports": ["CDG", "ORY"],
+      "port": "FR PAR",
+      "greeting": "Bonjour!",
+      "flag": "FR",
+      "lat": "48.9°N",
+      "lon": "2.3°E",
+      "tz": "Europe/Paris",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "巴黎",
+        "en": "Paris",
+        "fr": "Paris"
+      },
+      "scaleIndex": 2
+    },
+    {
+      "id": "geneva",
+      "airports": ["GVA"],
+      "greeting": "Salut!",
+      "flag": "CH",
+      "lat": "46.2°N",
+      "lon": "6.1°E",
+      "tz": "Europe/Zurich",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "日内瓦",
+        "en": "Geneva",
+        "fr": "Genève"
+      },
+      "scaleIndex": 3
+    },
+    {
+      "id": "bonn",
+      "airports": ["CGN"],
+      "port": "DE BON",
+      "greeting": "Tach!",
+      "flag": "DE",
+      "lat": "50.7°N",
+      "lon": "7.1°E",
+      "tz": "Europe/Berlin",
+      "tzAbbr": "CET",
+      "name": {"zh":"波恩","en":"Bonn","fr":"Bonn"},
+      "body": {
+        "zh": "联合国波恩气候变化大会 · 平行分会主席兼发言人",
+        "en": "UNFCCC Bonn Climate Change Conference · Parallel Session Chair and Speaker",
+        "fr": "Conférence de Bonn sur le climat (CCNUCC) · Président de session parallèle et intervenant"
+      },
+      "scaleIndex": 3
+    },
+    {
+      "id": "turin",
+      "note": {
+        "zh":"在都灵校区的汽车产业项目中，我从整车企业的角度，重新看待自己曾在实验室研究的材料和零部件。",
+        "en":"An automotive project at the Turin campus gave me a carmaker’s perspective on the materials and components I had studied in the lab.",
+        "fr":"Un projet automobile sur le campus de Turin m’a permis de revoir, du point de vue du constructeur, les matériaux et composants étudiés au laboratoire."
+      },
+      "airports": ["TRN"],
+      "greeting": "Ciao!",
+      "flag": "IT",
+      "lat": "45.1°N",
+      "lon": "7.7°E",
+      "tz": "Europe/Rome",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "都灵",
+        "en": "Turin",
+        "fr": "Turin"
+      },
+      "body": {
+        "zh": "欧洲工程师商学院都灵校区 · 汽车产业项目",
+        "en": "Automotive projects at CDI Turin",
+        "fr": "Projets automobiles au CDI de Turin"
+      },
+      "scaleIndex": 2
+    },
+    {
+      "id": "zurich",
+      "airports": ["ZRH"],
+      "greeting": "Grüezi!",
+      "flag": "CH",
+      "lat": "47.4°N",
+      "lon": "8.5°E",
+      "tz": "Europe/Zurich",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "苏黎世",
+        "en": "Zurich",
+        "fr": "Zurich"
+      },
+      "body": {
+        "zh": "苏黎世联邦理工大学博士 · 在瑞士光源追踪燃料电池中的水",
+        "en": "PhD at ETH: imaging water in fuel cells at PSI",
+        "fr": "Doctorat à l’ETH : imagerie de l’eau dans les piles au PSI"
+      },
+      "scaleIndex": 0
+    },
+    {
+      "id": "frankfurt",
+      "airports": ["FRA"],
+      "port": "DE FRA",
+      "greeting": "Ei Gude!",
+      "flag": "DE",
+      "lat": "50.1°N",
+      "lon": "8.7°E",
+      "tz": "Europe/Berlin",
+      "tzAbbr": "CET",
+      "resident": true,
+      "name": {
+        "zh": "法兰克福",
+        "en": "Frankfurt",
+        "fr": "Francfort"
+      },
+      "body": {
+        "zh": "贺利氏贵金属 · 中国氢能市场与铂族金属回收",
+        "en": "Hydrogen markets and metals recycling at Heraeus",
+        "fr": "Hydrogène et recyclage chez Heraeus"
+      },
+      "scaleIndex": 2
+    },
+    {
+      "id": "stgallen",
+      "airports": ["ACH"],
+      "greeting": "Hoi!",
+      "flag": "CH",
+      "lat": "47.4°N",
+      "lon": "9.4°E",
+      "tz": "Europe/Zurich",
+      "tzAbbr": "CET",
+      "name": {"zh":"圣加仑","tw":"聖加侖","en":"St. Gallen","fr":"Saint-Gall"},
+      "body": {
+        "zh": "第 52、53 届圣加仑论坛「明日领袖」全球征文大赛学术评审",
+        "en": "Academic jury for the 52nd and 53rd St. Gallen Symposium Global Essay Competitions",
+        "fr": "Jury académique du concours mondial de rédaction des 52ᵉ et 53ᵉ éditions du Symposium de Saint-Gall"
+      },
+      "scaleIndex": 3
+    },
+    {
+      "id": "hamburg",
+      "airports": ["HAM"],
+      "port": "DE HAM",
+      "greeting": "Moin Moin!",
+      "flag": "DE",
+      "lat": "53.6°N",
+      "lon": "10.0°E",
+      "tz": "Europe/Berlin",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "汉堡",
+        "en": "Hamburg",
+        "fr": "Hambourg"
+      },
+      "body": {
+        "zh": "欧洲自由电子激光器 · X 射线分束延迟线测试台设计与搭建",
+        "en": "Split-and-delay test stand at European XFEL",
+        "fr": "Banc de test optique à European XFEL"
+      },
+      "scaleIndex": 0
+    },
+    {
+      "id": "munich",
+      "airports": ["MUC"],
+      "greeting": "Servus!",
+      "flag": "DE",
+      "lat": "48.1°N",
+      "lon": "11.6°E",
+      "tz": "Europe/Berlin",
+      "tzAbbr": "CET",
+      "name": {
+        "zh": "慕尼黑",
+        "en": "Munich",
+        "fr": "Munich"
+      },
+      "scaleIndex": 1
+    },
+    {
+      "id": "salzburg",
+      "airports": ["SZG"],
+      "greeting": "Grüß Gott!",
+      "flag": "AT",
+      "lat": "47.8°N",
+      "lon": "13.0°E",
+      "tz": "Europe/Vienna",
+      "tzAbbr": "CET",
+      "name": {"zh":"萨尔茨堡","en":"Salzburg","fr":"Salzbourg"},
+      "body": {
+        "zh": "萨尔茨堡全球论坛学者 · 科技与社会的连接",
+        "en": "Salzburg Global Fellow · Connecting Technologies and Society",
+        "fr": "Salzburg Global Fellow · Les liens entre technologies et société"
+      },
+      "scaleIndex": 3
+    },
+    {
+      "id": "beijing",
+      "extraLogos": ["CAS"],
+      "extraOrg": {"zh":"中国科学院","en":"Chinese Academy of Sciences","fr":"Académie chinoise des sciences"},
+      "extraRole": {"zh":"本科科研学生","en":"Undergraduate Researcher","fr":"Étudiant-chercheur"},
+      "extraPeriods": ["2012 – 2013"],
+      "body": {
+        "zh": "中国科学院光伏与储能材料研究（2012–2013）",
+        "en": "Undergraduate research on solar cells and batteries at CAS (2012–2013)",
+        "fr": "Recherche sur les cellules solaires et les batteries à la CAS pendant la licence (2012–2013)"
+      },
+      "airports": ["PEK", "PKX"],
+      "greeting": "Nín Hǎo!",
+      "flag": "CN",
+      "lat": "39.9°N",
+      "lon": "116.4°E",
+      "tz": "Asia/Shanghai",
+      "tzAbbr": "CST",
+      "name": {
+        "zh": "北京",
+        "en": "Beijing",
+        "fr": "Pékin"
+      },
+      "scaleIndex": 0
+    },
+    {
+      "id": "tokyo",
+      "airports": ["HND", "NRT"],
+      "port": "JP TYO",
+      "greeting": "Konnichiwa!",
+      "flag": "JP",
+      "lat": "35.7°N",
+      "lon": "139.7°E",
+      "tz": "Asia/Tokyo",
+      "tzAbbr": "JST",
+      "name": {"zh":"东京","tw":"東京","en":"Tokyo","fr":"Tokyo"},
+      "body": {
+        "zh": "丰田汽车 · 瑞日碳材料与四维 X 射线成像技术转移",
+        "en": "Toyota · Swiss–Japanese technology transfer in carbon materials and 4D X-ray imaging",
+        "fr": "Toyota · Transfert de technologie Suisse–Japon en matériaux carbonés et imagerie 4D aux rayons X"
+      },
+      "scaleIndex": 0
+    }
+  ],
+  "TEA": {
+    "headings": {
+      "zh": [
+        "技术与资源",
+        "经济变量",
+        "市场与制度"
+      ],
+      "en": [
+        "Technology & resources",
+        "Economics",
+        "Markets & policy"
+      ],
+      "fr": [
+        "Technique et ressources",
+        "Économie",
+        "Marchés et politiques"
+      ]
+    },
+    "scenario": {
+      "zh": "情景推演",
+      "en": "Scenarios",
+      "fr": "Scénarios"
+    },
+    "expand": { "zh": "展开", "en": "Expand", "fr": "Déplier" },
+    "collapse": { "zh": "收起", "en": "Collapse", "fr": "Replier" },
+    "cases": [
+      {
+        "title": {
+          "zh": "铱与绿氢",
+          "en": "Iridium & green H₂",
+          "fr": "Iridium et H₂ vert"
+        },
+        "columns": [
+          {
+            "nodes": [
+              {
+                "id": "mine",
+                "label": {
+                  "zh": "铱矿商",
+                  "en": "Ir miner",
+                  "fr": "Mine d’Ir"
+                },
+                "question": {
+                  "zh": "铱价翻倍，还是矿端限供，哪个更伤项目？",
+                  "en": "A price spike or an export cap?",
+                  "fr": "Flambée des prix ou restriction des volumes ?"
+                },
+                "analysis": {
+                  "zh": "单纯涨价会增加首装支出，也会抬高回收残值。限供还会让电堆无法按期投产。比较两种冲击时，我先看实际交付量，再看每公斤氢分摊的投资。",
+                  "en": "A higher price raises both up-front spend and salvage. Restricted supply can also idle stacks. Compare actual deliveries before allocating capital per kilogram.",
+                  "fr": "Un prix élevé augmente l’investissement et la valeur de récupération. Un quota peut immobiliser les piles. Je compare les livraisons avant de répartir le capital par kilo."
+                },
+                "links": [
+                  "refiner"
+                ],
+                "king": true
+              },
+              {
+                "id": "refiner",
+                "label": {
+                  "zh": "精炼厂",
+                  "en": "Refiner",
+                  "fr": "Affineur"
+                },
+                "question": {
+                  "zh": "原生铱和再生铱能否合批？",
+                  "en": "Can the refiner blend both sources?",
+                  "fr": "Peut-on réunir les deux sources ?"
+                },
+                "analysis": {
+                  "zh": "矿料和回收料都要精炼到催化剂要求的纯度。本局只计算投产前已经验收的金属。",
+                  "en": "Both sources must meet catalyst purity specifications. Only metal cleared before commissioning counts here.",
+                  "fr": "Les deux sources doivent atteindre la pureté requise. Seul le métal validé avant la mise en service est compté."
+                },
+                "links": [
+                  "loading"
+                ]
+              },
+              {
+                "id": "loading",
+                "label": {
+                  "zh": "催化剂厂",
+                  "en": "Catalyst maker",
+                  "fr": "Catalyse"
+                },
+                "question": {
+                  "zh": "少用一半铱，能多装多少电堆？",
+                  "en": "What if iridium intensity halves?",
+                  "fr": "Que change une charge divisée par deux ?"
+                },
+                "analysis": {
+                  "zh": "同一批铱在单位用量减半时能支撑两倍装机。项目上限仍是 100 MW，低载量方案还要通过耐久性验证。",
+                  "en": "Halving iridium intensity doubles the capacity supported by the same stock. The site still caps out at 100 MW and durability must be proven.",
+                  "fr": "Une charge divisée par deux double la puissance possible à stock égal. Le site reste limité à 100 MW et la durée de vie doit être validée."
+                },
+                "links": [
+                  "membrane"
+                ]
+              },
+              {
+                "id": "membrane",
+                "label": {
+                  "zh": "膜电极厂",
+                  "en": "MEA maker",
+                  "fr": "Fabricant MEA"
+                },
+                "question": {
+                  "zh": "涂布损耗由谁承担？",
+                  "en": "Who covers coating losses?",
+                  "fr": "Qui assume les pertes de dépôt ?"
+                },
+                "analysis": {
+                  "zh": "催化剂涂在膜上，边角料中的铱可以回收。合同要分清投料和成品含铱量，本局忽略制造损耗。",
+                  "en": "Catalyst is coated onto membranes. Trim scrap can be recovered. Separate input metal from finished content; this model ignores process losses.",
+                  "fr": "Le catalyseur est déposé sur la membrane. Les chutes sont recyclables. Le modèle néglige les pertes de fabrication."
+                },
+                "links": [
+                  "stack"
+                ]
+              },
+              {
+                "id": "stack",
+                "label": {
+                  "zh": "电堆厂",
+                  "en": "Stack maker",
+                  "fr": "Empileur"
+                },
+                "question": {
+                  "zh": "换堆会挤占新项目的铱吗？",
+                  "en": "Do replacements compete for iridium?",
+                  "fr": "Les remplacements mobilisent-ils du métal ?"
+                },
+                "analysis": {
+                  "zh": "电堆厂把膜电极组装成堆。若首批装机和旧堆更换撞期，就要从同一批铱中预留维修份额。",
+                  "en": "The stack maker assembles membrane electrodes. If replacements fall due during commissioning, service stock must be set aside.",
+                  "fr": "Le fabricant assemble les membranes. En cas de chevauchement avec un remplacement, il faut réserver du métal pour la maintenance."
+                },
+                "links": [
+                  "oem"
+                ]
+              },
+              {
+                "id": "oem",
+                "label": {
+                  "zh": "电解槽厂",
+                  "en": "PEM supplier",
+                  "fr": "Intégrateur"
+                },
+                "question": {
+                  "zh": "能交几兆瓦的设备？",
+                  "en": "How many MW can ship?",
+                  "fr": "Quelle puissance peut être livrée ?"
+                },
+                "analysis": {
+                  "zh": "电解槽厂集成电堆和辅助系统。把可用铱公斤数除以每千瓦用铱克数，得到铱能支持的兆瓦数。",
+                  "en": "The integrator packages stacks and auxiliaries. Divide kg of available Ir by g/kW to get MW supported by metal supply.",
+                  "fr": "L’intégrateur réunit les piles et les auxiliaires. Le stock en kg divisé par la charge en g/kW donne la puissance en MW."
+                },
+                "links": [
+                  "gap"
+                ]
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "gap",
+                "label": {
+                  "zh": "制氢厂",
+                  "en": "H₂ plant",
+                  "fr": "Usine H₂"
+                },
+                "question": {
+                  "zh": "100 MW 的项目，先缺铱还是先缺订单？",
+                  "en": "Iridium or offtake: what limits a 100 MW plant?",
+                  "fr": "Quel frein pour 100 MW : iridium ou débouchés ?"
+                },
+                "analysis": {
+                  "zh": "基准年满负荷 4,000 小时、电耗 50 kWh/kg，满产可供氢 8,000 吨。初始订单只有 7,000 吨。多签订单能摊薄固定成本，但一旦铱供应受阻，已建厂房仍要付钱。",
+                  "en": "At 4,000 hours and 50 kWh/kg, the baseline plant can produce 8,000 t/year against 7,000 t of orders. More sales spread fixed costs, but a metal shortage leaves committed capital idle.",
+                  "fr": "À 4 000 h et 50 kWh/kg, le site fournit 8 000 t/an pour 7 000 t de commandes. Les ventes diluent les coûts fixes, mais une pénurie immobilise du capital."
+                },
+                "links": [
+                  "buyer"
+                ]
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "buyer",
+                "label": {
+                  "zh": "承购商",
+                  "en": "Offtaker",
+                  "fr": "Acheteur"
+                },
+                "question": {
+                  "zh": "谁来承担交付风险？",
+                  "en": "Who bears delivery risk?",
+                  "fr": "Qui porte le risque de livraison ?"
+                },
+                "analysis": {
+                  "zh": "承购商汇总各家用氢订单，向制氢厂签一份长协。下游订单只计一次，合同总量不再重复相加。",
+                  "en": "The offtaker pools customer orders under one long-term contract. The aggregate contract is not counted again.",
+                  "fr": "L’acheteur regroupe les commandes dans un seul contrat à long terme. Ce contrat ne s’ajoute pas aux volumes des clients."
+                },
+                "links": [
+                  "pipe",
+                  "truck"
+                ],
+                "king": true
+              },
+              {
+                "id": "pipe",
+                "label": {
+                  "zh": "管网商",
+                  "en": "Pipeline",
+                  "fr": "Gazoduc"
+                },
+                "question": {
+                  "zh": "管网能否接入连续用氢的工厂？",
+                  "en": "Which buyers need pipeline access?",
+                  "fr": "Quelles usines raccorder au réseau ?"
+                },
+                "analysis": {
+                  "zh": "本局炼厂和合成氨厂共用一条供氢管线。新客户接入前，应核实高峰流量和压力要求；此处假设运力充足。",
+                  "en": "The refinery and ammonia plant share a pipeline. Check peak flows and pressure before adding buyers. Transport is assumed unconstrained.",
+                  "fr": "La raffinerie et l’usine d’ammoniac partagent un gazoduc. Il faut vérifier débit et pression. Ici la capacité de transport est supposée suffisante."
+                },
+                "links": [
+                  "oil",
+                  "ammonia"
+                ]
+              },
+              {
+                "id": "truck",
+                "label": {
+                  "zh": "管束车队",
+                  "en": "Tube trailers",
+                  "fr": "Transporteur"
+                },
+                "question": {
+                  "zh": "小批量订单如何交付？",
+                  "en": "How are smaller lots delivered?",
+                  "fr": "Comment livrer les petits volumes ?"
+                },
+                "analysis": {
+                  "zh": "本局小型甲醇示范厂由管束车供氢。新增加氢站可以共用车队，但装卸和往返时间会决定需要多少辆车。",
+                  "en": "Trailers serve the pilot methanol plant. A station can share the fleet, but loading and return times determine fleet size.",
+                  "fr": "Le pilote de méthanol est livré par remorque. Une station peut partager la flotte, dont la taille dépend du temps de rotation."
+                },
+                "links": [
+                  "methanol"
+                ]
+              },
+              {
+                "id": "oil",
+                "label": {
+                  "zh": "炼厂",
+                  "en": "Refinery",
+                  "fr": "Raffinerie"
+                },
+                "question": {
+                  "zh": "炼厂每年承购 3,500 吨",
+                  "en": "Refinery · 3,500 t/year",
+                  "fr": "Raffinerie · 3 500 t/an"
+                },
+                "analysis": {
+                  "zh": "炼厂用氢做加氢处理。这里假设绿氢替代一部分现有供氢，炼厂仍保留备用氢源。",
+                  "en": "Hydrotreating needs hydrogen. Green hydrogen replaces part of existing supply, with a backup source retained.",
+                  "fr": "L’hydrotraitement consomme de l’hydrogène. Une partie est remplacée par de l’hydrogène vert, avec une source de secours."
+                },
+                "links": [],
+                "quantity": 3500
+              },
+              {
+                "id": "ammonia",
+                "label": {
+                  "zh": "合成氨厂",
+                  "en": "Ammonia",
+                  "fr": "Ammoniac"
+                },
+                "question": {
+                  "zh": "合成氨厂每年承购 3,000 吨",
+                  "en": "Ammonia · 3,000 t/year",
+                  "fr": "Ammoniac · 3 000 t/an"
+                },
+                "analysis": {
+                  "zh": "氢是合成氨的原料。即使全年供需平衡，连续生产也需要储氢或备用供应来应对绿电波动。",
+                  "en": "Hydrogen is a feedstock for ammonia. Continuous production still needs storage or backup when renewable generation falls.",
+                  "fr": "L’hydrogène entre dans la synthèse de l’ammoniac. Une production continue exige du stockage ou une solution de secours."
+                },
+                "links": [],
+                "quantity": 3000
+              },
+              {
+                "id": "methanol",
+                "label": {
+                  "zh": "甲醇厂",
+                  "en": "Methanol",
+                  "fr": "Méthanol"
+                },
+                "question": {
+                  "zh": "甲醇示范厂每年承购 500 吨",
+                  "en": "Methanol pilot · 500 t/year",
+                  "fr": "Méthanol pilote · 500 t/an"
+                },
+                "analysis": {
+                  "zh": "示范厂用绿氢和捕集的二氧化碳合成甲醇。签供氢合同前还要确认碳源。",
+                  "en": "The pilot combines green hydrogen with captured CO₂. Secure the carbon source before signing the hydrogen contract.",
+                  "fr": "Le pilote combine hydrogène vert et CO₂ capté. Il faut sécuriser la source de carbone avant de signer."
+                },
+                "links": [],
+                "quantity": 500
+              }
+            ]
+          }
+        ],
+        "initial": "gap",
+        "sources": [
+          {
+            "label": {
+              "zh": "中欧氢能战略 · 徐泓",
+              "en": "Hydrogen in China and the EU · H. Xu",
+              "fr": "L’hydrogène en Chine et en Europe · H. Xu"
+            },
+            "url": "https://arxiv.org/abs/2408.08874"
+          },
+          {
+            "label": {
+              "zh": "水电解技术评估 · 美国能源部",
+              "en": "Electrolysis assessment · US DOE",
+              "fr": "Évaluation de l’électrolyse · DOE"
+            },
+            "url": "https://www.energy.gov/sites/default/files/2024-12/hydrogen-shot-water-electrolysis-technology-assessment.pdf#page=28"
+          },
+          {
+            "label": {
+              "zh": "电解槽测试规程 · 欧盟 JRC",
+              "en": "Electrolyser test protocols · EU JRC",
+              "fr": "Protocoles d’essai · JRC"
+            },
+            "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC122565"
+          },
+          {
+            "label": {
+              "zh": "铱回收 · 贺利氏",
+              "en": "Ir recycling · Heraeus",
+              "fr": "Recyclage · Heraeus"
+            },
+            "url": "https://www.heraeus-precious-metals.com/en/company/press-and-news/heraeus-precious-metals-developing-next-generation-recycling-technologies-for-h2giga-initiative-to-support-hydrogen-ramp-up/"
+          },
+          {
+            "label": {
+              "zh": "氢能需求 · IEA",
+              "en": "Hydrogen demand · IEA",
+              "fr": "Demande · AIE"
+            },
+            "url": "https://www.iea.org/reports/global-hydrogen-review-2025/demand"
+          },
+          {
+            "label": {
+              "zh": "平准化制氢成本 · IEA",
+              "en": "LCOH · IEA",
+              "fr": "Coût actualisé · AIE"
+            },
+            "url": "https://www.iea.org/data-and-statistics/data-tools/levelised-cost-of-hydrogen-maps"
+          },
+          {
+            "label": {
+              "zh": "可再生氢认定 · 欧盟",
+              "en": "RFNBO · EU",
+              "fr": "RFNBO · UE"
+            },
+            "url": "https://energy.ec.europa.eu/news/renewable-hydrogen-production-new-rules-formally-adopted-2023-06-20_en"
+          }
+        ],
+        "id": "ir",
+        "flag": "EU",
+        "params": [
+          {
+            "label": {
+              "zh": "单位功率用铱量",
+              "en": "Ir intensity",
+              "fr": "Intensité en Ir"
+            },
+            "min": 0.05,
+            "max": 0.6,
+            "step": 0.01,
+            "unit": "g/kW",
+            "key": "loading"
+          },
+          {
+            "label": {
+              "zh": "原生铱合同量",
+              "en": "Primary Ir contract",
+              "fr": "Ir sous contrat"
+            },
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "kg",
+            "key": "volume"
+          },
+          {
+            "key": "irPrice",
+            "min": 20,
+            "max": 500,
+            "step": 5,
+            "unit": "€/g",
+            "label": {
+              "zh": "铱基准价",
+              "en": "Ir reference price",
+              "fr": "Prix de l’iridium"
+            }
+          },
+          {
+            "key": "recovery",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "unit": "%",
+            "label": {
+              "zh": "期末铱回收率",
+              "en": "End-of-life Ir recovery",
+              "fr": "Récupération finale d’Ir"
+            }
+          },
+          {
+            "key": "power",
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "€/MWh",
+            "label": {
+              "zh": "购电价",
+              "en": "Electricity price",
+              "fr": "Prix de l’électricité"
+            }
+          },
+          {
+            "key": "hours",
+            "min": 1000,
+            "max": 8000,
+            "step": 100,
+            "unit": "h",
+            "label": {
+              "zh": "年满负荷小时",
+              "en": "Full-load hours/year",
+              "fr": "Heures à pleine charge/an"
+            }
+          },
+          {
+            "key": "sale",
+            "min": 1,
+            "max": 12,
+            "step": 0.1,
+            "unit": "€/kg",
+            "label": {
+              "zh": "承购氢价",
+              "en": "Offtake price",
+              "fr": "Prix de vente"
+            }
+          },
+          {
+            "key": "fixed",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "€/kW·a",
+            "label": {
+              "zh": "固定运维费",
+              "en": "Fixed O&M",
+              "fr": "Charges fixes"
+            }
+          },
+          {
+            "key": "equipment",
+            "min": 300,
+            "max": 2500,
+            "step": 50,
+            "unit": "€/kW",
+            "label": {
+              "zh": "设备与建设（不含铱）",
+              "en": "Plant cost ex Ir",
+              "fr": "Investissement hors Ir"
+            }
+          },
+          {
+            "key": "debt",
+            "min": 0,
+            "max": 90,
+            "step": 5,
+            "unit": "%",
+            "label": {
+              "zh": "银行贷款占比",
+              "en": "Debt share",
+              "fr": "Part de dette"
+            }
+          },
+          {
+            "key": "interest",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "unit": "%",
+            "label": {
+              "zh": "贷款利率",
+              "en": "Cost of debt",
+              "fr": "Taux du prêt"
+            }
+          },
+          {
+            "key": "equity",
+            "min": 0,
+            "max": 30,
+            "step": 0.5,
+            "unit": "%",
+            "label": {
+              "zh": "股东要求回报率",
+              "en": "Equity hurdle rate",
+              "fr": "Rendement exigé"
+            }
+          },
+          {
+            "key": "access",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "unit": "%",
+            "label": {
+              "zh": "原生铱出口放行比例",
+              "en": "Primary Ir export clearance",
+              "fr": "Part d’Ir autorisée à l’export"
+            }
+          },
+          {
+            "key": "tariff",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "unit": "%",
+            "label": {
+              "zh": "原生铱进口关税",
+              "en": "Primary Ir import duty",
+              "fr": "Droit sur l’Ir importé"
+            }
+          },
+          {
+            "key": "grant",
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "unit": "€/kg",
+            "label": {
+              "zh": "获授补贴（前 10 年）",
+              "en": "Awarded premium · 10 years",
+              "fr": "Aide accordée · 10 ans"
+            }
+          },
+          {
+            "key": "eligible",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "unit": "%",
+            "label": {
+              "zh": "符合 RFNBO 条件的销量占比",
+              "en": "RFNBO share of sales",
+              "fr": "Part des ventes RFNBO"
+            }
+          }
+        ],
+        "presets": [
+          {
+            "label": {
+              "zh": "基准",
+              "en": "Baseline",
+              "fr": "Référence"
+            },
+            "values": [
+              0.3,
+              30,
+              150,
+              80,
+              50,
+              4000,
+              4.8,
+              25,
+              1000,
+              60,
+              5,
+              12,
+              100,
+              0,
+              0,
+              100
+            ],
+            "assumption": {
+              "zh": "100 MW PEM 项目，原生铱合同量 30 kg，铱价及贸易条件为假设值。",
+              "en": "100 MW PEM, 30 kg contracted. Ir prices and trade conditions are illustrative.",
+              "fr": "Projet PEM de 100 MW, 30 kg sous contrat. Prix et conditions commerciales fictifs."
+            }
+          },
+          {
+            "label": {
+              "zh": "南非矿业减产",
+              "en": "South African output",
+              "fr": "Production sud-africaine"
+            },
+            "values": [
+              0.3,
+              20,
+              150,
+              80,
+              50,
+              4000,
+              4.8,
+              25,
+              1000,
+              60,
+              5,
+              12,
+              100,
+              0,
+              0,
+              100
+            ],
+            "source": "Stats SA · 2025.04",
+            "url": "https://www.statssa.gov.za/?p=18384",
+            "fact": {
+              "zh": "南非统计局报告，2025 年 2 月矿业产量同比下降 9.6%，铂族金属是主因。",
+              "en": "South Africa reported a 9.6% annual fall in mining output in February 2025, led by platinum group metals.",
+              "fr": "En février 2025, la production minière sud-africaine a reculé de 9,6 % sur un an, surtout du fait des platinoïdes."
+            },
+            "assumption": {
+              "zh": "假设项目只收到 20 kg 铱。9.6% 是矿业总量变化，并非铱的减产率。",
+              "en": "Assume only 20 kg arrive. The 9.6% figure is for all mining, not iridium.",
+              "fr": "On suppose une livraison de 20 kg. Les 9,6 % ne mesurent pas la baisse de l’iridium."
+            }
+          },
+          {
+            "label": {
+              "zh": "美国低载量目标",
+              "en": "US loading target",
+              "fr": "Objectif américain"
+            },
+            "values": [
+              0.08,
+              30,
+              150,
+              80,
+              50,
+              4000,
+              4.8,
+              25,
+              1000,
+              60,
+              5,
+              12,
+              100,
+              0,
+              0,
+              100
+            ],
+            "source": "US DOE · 2026",
+            "url": "https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis",
+            "fact": {
+              "zh": "美国能源部把 PEM 电解槽两极铂族金属总用量的 2026 年目标定为 0.10 g/kW。",
+              "en": "The US DOE set a 2026 target of 0.10 g/kW for all platinum group metals across both PEM electrodes.",
+              "fr": "La cible américaine pour 2026 est de 0,10 g/kW de platinoïdes pour les deux électrodes PEM."
+            },
+            "assumption": {
+              "zh": "其中铱按 0.08 g/kW 试算，不代表已实现的量产水平。",
+              "en": "Test 0.08 g/kW for iridium alone, not a production claim.",
+              "fr": "Hypothèse de 0,08 g/kW d’iridium, sans présumer du niveau industriel."
+            },
+            "node": "loading"
+          },
+          {
+            "label": {
+              "zh": "铱价与贸易冲击",
+              "en": "Ir price & trade",
+              "fr": "Choc commercial"
+            },
+            "node": "mine",
+            "values": [
+              0.3,
+              30,
+              300,
+              80,
+              50,
+              4000,
+              4.8,
+              25,
+              1000,
+              60,
+              5,
+              12,
+              60,
+              25,
+              0,
+              100
+            ],
+            "assumption": {
+              "zh": "压力测试：铱价翻倍，出口仅放行 60%，进口加征 25%。不代表任何国家的现行措施。",
+              "en": "Stress test: Ir price doubles, 60% clears export and duty is 25%. Not an actual policy.",
+              "fr": "Test fictif : prix doublé, 60 % autorisés à l’export et droits de 25 %."
+            },
+            "source": "IEA · 2026",
+            "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary",
+            "fact": {
+              "zh": "IEA 提醒关键矿产供应集中和贸易限制的风险。以下铱情景为独立假设。",
+              "en": "The IEA highlights trade restrictions and concentrated mineral supply. The Ir scenario below is hypothetical.",
+              "fr": "L’AIE souligne la concentration de l’offre et les restrictions commerciales. Le scénario de l’iridium est fictif."
+            },
+            "group": 3
+          },
+          {
+            "label": {
+              "zh": "欧盟绿氢竞拍",
+              "en": "EU auction",
+              "fr": "Enchères UE"
+            },
+            "node": "buyer",
+            "source": "EU · IF23",
+            "url": "https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if23-auction-renewable-hydrogen-production_en",
+            "fact": {
+              "zh": "欧盟首轮可再生氢拍卖入选项目报价为 0.37 至 0.48 €/kg。",
+              "en": "Selected bids in the first EU auction ranged from €0.37 to €0.48/kg.",
+              "fr": "Les offres retenues allaient de 0,37 à 0,48 €/kg."
+            },
+            "assumption": {
+              "zh": "假设已获授 0.48 €/kg，80% 的销量满足补贴条件。",
+              "en": "Assume an award of €0.48/kg and 80% eligible sales.",
+              "fr": "Aide supposée de 0,48 €/kg et 80 % des ventes éligibles."
+            },
+            "values": [
+              0.3,
+              30,
+              150,
+              80,
+              50,
+              4000,
+              4.8,
+              25,
+              1000,
+              60,
+              5,
+              12,
+              100,
+              0,
+              0.48,
+              80
+            ],
+            "group": 3
+          }
+        ],
+        "note": {
+          "zh": "铱可支持的装机 =（基础库存 + 已上场的补货量）÷ 单位功率用铱量。项目实际装机上限为 100 MW。",
+          "en": "MW supported by Ir = (base stock + deployed supplies) ÷ Ir intensity. Site capacity is capped at 100 MW.",
+          "fr": "Puissance possible = (stock initial + apports en jeu) ÷ intensité en Ir. Le site est limité à 100 MW."
+        },
+        "result": {
+          "zh": "铱可支持装机",
+          "en": "Ir-limited capacity",
+          "fr": "Puissance permise par l’Ir"
+        },
+        "detail": {
+          "zh": "目标 100 MW · 铱结余 {0} kg",
+          "en": "Target 100 MW · Ir balance {0} kg",
+          "fr": "Objectif 100 MW · Solde Ir {0} kg"
+        },
+        "deficit": {
+          "zh": "目标 100 MW · 铱缺口 {0} kg",
+          "en": "Target 100 MW · Shortfall {0} kg",
+          "fr": "Objectif 100 MW · Déficit {0} kg"
+        },
+        "market": {
+          "headings": {
+            "zh": [
+              "资源与设备",
+              "100 MW 制氢项目",
+              "承购与用氢"
+            ],
+            "en": [
+              "Supply",
+              "100 MW PEM",
+              "Offtake"
+            ],
+            "fr": [
+              "Fourniture",
+              "PEM 100 MW",
+              "Débouchés"
+            ]
+          },
+          "reserve": [
+            {
+              "id": "recycler",
+              "label": {
+                "zh": "回收商",
+                "en": "Recycler",
+                "fr": "Recycleur"
+              },
+              "question": {
+                "zh": "回收铱何时能用？",
+                "en": "When is recovered Ir available?",
+                "fr": "Quand le métal recyclé est-il disponible ?"
+              },
+              "analysis": {
+                "zh": "假设本地回收商在投产前备好 4 kg 合格再生铱，按基准价的 85% 优先采购。期末回收的是本项目用过的铱，不抵扣今天的用量。",
+                "en": "A local recycler offers 4 kg at 85% of reference, purchased first. The plant’s own end-of-life metal cannot fund today’s stock.",
+                "fr": "Un recycleur local propose 4 kg à 85 % du prix de référence, achetés en priorité. La récupération en fin de vie ne réduit pas le besoin initial."
+              },
+              "links": [
+                "refiner"
+              ],
+              "quantity": 4,
+              "side": 0
+            },
+            {
+              "id": "trader",
+              "label": {
+                "zh": "现货商",
+                "en": "Spot dealer",
+                "fr": "Négociant"
+              },
+              "question": {
+                "zh": "补一笔现货还是延后交货？",
+                "en": "Buy spot metal or delay delivery?",
+                "fr": "Acheter au comptant ou reporter ?"
+              },
+              "analysis": {
+                "zh": "本地现货商最多补 6 kg 铱，报价比基准价高 20%。只有再生料与获准进口的原生铱不足时才动用现货。",
+                "en": "A domestic dealer offers up to 6 kg at a 20% premium, drawn only after recycled and cleared primary Ir.",
+                "fr": "Le négociant local propose 6 kg avec une prime de 20 %, après épuisement des stocks recyclés et importés."
+              },
+              "links": [
+                "loading"
+              ],
+              "quantity": 6,
+              "side": 0
+            },
+            {
+              "id": "fuel",
+              "label": {
+                "zh": "合成燃料厂",
+                "en": "E-fuels",
+                "fr": "E-carburants"
+              },
+              "question": {
+                "zh": "新燃料合同能否按量交付？",
+                "en": "Can the new fuels contract be met?",
+                "fr": "Peut-on honorer le contrat de carburants ?"
+              },
+              "analysis": {
+                "zh": "假设合成燃料厂接入管网，新增 1,500 吨年订单。即使铱充足，100 MW 的项目也有产量上限。",
+                "en": "A pipeline-connected fuels plant orders 1,500 t/year. Even with ample iridium, the 100 MW site has a production ceiling.",
+                "fr": "L’usine raccordée au réseau commande 1 500 t/an. Même avec assez d’iridium, le site reste limité à 100 MW."
+              },
+              "links": [
+                "pipe"
+              ],
+              "quantity": 1500,
+              "side": 1
+            },
+            {
+              "id": "station",
+              "label": {
+                "zh": "加氢站",
+                "en": "H₂ station",
+                "fr": "Station H₂"
+              },
+              "question": {
+                "zh": "车队能接下加氢站的订单吗？",
+                "en": "Can trailers serve a filling station?",
+                "fr": "Les remorques peuvent-elles livrer la station ?"
+              },
+              "analysis": {
+                "zh": "假设加氢站新增 300 吨年订单，由管束车配送。这里比较年总量，不模拟每日加注高峰。",
+                "en": "The station orders 300 t/year by trailer. The balance is annual and does not model daily peaks.",
+                "fr": "La station commande 300 t/an par remorque. Le bilan annuel ne modélise pas les pointes journalières."
+              },
+              "links": [
+                "truck"
+              ],
+              "quantity": 300,
+              "side": 1
+            }
+          ],
+          "stock": {
+            "zh": "可用铱",
+            "en": "Available Ir",
+            "fr": "Ir disponible"
+          },
+          "output": {
+            "zh": "年供氢上限",
+            "en": "Annual supply",
+            "fr": "Offre annuelle"
+          },
+          "orders": {
+            "zh": "年承购量",
+            "en": "Annual orders",
+            "fr": "Commandes"
+          },
+          "surplus": {
+            "zh": "可增签",
+            "en": "Uncommitted",
+            "fr": "Disponible"
+          },
+          "shortage": {
+            "zh": "交付缺口",
+            "en": "Shortfall",
+            "fr": "Déficit"
+          },
+          "even": {
+            "zh": "供需平衡",
+            "en": "Balanced",
+            "fr": "Équilibre"
+          },
+          "reset": {
+            "zh": "恢复开局",
+            "en": "Reset board",
+            "fr": "Réinitialiser"
+          },
+          "bench": {
+            "zh": "备用棋子",
+            "en": "Reserves",
+            "fr": "Réserves"
+          },
+          "remove": {
+            "zh": "撤回",
+            "en": "Recall",
+            "fr": "Retirer"
+          },
+          "role": {
+            "zh": [
+              "王",
+              "相",
+              "兵"
+            ],
+            "en": [
+              "King",
+              "Bishop",
+              "Pawn"
+            ],
+            "fr": [
+              "Roi",
+              "Fou",
+              "Pion"
+            ]
+          },
+          "metalLimit": {
+            "zh": "铱库存不足：距履约还需 {0} kg 铱。",
+            "en": "Iridium constraint: another {0} kg of Ir needed for delivery.",
+            "fr": "Stock insuffisant : il manque {0} kg d’iridium pour honorer les commandes."
+          },
+          "siteLimit": {
+            "zh": "订单超过厂区上限：即使铱充足，满产仍缺 {0} 吨氢。需扩容或另找供应。",
+            "en": "Site limit: even with enough Ir, {0} t remain uncovered. Expand or source elsewhere.",
+            "fr": "Limite du site : même avec assez d’iridium, il manque {0} t. Il faut agrandir le site ou acheter ailleurs."
+          },
+          "model": {
+            "zh": "推演假设：电耗 50 kWh/kg。订单与补货量为示例，未计损耗与运力限制。",
+            "en": "Model: 50 kWh/kg. Illustrative orders and deliveries. Losses and transport limits excluded.",
+            "fr": "Hypothèses : 50 kWh/kg. Commandes et apports fictifs, hors pertes et limites de transport."
+          },
+          "finance": {
+            "group": {
+              "zh": [
+                "铱与采购",
+                "生产与销售",
+                "投资与融资",
+                "贸易与合规"
+              ],
+              "en": [
+                "Ir supply",
+                "Operations",
+                "Financing",
+                "Trade & rules"
+              ],
+              "fr": [
+                "Achat d’Ir",
+                "Exploitation",
+                "Financement",
+                "Règles"
+              ]
+            },
+            "npv": {
+              "zh": "项目净现值",
+              "en": "Project NPV",
+              "fr": "VAN du projet"
+            },
+            "breakEven": {
+              "zh": "保本氢价",
+              "en": "Break-even price",
+              "fr": "Prix d’équilibre"
+            },
+            "lcoh": {
+              "zh": "平准化制氢成本",
+              "en": "Levelised hydrogen cost",
+              "fr": "Coût actualisé de l’hydrogène"
+            },
+            "equipment": {
+              "zh": "设备与建设",
+              "en": "Plant",
+              "fr": "Équipement"
+            },
+            "metal": {
+              "zh": "铱净成本",
+              "en": "Net iridium",
+              "fr": "Ir net"
+            },
+            "power": {
+              "zh": "电力",
+              "en": "Electricity",
+              "fr": "Électricité"
+            },
+            "fixed": {
+              "zh": "运维",
+              "en": "O&M",
+              "fr": "Entretien"
+            },
+            "aid": {
+              "zh": "折现补贴",
+              "en": "Discounted support",
+              "fr": "Aide actualisée"
+            },
+            "capital": {
+              "zh": "初始投资",
+              "en": "Initial investment",
+              "fr": "Capital initial"
+            },
+            "wacc": {
+              "zh": "资本成本",
+              "en": "WACC",
+              "fr": "CMPC"
+            },
+            "cash": {
+              "zh": "首年经营现金流",
+              "en": "Year 1 operating cash flow",
+              "fr": "Flux d’exploitation · an 1"
+            },
+            "sold": {
+              "zh": "年交付",
+              "en": "Annual deliveries",
+              "fr": "Livraison annuelle"
+            },
+            "ledger": {
+              "zh": "投资与采购明细",
+              "en": "Capital and procurement",
+              "fr": "Financement et achats"
+            },
+            "sources": {
+              "zh": "原生 / 再生 / 现货",
+              "en": "Primary / recycled / spot",
+              "fr": "Primaire / recyclé / comptant"
+            },
+            "duties": {
+              "zh": "进口关税",
+              "en": "Import duty",
+              "fr": "Douane"
+            },
+            "outlay": {
+              "zh": "首装铱采购（含税）",
+              "en": "Ir purchase incl. duty",
+              "fr": "Ir, douane incluse"
+            },
+            "salvage": {
+              "zh": "期末铱残值现值",
+              "en": "Discounted Ir salvage",
+              "fr": "Valeur actualisée de l’Ir récupéré"
+            },
+            "funding": {
+              "zh": "银行贷款 / 股东出资",
+              "en": "Debt / equity",
+              "fr": "Dette / fonds propres"
+            },
+            "zero": {
+              "zh": "无可交付氢气，无法计算单位成本。",
+              "en": "No deliveries. Unit cost is undefined.",
+              "fr": "Aucune livraison. Coût unitaire non défini."
+            },
+            "rise": {
+              "zh": "铱价上涨 10%，保本氢价增加 {0} €/kg。",
+              "en": "A 10% rise in Ir adds {0} €/kg to break-even.",
+              "fr": "Si l’Ir augmente de 10 %, le seuil monte de {0} €/kg."
+            },
+            "note": {
+              "zh": "按 15 年税前不变价折现，100 MW 建设费与固定运维全额计入。产量按装机与订单取低，未交付不计收入。补贴仅计获授且合规的前 10 年销量。",
+              "en": "15 years, real pre-tax rates. Plant and fixed costs cover 100 MW. Sales are capped by capacity and orders. Only eligible, awarded sales earn support for 10 years.",
+              "fr": "Sur 15 ans, taux réels avant impôt. Coûts fixes sur 100 MW. Ventes limitées par la capacité et les commandes. Aide sur volumes éligibles et primés pendant 10 ans."
+            },
+            "assume": {
+              "zh": "按需采购，先用本地再生铱（基准价的 85%），再用进口原生铱，最后为本地现货（120%）。本地两路不受该出口限制及关税影响。期末回收按基准价的 70% 变现。以债股加权成本折现，年末结算，不含换堆、违约金与运输。铱价及贸易条件为假设，非实时报价或现行关税。",
+              "en": "Buy only what is needed: local recycled Ir (85%), imported primary, then domestic spot (120%). Trade limits and duty affect only primary imports. Recovered metal sells at 70% of reference at exit. Year-end cash flows discounted at pre-tax WACC; no replacements, penalties or freight. Prices and trade conditions are illustrative.",
+              "fr": "Achats selon besoin : recyclé local (85 %), primaire importé puis comptant local (120 %). Restrictions et droits sur le primaire seul. Revente finale à 70 % du prix de référence. Flux de fin d’année au CMPC avant impôt, hors remplacements, pénalités et transport. Prix et règles commerciales fictifs."
+            },
+            "installed": {
+              "zh": "可投产装机",
+              "en": "Ready capacity",
+              "fr": "Puissance disponible"
+            },
+            "cleared": {
+              "zh": "放行原生铱",
+              "en": "Cleared primary Ir",
+              "fr": "Ir primaire autorisé"
+            }
+          },
+          "groups": {
+            "mine": 0,
+            "refiner": 3,
+            "loading": 0,
+            "membrane": 0,
+            "stack": 0,
+            "oem": 2,
+            "gap": 2,
+            "buyer": 1,
+            "pipe": 1,
+            "truck": 1,
+            "oil": 1,
+            "ammonia": 1,
+            "methanol": 1,
+            "recycler": 0,
+            "trader": 3,
+            "fuel": 3,
+            "station": 1
+          }
+        },
+        "brief": {
+          "id": "brief",
+          "prompt": {
+            "zh": "推演：铱价翻倍，用铱量要降多少才能抵消涨价？",
+            "en": "Scenario: If iridium prices double, how much less iridium would offset the increase?",
+            "fr": "Scénario : Si le prix de l’iridium double, de combien faut-il réduire la charge pour compenser ?"
+          },
+          "initial": "cost",
+          "headline": {
+            "zh": "一种稀有金属铱，能否左右欧洲绿氢的未来？",
+            "en": "Can iridium shape Europe’s green hydrogen future?",
+            "fr": "L’hydrogène vert en Europe dépend-il de l’iridium ?"
+          },
+          "columns": [
+            {
+              "nodes": [
+                {
+                  "id": "mine",
+                  "label": {
+                    "zh": "铱矿供应",
+                    "en": "Ir supply",
+                    "fr": "Offre d’iridium"
+                  },
+                  "links": [
+                    "price"
+                  ]
+                },
+                {
+                  "id": "loading",
+                  "label": {
+                    "zh": "催化剂载量",
+                    "en": "Ir loading",
+                    "fr": "Charge en Ir"
+                  },
+                  "links": [
+                    "cost",
+                    "lcoh"
+                  ]
+                },
+                {
+                  "id": "life",
+                  "label": {
+                    "zh": "电堆寿命",
+                    "en": "Stack life",
+                    "fr": "Durée de vie"
+                  },
+                  "links": [
+                    "lcoh"
+                  ]
+                },
+                {
+                  "id": "reuse",
+                  "label": {
+                    "zh": "铱回收",
+                    "en": "Recycling",
+                    "fr": "Recyclage"
+                  },
+                  "links": [
+                    "price"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "price",
+                  "label": {
+                    "zh": "铱价",
+                    "en": "Ir price",
+                    "fr": "Prix de l’Ir"
+                  },
+                  "links": [
+                    "risk"
+                  ]
+                },
+                {
+                  "id": "cost",
+                  "label": {
+                    "zh": "首装铱成本",
+                    "en": "Initial Ir cost",
+                    "fr": "Coût de l’Ir"
+                  },
+                  "links": [
+                    "route"
+                  ]
+                },
+                {
+                  "id": "lcoh",
+                  "label": {
+                    "zh": "制氢成本",
+                    "en": "H₂ cost",
+                    "fr": "Coût H₂"
+                  },
+                  "links": [
+                    "buyer",
+                    "aid"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "risk",
+                  "label": {
+                    "zh": "供应安全",
+                    "en": "Security",
+                    "fr": "Sécurité"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "route",
+                  "label": {
+                    "zh": "路线竞争",
+                    "en": "Technology",
+                    "fr": "Filière"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "buyer",
+                  "label": {
+                    "zh": "承购订单",
+                    "en": "Offtake orders",
+                    "fr": "Commandes"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "aid",
+                  "label": {
+                    "zh": "政策支持",
+                    "en": "Support",
+                    "fr": "Aides"
+                  },
+                  "links": []
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "key": "irPrice",
+              "min": 20,
+              "max": 600,
+              "step": 0.01,
+              "unit": "€/g",
+              "label": {
+                "zh": "铱基准价",
+                "en": "Ir reference price",
+                "fr": "Prix de l’iridium"
+              },
+              "marks": [
+                {
+                  "value": 70,
+                  "label": {
+                    "zh": "2020.12",
+                    "en": "2020.12",
+                    "fr": "2020.12"
+                  },
+                  "detail": {
+                    "zh": "≈ 70 €/g",
+                    "en": "≈ 70 €/g",
+                    "fr": "≈ 70 €/g"
+                  }
+                },
+                {
+                  "value": 293.84,
+                  "label": {
+                    "zh": "2026.12",
+                    "en": "2026.12",
+                    "fr": "2026.12"
+                  },
+                  "detail": {
+                    "zh": "293.84 €/g",
+                    "en": "293.84 €/g",
+                    "fr": "293,84 €/g"
+                  }
+                }
+              ]
+            },
+            {
+              "label": {
+                "zh": "单位功率用铱量（商用参考）",
+                "en": "Ir loading (commercial reference)",
+                "fr": "Charge en Ir (référence commerciale)"
+              },
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.01,
+              "unit": "g/kW",
+              "key": "loading",
+              "marks": [
+                {
+                  "value": 0.1,
+                  "label": {
+                    "zh": "DOE目标",
+                    "en": "US DOE 2026",
+                    "fr": "DOE 2026"
+                  },
+                  "detail": {
+                    "zh": "PGM<0.1g/kW",
+                    "en": "Total PGM 0.10",
+                    "fr": "Total MGP 0,10"
+                  }
+                },
+                {
+                  "value": 0.4,
+                  "label": {
+                    "zh": "当前水平",
+                    "en": "Commercial",
+                    "fr": "Commercial"
+                  },
+                  "detail": {
+                    "zh": "Ir ≈ 0.4g/kW",
+                    "en": "Ir 0.40",
+                    "fr": "Ir 0,40"
+                  }
+                }
+              ]
+            }
+          ],
+          "presets": [
+            {
+              "label": {
+                "zh": "基准",
+                "en": "Baseline",
+                "fr": "Référence"
+              },
+              "values": [
+                293.84,
+                0.4
+              ],
+              "node": "cost"
+            },
+            {
+              "label": {
+                "zh": "铱价翻倍",
+                "en": "Double price",
+                "fr": "Prix doublé"
+              },
+              "values": [
+                587.68,
+                0.4
+              ],
+              "node": "price"
+            },
+            {
+              "label": {
+                "zh": "低铱催化剂",
+                "en": "Low Ir",
+                "fr": "Faible charge"
+              },
+              "values": [
+                587.68,
+                0.2
+              ],
+              "node": "loading"
+            }
+          ],
+          "result": {
+            "zh": "单位装机铱成本",
+            "en": "Ir cost per kW",
+            "fr": "Coût de l’Ir par kW"
+          },
+          "detail": {
+            "zh": "按 100 MW 计算，首装需铱 {0} kg，采购额 €{1}。",
+            "en": "For 100 MW: {0} kg of Ir costing €{1}.",
+            "fr": "Pour 100 MW : {0} kg d’Ir, soit {1} €."
+          },
+          "sources": [
+            {
+              "label": {
+                "zh": "中欧氢能战略 · 徐泓",
+                "en": "Hydrogen in China and the EU · H. Xu",
+                "fr": "L’hydrogène en Chine et en Europe · H. Xu"
+              },
+              "url": "https://arxiv.org/abs/2408.08874"
+            },
+            {
+              "label": {
+                "zh": "水电解技术评估 · 美国能源部",
+                "en": "Electrolysis assessment · US DOE",
+                "fr": "Évaluation de l’électrolyse · DOE"
+              },
+              "url": "https://www.energy.gov/sites/default/files/2024-12/hydrogen-shot-water-electrolysis-technology-assessment.pdf#page=28"
+            },
+            {
+              "label": {
+                "zh": "欧洲氢能银行 · 欧盟委员会",
+                "en": "European Hydrogen Bank · European Commission",
+                "fr": "Banque européenne de l’hydrogène · Commission européenne"
+              },
+              "url": "https://energy.ec.europa.eu/topics/eus-energy-system/hydrogen/european-hydrogen-bank_en"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pt",
+        "flag": "CN",
+        "title": {
+          "zh": "铂与氢能重卡",
+          "en": "Platinum & trucks",
+          "fr": "Platine et camions"
+        },
+        "initial": "middle0",
+        "columns": [
+          {
+            "nodes": [
+              {
+                "id": "white",
+                "king": true,
+                "links": [
+                  "middle0",
+                  "middle1"
+                ],
+                "label": {
+                  "zh": "催化层耐久性",
+                  "en": "Catalyst durability",
+                  "fr": "Tenue du catalyseur"
+                },
+                "question": {
+                  "zh": "少用铂的前提是什么？",
+                  "en": "When does lower platinum loading pay off?",
+                  "fr": "Quand réduire la teneur en platine ?"
+                },
+                "analysis": {
+                  "zh": "先看催化层在目标工况下能维持多少小时。若寿命刚好跨过一次换堆的门槛，单堆省下的铂就可能被备件抵消。",
+                  "en": "Check catalyst life on the target duty cycle. An extra stack can consume the platinum saved on the first one.",
+                  "fr": "Vérifier la tenue du catalyseur en usage réel. Une pile supplémentaire peut annuler le gain de platine."
+                }
+              },
+              {
+                "id": "left0",
+                "links": [
+                  "middle0"
+                ],
+                "label": {
+                  "zh": "铂载量",
+                  "en": "Pt loading",
+                  "fr": "Teneur en Pt"
+                },
+                "question": {
+                  "zh": "第一套电堆能省下多少铂？",
+                  "en": "How much platinum goes into the first stack?",
+                  "fr": "Combien de platine dans la première pile ?"
+                },
+                "analysis": {
+                  "zh": "把每千瓦的铂用量乘以额定功率，就能估算首套用量。车队要采购多少铂，还要看一辆车会用掉几套堆。",
+                  "en": "Multiply grams per kilowatt by rated power. Fleet demand also depends on how many stacks each vehicle uses.",
+                  "fr": "Multiplier la teneur par la puissance nominale. Les besoins du parc dépendent aussi du nombre de piles utilisées par véhicule."
+                }
+              },
+              {
+                "id": "left1",
+                "links": [
+                  "middle0",
+                  "middle1",
+                  "middle2"
+                ],
+                "label": {
+                  "zh": "电堆寿命",
+                  "en": "Stack life",
+                  "fr": "Durée de vie"
+                },
+                "question": {
+                  "zh": "寿命差一点，为什么会多买一整套？",
+                  "en": "Why buy a whole extra stack for a few hours?",
+                  "fr": "Une pile de plus pour quelques heures ?"
+                },
+                "analysis": {
+                  "zh": "服役期末还剩几百小时，旧堆却已到寿，车队也得准备一套替换件。换堆次数在寿命跨过临界点时才会跳变。",
+                  "en": "Even a short gap at the end of service can require another stack. Replacement counts change in steps.",
+                  "fr": "Même en fin de service, quelques heures manquantes peuvent imposer un remplacement. Le nombre de piles augmente par paliers."
+                }
+              },
+              {
+                "id": "left2",
+                "links": [
+                  "middle1",
+                  "middle2"
+                ],
+                "label": {
+                  "zh": "车辆工况",
+                  "en": "Duty cycle",
+                  "fr": "Cycle de conduite"
+                },
+                "question": {
+                  "zh": "试验台上的寿命能直接套用吗？",
+                  "en": "Will a bench test predict life on the road?",
+                  "fr": "Le banc reflète-t-il la route ?"
+                },
+                "analysis": {
+                  "zh": "把冷启动、长途巡航和频繁启停分别列出来。采购时，我更想看与实际线路相似的耐久测试结果。",
+                  "en": "Compare cold starts, cruising and frequent stops. I would ask for durability data from a cycle close to the route.",
+                  "fr": "Démarrages à froid, vitesse stable et arrêts fréquents : je demanderais des essais proches du trajet réel."
+                }
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "middle0",
+                "links": [
+                  "black",
+                  "right0"
+                ],
+                "label": {
+                  "zh": "累积铂用量",
+                  "en": "Total platinum",
+                  "fr": "Platine cumulé"
+                },
+                "question": {
+                  "zh": "铂载量减半，一辆车就能少用一半铂吗？",
+                  "en": "Does halving platinum loading halve lifetime use?",
+                  "fr": "Deux fois moins de platine par pile, et par véhicule ?"
+                },
+                "analysis": {
+                  "zh": "一台车跑满 24,000 小时。假如铂载量和电堆寿命同时减半，多换的堆可能抵消最初省下的铂。这里把两者分开调，减铂不必然缩短寿命。",
+                  "en": "Over 24,000 hours, a second stack can erase the metal saved on the first. Loading and lifetime vary independently here. Lower loading need not shorten life.",
+                  "fr": "Sur 24 000 heures, une deuxième pile peut annuler le gain de la première. Les deux variables sont indépendantes : réduire la teneur ne réduit pas forcément la durée de vie."
+                }
+              },
+              {
+                "id": "middle1",
+                "links": [
+                  "black",
+                  "right0",
+                  "right1"
+                ],
+                "label": {
+                  "zh": "换堆次数",
+                  "en": "Replacements",
+                  "fr": "Remplacements"
+                },
+                "question": {
+                  "zh": "什么时候值得多付钱买长寿命堆？",
+                  "en": "When does longer life pay off?",
+                  "fr": "Quand payer pour une pile plus durable ?"
+                },
+                "analysis": {
+                  "zh": "把寿命从 11,000 小时提高到 12,000 小时，恰好省下一整套堆。再增加一千小时，按这段服役期算，采购数量不变。",
+                  "en": "Going from 11,000 to 12,000 hours saves a whole stack. Another thousand hours leaves the purchase count unchanged.",
+                  "fr": "Passer de 11 000 à 12 000 heures économise une pile entière. Mille heures de plus ne changent plus le nombre de piles achetées."
+                }
+              },
+              {
+                "id": "middle2",
+                "links": [
+                  "right1",
+                  "right2"
+                ],
+                "label": {
+                  "zh": "停机窗口",
+                  "en": "Downtime",
+                  "fr": "Immobilisation"
+                },
+                "question": {
+                  "zh": "有备件就够了吗？",
+                  "en": "Is a spare stack enough?",
+                  "fr": "Une pile de réserve suffit-elle ?"
+                },
+                "analysis": {
+                  "zh": "计划检修能否覆盖换堆时间，决定了车队还需多少备用车辆。图中只数换堆次数，不估算停运损失。",
+                  "en": "Can the replacement fit into scheduled maintenance? This model counts replacements but does not price lost service.",
+                  "fr": "Peut-on profiter d’une maintenance prévue ? Le calcul compte les remplacements sans chiffrer les arrêts."
+                }
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "black",
+                "king": true,
+                "links": [],
+                "label": {
+                  "zh": "运营合同",
+                  "en": "Service contract",
+                  "fr": "Contrat de service"
+                },
+                "question": {
+                  "zh": "谁为最后一千小时买单？",
+                  "en": "Who pays for the last thousand hours?",
+                  "fr": "Qui paie les mille dernières heures ?"
+                },
+                "analysis": {
+                  "zh": "合同要求的运行时数决定了需要备几套堆。若租期短于电堆寿命，延寿收益还要看车辆的残值。",
+                  "en": "Required operating hours set the number of stacks. When a lease ends early, extra life matters through resale value.",
+                  "fr": "Les heures contractuelles déterminent le nombre de piles. Si le bail prend fin plus tôt, la valeur de revente compte aussi."
+                }
+              },
+              {
+                "id": "right0",
+                "links": [],
+                "label": {
+                  "zh": "车队采购",
+                  "en": "Fleet purchasing",
+                  "fr": "Achat du parc"
+                },
+                "question": {
+                  "zh": "采购按车，还是按运行小时？",
+                  "en": "Buy by vehicle or by operating hour?",
+                  "fr": "Acheter par véhicule ou par heure ?"
+                },
+                "analysis": {
+                  "zh": "单套报价容易比较。换成每辆车全服役期的铂投入，报价单里隐含的寿命假设才显出来。",
+                  "en": "A lifetime metal budget exposes the assumptions behind the price per stack.",
+                  "fr": "La quantité de métal sur la durée du contrat révèle les hypothèses derrière le prix par pile."
+                }
+              },
+              {
+                "id": "right1",
+                "links": [],
+                "label": {
+                  "zh": "质保条款",
+                  "en": "Warranty terms",
+                  "fr": "Garantie"
+                },
+                "question": {
+                  "zh": "谁承担提前换堆的费用？",
+                  "en": "Who pays for an early replacement?",
+                  "fr": "Qui paie une panne précoce ?"
+                },
+                "analysis": {
+                  "zh": "同样的换堆次数，质保内外对应不同的支出。比价前先看质保按年、里程还是运行小时结算。",
+                  "en": "Check whether the warranty runs in years, kilometres or operating hours before comparing bids.",
+                  "fr": "Avant de comparer les offres, vérifier si la garantie se mesure en années, kilomètres ou heures."
+                }
+              },
+              {
+                "id": "right2",
+                "links": [],
+                "label": {
+                  "zh": "耐久测试标准",
+                  "en": "Durability testing",
+                  "fr": "Essais de durée"
+                },
+                "question": {
+                  "zh": "怎样对齐两家供应商的寿命承诺？",
+                  "en": "Are the two lifetime claims comparable?",
+                  "fr": "Les durées annoncées sont-elles comparables ?"
+                },
+                "analysis": {
+                  "zh": "先统一负载循环与失效判据。若一家以功率衰减为准，另一家以彻底失效为准，两份承诺就不能直接相比。",
+                  "en": "Agree on load cycles and an end-of-life threshold. Power loss and complete failure are different endpoints.",
+                  "fr": "Il faut harmoniser les cycles et les critères de fin de vie. Une perte de puissance ne vaut pas une panne complète."
+                }
+              }
+            ]
+          }
+        ],
+        "params": [
+          {
+            "label": {
+              "zh": "铂用量",
+              "en": "Pt loading",
+              "fr": "Teneur en Pt"
+            },
+            "min": 0.05,
+            "max": 0.5,
+            "step": 0.01,
+            "unit": "g/kW"
+          },
+          {
+            "label": {
+              "zh": "单堆寿命",
+              "en": "Stack life",
+              "fr": "Durée par pile"
+            },
+            "min": 3000,
+            "max": 25000,
+            "step": 1000,
+            "unit": "h"
+          }
+        ],
+        "note": {
+          "zh": "100 kW × 铂用量 × 电堆套数。服役 24,000 h，不扣回收铂。",
+          "en": "100 kW × loading × stacks over 24,000 h. No recycling credit.",
+          "fr": "100 kW × teneur × piles sur 24 000 h, sans crédit de recyclage."
+        },
+        "result": {
+          "zh": "全程铂投入",
+          "en": "Lifetime platinum",
+          "fr": "Platine cumulé"
+        },
+        "detail": {
+          "zh": "{0} 套电堆 · 更换 {1} 次",
+          "en": "{0} stacks · {1} replacements",
+          "fr": "Piles : {0} · Remplacements : {1}"
+        },
+        "presets": [
+          {
+            "label": {
+              "zh": "基准",
+              "en": "Baseline",
+              "fr": "Référence"
+            },
+            "values": [
+              0.2,
+              12000
+            ],
+            "assumption": {
+              "zh": "一辆 100 kW 燃料电池车，按 24,000 小时服役期核算。",
+              "en": "A 100 kW vehicle over 24,000 hours in service.",
+              "fr": "Véhicule de 100 kW en service pendant 24 000 h."
+            }
+          },
+          {
+            "label": {
+              "zh": "中国示范车队",
+              "en": "China fleet pilot",
+              "fr": "Flotte pilote en Chine"
+            },
+            "values": [
+              0.1,
+              6000
+            ],
+            "source": "NEA · 2020.09",
+            "url": "https://www.nea.gov.cn/2020-09/21/c_139384470.htm",
+            "fact": {
+              "zh": "中国燃料电池汽车示范政策重点支持中远途、中重型商用车。",
+              "en": "China’s fuel cell demonstration programme prioritised medium and heavy commercial vehicles on longer routes.",
+              "fr": "Le programme chinois privilégiait les véhicules utilitaires moyens et lourds sur les longues distances."
+            },
+            "assumption": {
+              "zh": "模拟低铂方案在高强度线路下仅用 6,000 h。这是压力测试，不是政策指标或实测寿命。",
+              "en": "Stress test a low-Pt stack at 6,000 h. This is neither a policy target nor observed fleet data.",
+              "fr": "Essai sévère : 6 000 h à faible teneur en Pt. Ce choix ne constitue ni une exigence ni une mesure."
+            }
+          },
+          {
+            "label": {
+              "zh": "美国长途重卡",
+              "en": "US long-haul trucks",
+              "fr": "Poids lourds américains"
+            },
+            "values": [
+              0.2,
+              25000
+            ],
+            "source": "US DOE · 2019.10",
+            "url": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/19006_hydrogen_class8_long_haul_truck_targets.pdf#page=5",
+            "fact": {
+              "zh": "美国能源部为 8 级长途重卡提出 2030 年燃料电池系统寿命目标：25,000 h。",
+              "en": "The DOE proposed a 25,000 h fuel cell system life target for Class 8 long-haul trucks by 2030.",
+              "fr": "Pour 2030, le DOE visait 25 000 h pour le système à pile à combustible des poids lourds de classe 8."
+            },
+            "assumption": {
+              "zh": "假设单堆也能用到 25,000 h。系统目标不等于单堆质保。",
+              "en": "Assume one stack lasts 25,000 h. A system target is not a stack warranty.",
+              "fr": "On suppose que la pile tient 25 000 h. La cible du système ne garantit pas la pile."
+            },
+            "node": "left1"
+          }
+        ],
+        "sources": [
+          {
+            "label": {
+              "zh": "燃料电池水淹诊断 · 专利",
+              "en": "Flooding diagnostics · Patent",
+              "fr": "Diagnostic de noyade · Brevet"
+            },
+            "url": "https://patents.google.com/patent/EP4841721A1/en"
+          },
+          {
+            "label": {
+              "zh": "燃料电池 · 美国能源部",
+              "en": "Fuel cells · US DOE",
+              "fr": "Piles à combustible · DOE"
+            },
+            "url": "https://www.energy.gov/cmei/fuels/types-fuel-cells"
+          }
+        ],
+        "marks": {
+          "zh": "换堆",
+          "en": "Replacement",
+          "fr": "Remplacement"
+        },
+        "brief": {
+          "id": "truck",
+          "prompt": {
+            "zh": "推演：氢价降到多少，氢能重卡每公里才比柴油车便宜？",
+            "en": "Scenario: At what hydrogen price does a fuel cell truck cost less per kilometre than diesel?",
+            "fr": "Scénario : À quel prix de l’hydrogène le coût au kilomètre passe-t-il sous celui du diesel ?"
+          },
+          "headline": {
+            "zh": "在中国，氢能重卡能否跑赢纯电和柴油？",
+            "en": "Can hydrogen trucks beat battery and diesel rivals in China?",
+            "fr": "En Chine, les poids lourds à hydrogène peuvent-ils rivaliser avec les modèles à batterie et diesel ?"
+          },
+          "initial": "lcoh",
+          "columns": [
+            {
+              "nodes": [
+                {
+                  "id": "mine",
+                  "label": {
+                    "zh": "铂价",
+                    "en": "Pt price",
+                    "fr": "Prix du Pt"
+                  },
+                  "links": [
+                    "price"
+                  ]
+                },
+                {
+                  "id": "loading",
+                  "label": {
+                    "zh": "铂载量",
+                    "en": "Pt load",
+                    "fr": "Charge Pt"
+                  },
+                  "links": [
+                    "price"
+                  ]
+                },
+                {
+                  "id": "life",
+                  "label": {
+                    "zh": "百公里氢耗",
+                    "en": "H₂ use",
+                    "fr": "Conso. H₂"
+                  },
+                  "links": [
+                    "cost"
+                  ]
+                },
+                {
+                  "id": "reuse",
+                  "label": {
+                    "zh": "铂回收",
+                    "en": "Pt reuse",
+                    "fr": "Recyclage"
+                  },
+                  "links": [
+                    "lcoh"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "price",
+                  "label": {
+                    "zh": "购车成本",
+                    "en": "Purchase",
+                    "fr": "Achat"
+                  },
+                  "links": [
+                    "risk"
+                  ]
+                },
+                {
+                  "id": "cost",
+                  "label": {
+                    "zh": "能源成本",
+                    "en": "Energy",
+                    "fr": "Énergie"
+                  },
+                  "links": [
+                    "route",
+                    "buyer"
+                  ]
+                },
+                {
+                  "id": "lcoh",
+                  "label": {
+                    "zh": "全周期成本",
+                    "en": "TCO",
+                    "fr": "Coût total"
+                  },
+                  "links": [
+                    "buyer",
+                    "aid"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "risk",
+                  "label": {
+                    "zh": "购车补贴",
+                    "en": "Grants",
+                    "fr": "Aides"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "route",
+                  "label": {
+                    "zh": "终端氢价",
+                    "en": "H₂ price",
+                    "fr": "Prix H₂"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "buyer",
+                  "label": {
+                    "zh": "车队选型",
+                    "en": "Fleet",
+                    "fr": "Flotte"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "aid",
+                  "label": {
+                    "zh": "残值市场",
+                    "en": "Resale",
+                    "fr": "Revente"
+                  },
+                  "links": []
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "label": {
+                "zh": "铂价",
+                "en": "Pt price",
+                "fr": "Prix du Pt"
+              },
+              "min": 100,
+              "max": 1000,
+              "step": 10,
+              "unit": "¥/g"
+            },
+            {
+              "label": {
+                "zh": "铂载量",
+                "en": "Pt loading",
+                "fr": "Charge de Pt"
+              },
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.01,
+              "unit": "g/kW"
+            },
+            {
+              "label": {
+                "zh": "铂回收率",
+                "en": "Pt recovery",
+                "fr": "Récupération Pt"
+              },
+              "min": 0,
+              "max": 100,
+              "step": 5,
+              "unit": "%"
+            },
+            {
+              "label": {
+                "zh": "氢车购置补贴",
+                "en": "H₂ truck grant",
+                "fr": "Aide camion H₂"
+              },
+              "min": 0,
+              "max": 400000,
+              "step": 10000,
+              "unit": "¥"
+            },
+            {
+              "label": {
+                "zh": "加氢站氢价",
+                "en": "H₂ price",
+                "fr": "Prix H₂"
+              },
+              "min": 5,
+              "max": 60,
+              "step": 0.5,
+              "unit": "¥/kg"
+            },
+            {
+              "label": {
+                "zh": "充电单价",
+                "en": "Charging",
+                "fr": "Recharge"
+              },
+              "min": 0.3,
+              "max": 2,
+              "step": 0.05,
+              "unit": "¥/kWh"
+            },
+            {
+              "label": {
+                "zh": "柴油单价",
+                "en": "Diesel",
+                "fr": "Gazole"
+              },
+              "min": 4,
+              "max": 12,
+              "step": 0.1,
+              "unit": "¥/L"
+            },
+            {
+              "label": {
+                "zh": "年行驶里程",
+                "en": "Annual distance",
+                "fr": "Distance annuelle"
+              },
+              "min": 50000,
+              "max": 200000,
+              "step": 5000,
+              "unit": "km"
+            }
+          ],
+          "presets": [
+            {
+              "label": {
+                "zh": "基准",
+                "en": "Base",
+                "fr": "Base"
+              },
+              "node": "lcoh",
+              "values": [
+                300,
+                0.3,
+                60,
+                0,
+                30,
+                0.95,
+                7.5,
+                120000
+              ]
+            },
+            {
+              "label": {
+                "zh": "铂价翻倍",
+                "en": "Pt × 2",
+                "fr": "Pt × 2"
+              },
+              "node": "mine",
+              "values": [
+                600,
+                0.3,
+                60,
+                0,
+                30,
+                0.95,
+                7.5,
+                120000
+              ]
+            },
+            {
+              "label": {
+                "zh": "降铂与回收",
+                "en": "Less Pt + recycling",
+                "fr": "Recyclage"
+              },
+              "node": "reuse",
+              "values": [
+                600,
+                0.15,
+                90,
+                0,
+                30,
+                0.95,
+                7.5,
+                120000
+              ]
+            },
+            {
+              "label": {
+                "zh": "低价氢与补贴",
+                "en": "Cheap H₂ + grant",
+                "fr": "H₂ aidé"
+              },
+              "node": "cost",
+              "values": [
+                300,
+                0.3,
+                60,
+                200000,
+                15,
+                0.95,
+                7.5,
+                120000
+              ]
+            }
+          ],
+          "groups": {
+            "zh": [
+              "铂与购车",
+              "线路与能源"
+            ],
+            "en": [
+              "Pt & purchase",
+              "Route & energy"
+            ],
+            "fr": [
+              "Pt et achat",
+              "Trajet et énergie"
+            ]
+          },
+          "names": {
+            "zh": [
+              "氢能 PEM",
+              "纯电 BEV",
+              "柴油"
+            ],
+            "en": [
+              "PEM",
+              "BEV",
+              "Diesel"
+            ],
+            "fr": [
+              "PEM",
+              "BEV",
+              "Gazole"
+            ]
+          },
+          "legend": {
+            "zh": [
+              "购置净额",
+              "能源",
+              "维保"
+            ],
+            "en": [
+              "Net purchase",
+              "Energy",
+              "Service"
+            ],
+            "fr": [
+              "Achat net",
+              "Énergie",
+              "Entretien"
+            ]
+          },
+          "threshold": {
+            "zh": "胜过纯电与柴油的临界氢价",
+            "en": "H₂ break-even vs both",
+            "fr": "Seuil face aux deux alternatives"
+          },
+          "unit": {
+            "zh": "元/km",
+            "en": "CNY/km",
+            "fr": "CNY/km"
+          },
+          "net": {
+            "zh": "单车用铂 {0} g，扣除回收后净支出 ¥{1}。",
+            "en": "{0} g Pt per truck · ¥{1} net of recovery.",
+            "fr": "{0} g de Pt par camion · ¥{1} après récupération."
+          },
+          "method": {
+            "zh": "测算假设 · 8 年运营",
+            "en": "Assumptions · 8 years",
+            "fr": "Hypothèses · 8 ans"
+          },
+          "note": {
+            "zh": "中国 49 吨牵引车，同线路、同里程，按不折现的单车成本比较。氢 / 电 / 柴购价分别为 80 万（不含铂）/ 55 万 / 35 万元，百公里消耗 8 kg / 160 kWh / 35 L，维保 0.25 / 0.18 / 0.35 元/km。200 kW 电堆，回收铂按原价八折变现。补贴为假设，15 元/kg 参考 2030 年部分地区目标。未计换堆、换电池、其他残值、融资、司机、通行与补能等待。",
+            "en": "China, 49 t, same route, undiscounted. PEM / BEV / diesel: ¥800k ex Pt / 550k / 350k; per 100 km: 8 kg / 160 kWh / 35 L; service ¥0.25 / 0.18 / 0.35 per km. 200 kW stack; recovered Pt sold at 80%. Grant illustrative; ¥15/kg is a regional 2030 target. Excludes stack or battery replacement, other resale, finance, drivers, tolls and downtime.",
+            "fr": "Chine, 49 t, même trajet, sans actualisation. PEM / BEV / diesel : 800 k¥ hors Pt / 550 / 350 ; aux 100 km : 8 kg / 160 kWh / 35 L ; entretien 0,25 / 0,18 / 0,35 ¥/km. Pile 200 kW, Pt revendu à 80 %. Aide fictive, 15 ¥/kg : objectif régional 2030. Hors remplacements, autres valeurs résiduelles, financement, conducteur, péages et attentes."
+          },
+          "sources": [
+            {
+              "label": {
+                "zh": "氢能试点 - 工信部/发改委/财政部",
+                "en": "China H₂ pilots - MIIT/NDRC/MOF",
+                "fr": "Projets pilotes H₂ en Chine - MIIT/NDRC/MOF"
+              },
+              "url": "https://jjs.mof.gov.cn/tongzhigonggao/202603/t20260316_3985379.htm"
+            },
+            {
+              "label": {
+                "zh": "49 吨重卡能耗",
+                "en": "49 t energy use",
+                "fr": "Consommation 49 t"
+              },
+              "url": "https://www.special-vehicles.cn/shows/46/562.html"
+            }
+          ],
+          "noParity": {
+            "zh": "免费供氢仍更贵",
+            "en": "Higher even at zero H₂ price",
+            "fr": "Plus cher même à hydrogène gratuit"
+          }
+        }
+      },
+      {
+        "id": "sic",
+        "flag": "DE",
+        "shortTitle": {
+          "zh": "碳化硅与半导体",
+          "en": "SiC & Semiconductor",
+          "fr": "SiC et puissance"
+        },
+        "title": {
+          "zh": "碳化硅与功率半导体",
+          "en": "SiC & power devices",
+          "fr": "SiC et puissance"
+        },
+        "brief": {
+          "id": "drive",
+          "prompt": {
+            "zh": "推演：续航不变，省下的电池成本能抵消碳化硅溢价吗？",
+            "en": "Scenario: At the same range, can a smaller battery pay for the SiC upgrade?",
+            "fr": "Scénario : À autonomie égale, une batterie plus petite compense-t-elle le surcoût du SiC ?"
+          },
+          "headline": {
+            "zh": "碳化硅，能否让德国电动汽车跑得更远？",
+            "en": "Can silicon carbide take German EVs further?",
+            "fr": "Voitures électriques allemandes : plus d’autonomie avec le SiC ?"
+          },
+          "initial": "cost",
+          "columns": [
+            {
+              "nodes": [
+                {
+                  "id": "mine",
+                  "label": {
+                    "zh": "SiC 逆变器",
+                    "en": "SiC inverter",
+                    "fr": "Onduleur SiC"
+                  },
+                  "links": [
+                    "price",
+                    "cost",
+                    "lcoh"
+                  ]
+                },
+                {
+                  "id": "loading",
+                  "label": {
+                    "zh": "电池单价",
+                    "en": "Cost/kWh",
+                    "fr": "Prix du kWh"
+                  },
+                  "links": [
+                    "lcoh"
+                  ]
+                },
+                {
+                  "id": "life",
+                  "label": {
+                    "zh": "电驱效率",
+                    "en": "Efficiency",
+                    "fr": "Rendement"
+                  },
+                  "links": [
+                    "cost",
+                    "lcoh"
+                  ]
+                },
+                {
+                  "id": "reuse",
+                  "label": {
+                    "zh": "可用电量",
+                    "en": "Capacity",
+                    "fr": "Capacité"
+                  },
+                  "links": [
+                    "lcoh",
+                    "cost"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "price",
+                  "label": {
+                    "zh": "逆变器溢价",
+                    "en": "SiC premium",
+                    "fr": "Surcoût SiC"
+                  },
+                  "links": [
+                    "risk",
+                    "buyer",
+                    "aid"
+                  ]
+                },
+                {
+                  "id": "cost",
+                  "label": {
+                    "zh": "续航增益",
+                    "en": "Range gain",
+                    "fr": "Autonomie"
+                  },
+                  "links": [
+                    "route",
+                    "buyer"
+                  ]
+                },
+                {
+                  "id": "lcoh",
+                  "label": {
+                    "zh": "电池成本节省",
+                    "en": "Pack savings",
+                    "fr": "Économie batterie"
+                  },
+                  "links": [
+                    "buyer",
+                    "aid"
+                  ]
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "id": "risk",
+                  "label": {
+                    "zh": "定价压力",
+                    "en": "Price pressure",
+                    "fr": "Pression tarifaire"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "route",
+                  "label": {
+                    "zh": "长途适用性",
+                    "en": "Long-trip fit",
+                    "fr": "Aptitude routière"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "buyer",
+                  "label": {
+                    "zh": "车企选型",
+                    "en": "OEM choice",
+                    "fr": "Choix auto"
+                  },
+                  "links": []
+                },
+                {
+                  "id": "aid",
+                  "label": {
+                    "zh": "净节省",
+                    "en": "Net savings",
+                    "fr": "Gain net"
+                  },
+                  "links": []
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "label": {
+                "zh": "可用电池容量",
+                "en": "Usable capacity",
+                "fr": "Capacité utile"
+              },
+              "min": 40,
+              "max": 120,
+              "step": 5,
+              "unit": "kWh"
+            },
+            {
+              "label": {
+                "zh": "硅基车型百公里电耗",
+                "en": "Baseline consumption",
+                "fr": "Consommation initiale"
+              },
+              "min": 12,
+              "max": 30,
+              "step": 1,
+              "unit": "kWh/100 km"
+            },
+            {
+              "label": {
+                "zh": "同电量续航增益",
+                "en": "Range gain at equal capacity",
+                "fr": "Gain à capacité égale"
+              },
+              "min": 0,
+              "max": 8,
+              "step": 0.5,
+              "unit": "%"
+            },
+            {
+              "label": {
+                "zh": "电池单位成本",
+                "en": "Battery cost",
+                "fr": "Coût de la batterie"
+              },
+              "min": 50,
+              "max": 200,
+              "step": 5,
+              "unit": "€/kWh"
+            },
+            {
+              "label": {
+                "zh": "SiC 逆变器溢价",
+                "en": "SiC inverter premium",
+                "fr": "Surcoût de l’onduleur SiC"
+              },
+              "min": 0,
+              "max": 800,
+              "step": 10,
+              "unit": "€"
+            }
+          ],
+          "presets": [
+            {
+              "label": {
+                "zh": "基准",
+                "en": "Base",
+                "fr": "Base"
+              },
+              "node": "cost",
+              "values": [
+                75,
+                18,
+                3,
+                100,
+                300
+              ]
+            },
+            {
+              "label": {
+                "zh": "800 V 参考",
+                "en": "800 V reference",
+                "fr": "Référence 800 V"
+              },
+              "node": "life",
+              "values": [
+                75,
+                18,
+                6,
+                100,
+                300
+              ]
+            },
+            {
+              "label": {
+                "zh": "电池降价",
+                "en": "Cheaper cells",
+                "fr": "Batterie moins chère"
+              },
+              "node": "aid",
+              "values": [
+                75,
+                18,
+                3,
+                60,
+                300
+              ]
+            },
+            {
+              "label": {
+                "zh": "SiC 降价",
+                "en": "Cheaper SiC",
+                "fr": "Baisse du SiC"
+              },
+              "node": "loading",
+              "values": [
+                75,
+                18,
+                3,
+                100,
+                150
+              ]
+            }
+          ],
+          "result": {
+            "zh": "同电量 · 续航增加",
+            "en": "Same battery · extra range",
+            "fr": "Même batterie · gain"
+          },
+          "comparison": {
+            "zh": "同续航 · 单车净节省",
+            "en": "Same range · net savings",
+            "fr": "Même autonomie · gain net"
+          },
+          "detail": {
+            "zh": "保持原续航，可少装 {0} kWh 电池，节省 {1} €。扣除逆变器溢价后，负值表示成本增加。",
+            "en": "At the original range, a {0} kWh smaller battery saves €{1}. Negative net savings mean the inverter premium exceeds the savings.",
+            "fr": "À autonomie constante, retirer {0} kWh économise {1} €. Un gain net négatif indique un surcoût après déduction de la prime SiC."
+          },
+          "sources": [
+            {
+              "label": {
+                "zh": "牵引逆变器 · 英飞凌",
+                "en": "Traction inverters · Infineon",
+                "fr": "Onduleurs · Infineon"
+              },
+              "url": "https://www.infineon.com/application/automotive-traction-inverter"
+            },
+            {
+              "label": {
+                "zh": "德国 SiC 量产 · 博世",
+                "en": "SiC in Germany · Bosch",
+                "fr": "SiC en Allemagne · Bosch"
+              },
+              "url": "https://www.bosch-presse.de/pressportal/de/de/mit-chips-zu-technik-fuers-leben-bosch-investiert-weitere-milliarden-in-sein-halbleiter-geschaeft-243715.html"
+            }
+          ]
+        },
+        "initial": "middle0",
+        "columns": [
+          {
+            "nodes": [
+              {
+                "id": "white",
+                "king": true,
+                "links": [
+                  "middle0",
+                  "middle2"
+                ],
+                "label": {
+                  "zh": "车规级芯片",
+                  "en": "Qualified dies",
+                  "fr": "Puces qualifiées"
+                },
+                "question": {
+                  "zh": "何时才算拿到了可用的芯片？",
+                  "en": "When is a die ready for a car?",
+                  "fr": "Quand la puce est-elle utilisable ?"
+                },
+                "analysis": {
+                  "zh": "先按车规要求筛选，再按每套逆变器的用量配组。即使投片量不变，合格芯片的数量也会改变本周能交付的整套电驱。",
+                  "en": "Screen dies for automotive use, then assemble inverter sets. Even at constant wafer volume, qualification yield changes deliveries.",
+                  "fr": "Après qualification automobile, former les jeux nécessaires aux onduleurs. À volume constant, le rendement change les livraisons."
+                }
+              },
+              {
+                "id": "left0",
+                "links": [
+                  "middle0",
+                  "middle2"
+                ],
+                "label": {
+                  "zh": "晶圆缺陷",
+                  "en": "Wafer defects",
+                  "fr": "Défauts"
+                },
+                "question": {
+                  "zh": "一处缺陷会损失多少芯片？",
+                  "en": "How many dies does one defect cost?",
+                  "fr": "Combien de puces coûte un défaut ?"
+                },
+                "analysis": {
+                  "zh": "损失还取决于缺陷的位置和芯片面积。这里从测试后的合格率起算，不把缺陷数直接当成报废数。",
+                  "en": "Location and die area matter. The model starts with tested yield rather than counting defects as rejects.",
+                  "fr": "La position et la surface comptent. Le calcul part du rendement mesuré après les tests."
+                }
+              },
+              {
+                "id": "left1",
+                "links": [
+                  "middle0",
+                  "middle1"
+                ],
+                "label": {
+                  "zh": "芯片并联",
+                  "en": "Parallel dies",
+                  "fr": "Montage parallèle"
+                },
+                "question": {
+                  "zh": "多并一颗芯片，产量怎么变？",
+                  "en": "What does adding a die cost in output?",
+                  "fr": "Une puce de plus par onduleur ?"
+                },
+                "analysis": {
+                  "zh": "一套逆变器需要的芯片越多，同一批晶圆能配齐的套数越少。并联设计还要另行校核电流和散热。",
+                  "en": "More dies per inverter mean fewer complete sets. Current and cooling limits still need checking.",
+                  "fr": "Il reste moins de jeux complets. Le courant et le refroidissement restent à vérifier."
+                }
+              },
+              {
+                "id": "left2",
+                "links": [
+                  "middle0",
+                  "middle2"
+                ],
+                "label": {
+                  "zh": "晶圆投片",
+                  "en": "Wafer starts",
+                  "fr": "Plaquettes"
+                },
+                "question": {
+                  "zh": "缺货时多投一片就行吗？",
+                  "en": "Can another wafer fix a shortage?",
+                  "fr": "Une plaquette de plus suffit-elle ?"
+                },
+                "analysis": {
+                  "zh": "投片到出厂有时间差。整车厂需要的是交付日前通过车规筛选的芯片，不能用在制品来凑数。",
+                  "en": "Starts are not shipments. Only dies that pass qualification by the deadline count.",
+                  "fr": "Seules les puces qualifiées à temps comptent pour la livraison."
+                }
+              },
+              {
+                "id": "magnets",
+                "links": [
+                  "middle0"
+                ],
+                "label": {
+                  "zh": "永磁材料",
+                  "en": "Motor magnets",
+                  "fr": "Aimants"
+                },
+                "question": {
+                  "zh": "逆变器齐了，为什么还不能交车？",
+                  "en": "Why might a complete inverter still sit idle?",
+                  "fr": "Pourquoi immobiliser un onduleur prêt ?"
+                },
+                "analysis": {
+                  "zh": "在永磁电驱方案里，电机和逆变器要成套交付。芯片够配十三套，磁材只够八套时，再补芯片也不能多交一台车。",
+                  "en": "A permanent-magnet drive needs both motor and inverter. With thirteen inverters but only eight magnet sets, more chips cannot increase shipments.",
+                  "fr": "Un entraînement exige un moteur et un onduleur. Avec treize onduleurs mais huit jeux d’aimants, acheter plus de puces ne change pas les livraisons."
+                }
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "middle0",
+                "links": [
+                  "black",
+                  "right0",
+                  "right1"
+                ],
+                "label": {
+                  "zh": "可配套数",
+                  "en": "Complete sets",
+                  "fr": "Jeux complets"
+                },
+                "question": {
+                  "zh": "良率多一个百分点，能多交几套电驱？",
+                  "en": "Does one point of yield buy another drive?",
+                  "fr": "Un point de rendement, un moteur de plus ?"
+                },
+                "analysis": {
+                  "zh": "假设每片晶圆有 200 颗候选芯片。合格率提高一个百分点，多两颗好芯片。能否多配一套逆变器，取决于上一套配完还剩几颗。",
+                  "en": "With 200 candidate dies, a percentage point adds two good dies. Whether that completes another inverter depends on the number left over.",
+                  "fr": "Sur 200 puces, un point de rendement donne deux bonnes puces. Le reliquat détermine si elles suffisent pour un onduleur de plus."
+                }
+              },
+              {
+                "id": "middle1",
+                "links": [
+                  "right1"
+                ],
+                "label": {
+                  "zh": "余片库存",
+                  "en": "Spare dies",
+                  "fr": "Reliquat"
+                },
+                "question": {
+                  "zh": "剩下的好芯片算损失吗？",
+                  "en": "Are the leftovers wasted?",
+                  "fr": "Les puces restantes sont-elles perdues ?"
+                },
+                "analysis": {
+                  "zh": "不足一套的芯片可以留给下一批。按单片计算时向下取整，跨批次配料时则应先合并合格芯片再计算。",
+                  "en": "Good dies can carry over. Pool qualified dies before rounding down if lots can be mixed.",
+                  "fr": "Elles peuvent servir au lot suivant. Si les lots sont compatibles, réunir les puces avant de calculer les jeux complets."
+                }
+              },
+              {
+                "id": "middle2",
+                "links": [
+                  "black",
+                  "right2",
+                  "tariff"
+                ],
+                "label": {
+                  "zh": "单颗成本",
+                  "en": "Cost per die",
+                  "fr": "Coût par puce"
+                },
+                "question": {
+                  "zh": "良率为什么会改变报价？",
+                  "en": "Why does yield change the quote?",
+                  "fr": "Pourquoi le prix change-t-il ?"
+                },
+                "analysis": {
+                  "zh": "若每片加工费用固定，分摊到每颗合格芯片的费用就与良率成反比。封装与测试还要另算。",
+                  "en": "At a fixed wafer cost, processing cost per good die varies inversely with yield. Packaging and tests cost extra.",
+                  "fr": "À coût de plaquette constant, le coût de fabrication par bonne puce varie en raison inverse du rendement. Tests et boîtiers en sus."
+                }
+              }
+            ]
+          },
+          {
+            "nodes": [
+              {
+                "id": "black",
+                "king": true,
+                "links": [],
+                "label": {
+                  "zh": "整车厂定点",
+                  "en": "Supplier selection",
+                  "fr": "Choix fournisseur"
+                },
+                "question": {
+                  "zh": "整车厂为什么不总选最低价？",
+                  "en": "Why not award the lowest bid?",
+                  "fr": "Pourquoi écarter le moins cher ?"
+                },
+                "analysis": {
+                  "zh": "对比每套芯片的含税报价，再核对供应商能否按整车排产节奏交付。交付缺口和单价是定点时要一起看的两笔账。",
+                  "en": "Compare duty-inclusive prices per set and check deliveries against the vehicle build schedule. Both can change a sourcing decision.",
+                  "fr": "Comparer les prix droits inclus et les livraisons au calendrier de montage. Les deux critères pèsent sur le choix."
+                }
+              },
+              {
+                "id": "right0",
+                "links": [],
+                "label": {
+                  "zh": "整车交付",
+                  "en": "Deliveries",
+                  "fr": "Livraisons"
+                },
+                "question": {
+                  "zh": "供货按颗还是按套？",
+                  "en": "Count dies or complete sets?",
+                  "fr": "Compter les puces ou les jeux ?"
+                },
+                "analysis": {
+                  "zh": "一颗芯片短缺就能卡住一套逆变器。若电机磁材也受限，两者取较小值，才是本批能配齐的电驱数量。",
+                  "en": "One missing die can hold up an inverter. When motor magnets are also scarce, the smaller supply sets the delivery limit.",
+                  "fr": "Une puce manquante bloque un onduleur. Si les aimants manquent aussi, la plus petite quantité fixe la limite."
+                }
+              },
+              {
+                "id": "right1",
+                "links": [],
+                "label": {
+                  "zh": "备货策略",
+                  "en": "Inventory",
+                  "fr": "Stocks"
+                },
+                "question": {
+                  "zh": "安全库存留在哪一环？",
+                  "en": "What should a supplier stock?",
+                  "fr": "Que garder en réserve ?"
+                },
+                "analysis": {
+                  "zh": "合格裸片方便跨批次调配，成品模块更快装车。两者需要的交付提前量不同。",
+                  "en": "Bare dies allow flexible allocation. Finished modules shorten delivery time.",
+                  "fr": "Les puces nues offrent de la souplesse, les modules finis réduisent les délais."
+                }
+              },
+              {
+                "id": "right2",
+                "links": [],
+                "label": {
+                  "zh": "扩产决策",
+                  "en": "New capacity",
+                  "fr": "Capacité"
+                },
+                "question": {
+                  "zh": "增产靠扩线还是提高良率？",
+                  "en": "Another line or better yield?",
+                  "fr": "Nouvelle ligne ou meilleur rendement ?"
+                },
+                "analysis": {
+                  "zh": "固定每套用量，比较良率改善前后能多交付的套数，再与新生产线的成本和爬坡周期比较。",
+                  "en": "Compare extra sets from better yield with the cost and ramp time of a new line.",
+                  "fr": "Comparer le gain de jeux complets au coût et au délai de démarrage d’une ligne."
+                }
+              },
+              {
+                "id": "tariff",
+                "links": [],
+                "label": {
+                  "zh": "进口关税",
+                  "en": "Import duties",
+                  "fr": "Droits de douane"
+                },
+                "question": {
+                  "zh": "关税改变哪笔账？",
+                  "en": "Which cost changes with a tariff?",
+                  "fr": "Que change le droit de douane ?"
+                },
+                "analysis": {
+                  "zh": "关税抬高进口芯片的到岸后成本，不会改变晶圆良率。把每套用量乘以单颗完税价格和附加税率，才是单套新增税负。",
+                  "en": "A duty affects landed cost, not die yield. Multiply dies per set by customs value per die and the additional rate.",
+                  "fr": "Les droits touchent le coût, pas le rendement. Multiplier le nombre de puces par leur valeur unitaire en douane et le taux additionnel."
+                }
+              }
+            ]
+          }
+        ],
+        "params": [
+          {
+            "label": {
+              "zh": "合格率",
+              "en": "Die yield",
+              "fr": "Rendement"
+            },
+            "min": 5,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          },
+          {
+            "label": {
+              "zh": "每套芯片数",
+              "en": "Dies per inverter",
+              "fr": "Puces par jeu"
+            },
+            "min": 6,
+            "max": 48,
+            "step": 6,
+            "unit": "",
+            "options": [
+              6,
+              12,
+              18,
+              24,
+              36,
+              48
+            ]
+          }
+        ],
+        "note": {
+          "zh": "200 颗候选芯片，假设每颗合格芯片 10 美元。蓝色已交付，橙色待配套，灰色未通过。",
+          "en": "200 candidate dies, $10 per good die. Blue: delivered, orange: unused, grey: rejected.",
+          "fr": "200 puces à tester, 10 $ par puce conforme. Bleu : livré, orange : disponible, gris : rebut."
+        },
+        "result": {
+          "zh": "可交付电驱",
+          "en": "Drives deliverable",
+          "fr": "Entraînements livrables"
+        },
+        "detail": {
+          "zh": "芯片可配 {0} 套 · 单套芯片含税 {1} USD",
+          "en": "Dies for {0} sets · {1} USD per set incl. duty",
+          "fr": "Puces pour {0} jeux · {1} USD par jeu, droits inclus"
+        },
+        "presets": [
+          {
+            "label": {
+              "zh": "基准",
+              "en": "Baseline",
+              "fr": "Référence"
+            },
+            "values": [
+              80,
+              12
+            ],
+            "assumption": {
+              "zh": "一片晶圆，磁材供应充足。不计进口关税和组装损耗。",
+              "en": "One wafer, no magnet constraint, import duty or assembly loss.",
+              "fr": "Une plaquette, sans pénurie d’aimants, droits ni pertes au montage."
+            }
+          },
+          {
+            "label": {
+              "zh": "美国芯片关税",
+              "en": "US chip tariffs",
+              "fr": "Droits américains"
+            },
+            "values": [
+              80,
+              12
+            ],
+            "source": "USTR · 2024.09",
+            "url": "https://ustr.gov/sites/default/files/Section%20301%20Modifications%20Determination%20FRN%20%28Sept%2012%202024%29%20%28FINAL%29.pdf#page=6",
+            "fact": {
+              "zh": "美国在 2024 年公布，将部分中国半导体的 301 关税税率于 2025 年调至 50%。",
+              "en": "In 2024 the US announced a 50% Section 301 tariff rate for covered Chinese semiconductors in 2025.",
+              "fr": "En 2024, les États-Unis ont annoncé pour 2025 un taux de 50 % au titre de la section 301 sur certains semi-conducteurs chinois."
+            },
+            "assumption": {
+              "zh": "假设所用芯片在适用范围内，每颗完税价格 10 美元，仅计这一项附加税。",
+              "en": "Assume eligible dies valued at $10 each. Only this additional duty is included.",
+              "fr": "On suppose des puces visées à 10 $ pièce. Seul ce droit additionnel est inclus."
+            },
+            "duty": 0.5,
+            "node": "tariff",
+            "result": {
+              "zh": "单套芯片含税金额",
+              "en": "Dies per set incl. duty",
+              "fr": "Puces par jeu, droits inclus"
+            },
+            "detail": {
+              "zh": "可交付 {0} 套电驱 · 合格芯片 {1} 颗",
+              "en": "{0} drives · {1} good dies",
+              "fr": "Entraînements : {0} · Puces conformes : {1}"
+            }
+          },
+          {
+            "label": {
+              "zh": "中国磁材许可",
+              "en": "China magnet licensing",
+              "fr": "Licences chinoises"
+            },
+            "values": [
+              80,
+              12
+            ],
+            "source": "MOFCOM · 2025.04",
+            "url": "https://www.mofcom.gov.cn/jmxw/art/2025/art_a2284b3f7b8f4a59a6374f2009d5e36b.html",
+            "fact": {
+              "zh": "中国 2025 年第 18 号公告将含镝的钕铁硼永磁材料等纳入出口管制。",
+              "en": "China’s 2025 Announcement 18 imposed export controls on selected items including dysprosium-bearing NdFeB magnets.",
+              "fr": "L’annonce chinoise nº 18 de 2025 vise notamment les aimants NdFeB contenant du dysprosium."
+            },
+            "assumption": {
+              "zh": "预设仅到货 8 套磁材。受限的是电机配套，不是 SiC 芯片。",
+              "en": "Assume eight magnet sets arrive. The constraint is on motors, not SiC dies.",
+              "fr": "On suppose huit jeux d’aimants livrés. La contrainte porte sur le moteur, pas sur les puces SiC."
+            },
+            "magnets": 8,
+            "node": "magnets"
+          }
+        ],
+        "sources": [
+          {
+            "label": {
+              "zh": "碳化硅与电力电子 · 美国能源部",
+              "en": "SiC in integrated energy · US DOE",
+              "fr": "Le SiC et l’énergie · DOE"
+            },
+            "url": "https://www.energy.gov/cmei/systems/silicon-carbide-integrated-energy"
+          }
+        ]
+      }
+    ],
+    "ui": {
+      "base": {
+        "zh": "基准",
+        "en": "Baseline",
+        "fr": "Référence"
+      },
+      "diff": {
+        "zh": "较基准",
+        "en": "vs baseline",
+        "fr": "Écart"
+      },
+      "assume": {
+        "zh": "模型预设",
+        "en": "Model preset",
+        "fr": "Hypothèse initiale"
+      },
+      "reset": {
+        "zh": "重置参数",
+        "en": "Reset inputs",
+        "fr": "Réinitialiser"
+      },
+      "aid": {
+        "zh": "补贴",
+        "en": "Premium",
+        "fr": "Aide"
+      },
+      "tax": {
+        "zh": "每套附加税",
+        "en": "Duty per set",
+        "fr": "Droit par jeu"
+      },
+      "stock": {
+        "zh": "磁材配套上限",
+        "en": "Magnet sets",
+        "fr": "Jeux d’aimants"
+      },
+      "gross": {
+        "zh": "补贴前",
+        "en": "Before aid",
+        "fr": "Avant aide"
+      },
+      "custom": {
+        "zh": "已调整",
+        "en": "Adjusted",
+        "fr": "Ajusté"
+      }
+    },
+    "king": {
+      "zh": "主将",
+      "en": "King",
+      "fr": "Roi"
+    }
+  }
+}
