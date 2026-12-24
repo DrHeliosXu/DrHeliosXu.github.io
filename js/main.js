@@ -41,11 +41,11 @@ async function startHero() {
   }
   const showHero = createHero(HERO);
   showHero(lang, dictionary);
-  return {HERO, showHero};
+  return HERO;
 }
 
 const sections = ['interface', 'research', 'career', 'works', 'essays'];
-const [{HERO, showHero}, parts, localRows, defaults] = await Promise.all([
+const [HERO, parts, localRows, defaults] = await Promise.all([
   startHero(), Promise.all(sections.map(readData)), readData('works.default'), readData('metrics.default')
 ]);
 const content = Object.assign({HERO}, ...parts);
@@ -1199,7 +1199,7 @@ function essayDate(e) {
 }
 
 function renderEssays() {
-  const articlePath = e => (document.documentElement.dataset.page ? location.pathname.replace(/index\.html$/, '') : '/') + 'essays/' + e.id + '/';
+  const articlePath = e => homeLanguageRoutes[lang] + 'essays/' + e.id + '/';
   const grid = document.getElementById('essayGrid');
   if (!grid) return;
   const sorted = [...ESSAYS].sort((a, b) => essayDate(b).localeCompare(essayDate(a)));
@@ -1273,26 +1273,15 @@ function renderLangMenu() {
     </button>`).join('');
 
   document.querySelectorAll('.lang-opt').forEach((btn) => {
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-lang');
-      if (document.documentElement.dataset.page) {
-        const url = new URL(location.href);
-        url.pathname = {en:'/',zh:'/zh/',tw:'/zh-hant/',fr:'/fr/'}[next];
-        url.searchParams.delete('lang');
-        if (next === 'en') url.searchParams.set('lang','en');
-        location.assign(url);
-        return;
-      }
-      if (next === 'tw') await prepareTraditional();
-      lang = next;
-      document.documentElement.dataset.locale = lang;
-      const url = new URL(location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url);
       document.getElementById('langWrap').classList.remove('open');
       document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
-      showHero(lang, dictionary);
-      applyLanguage();
+      if (next === lang) return;
+      const url = new URL(location.href);
+      url.pathname = homeLanguageRoutes[next];
+      url.searchParams.delete('lang');
+      location.assign(url);
     });
   });
 }

@@ -12,7 +12,7 @@ const {CV_STAGES,ORG_LOGOS} = data('career');
 const dictionary = data('tongwen');
 const works = data('works.default').filter(w=>w.Type==='Academic_Article').reverse();
 const template = read('index.html');
-const routes = {en:'/',zh:'/zh/',tw:'/zh-hant/',fr:'/fr/'};
+const routes = {en:'/en/',zh:'/cn/',tw:'/zh/',fr:'/fr/'};
 const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr'};
 const descriptions = {
   en:'Dr. Hong Xu, ETH Zurich PhD, connects energy materials research with hydrogen strategy, critical minerals and energy policy in China and Europe.',
@@ -35,7 +35,7 @@ function publish(lang,slug,html,title,description) {
     '<title>'+esc(title)+'</title>',
     '<meta name="description" content="'+esc(description)+'">',
     '<link rel="canonical" href="'+url+'">',
-    ...Object.keys(routes).concat('x-default').map(k=>'<link rel="alternate" hreflang="'+(tags[k]||k)+'" href="'+site+(routes[k]||'/')+slug+'">'),
+    ...Object.keys(routes).concat('x-default').map(k=>'<link rel="alternate" hreflang="'+(tags[k]||k)+'" href="'+site+(routes[k]||routes.en)+slug+'">'),
     ...Object.entries({title,description,url,type:slug?'article':'profile',image:person.image,site_name:'Dr. Hong Xu'}).map(([k,v])=>'<meta property="og:'+k+'" content="'+esc(v)+'">'),
     '<meta name="twitter:card" content="summary_large_image">',
     '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
@@ -46,6 +46,21 @@ function publish(lang,slug,html,title,description) {
   fs.writeFileSync(join(dir,'index.html'),html.replace('</head>',()=>head+'\n</head>'));
   urls.push(url);
 }
+
+function publishRedirect(from, to) {
+  const dir = join('_site', from);
+  fs.mkdirSync(dir, {recursive:true});
+  fs.writeFileSync(join(dir,'index.html'), `<!doctype html>
+<meta charset="utf-8">
+<title>Dr. Hong Xu</title>
+<link rel="canonical" href="${site + to}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
+<a href="${to}">Dr. Hong Xu</a>
+`);
+}
+
+fs.writeFileSync('_site/index.html', template);
+publishRedirect('/zh-hant/', routes.tw);
 
 // 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
 for(const file of ['main','hero','weather','hero-engine']){
@@ -65,10 +80,12 @@ for (const [lang,base] of Object.entries(routes)) {
       const html=`<!doctype html><html lang="${tags[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html{color-scheme:light dark}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
-</head><body><nav><a href="${base}${lang==='en'?'?lang=en':''}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>
+</head><body><nav><a href="${base}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>
 <main><article><h1>${esc(title)}</h1><p>Dr. Hong Xu · ${e.year}</p>${paragraphs}</article></main>
 <footer>${links(slug)}</footer></body></html>`;
       publish(lang,slug,html,title,local(e.excerpt));
+      if (lang === 'en') publishRedirect('/'+slug,base+slug);
+      if (lang === 'tw') publishRedirect('/zh-hant/'+slug,base+slug);
     }
     return '<p><a href="'+esc(e.url||base+slug)+'">'+esc(title)+'</a></p>';
   }).join('');

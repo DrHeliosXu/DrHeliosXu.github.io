@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Hong Xu | Energy and Materials Strategist</title>
   <script>
-    // 分享链接可指定语言；普通访问只看浏览器首选语言，不读取定位或旧缓存。
+    const homeLanguageRoutes = {en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/'};
+    // 根路径按浏览器语言跳转，旧分享参数仍使用原有的简繁含义。
     (() => {
-      const requested = new URLSearchParams(location.search).get('lang');
+      const url = new URL(location.href);
+      const requested = (url.searchParams.get('lang') || '').toLowerCase();
+      const legacy = {en:'en', fr:'fr', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
       const preferred = (navigator.language || 'en').toLowerCase().split('-');
       const tags = {en:'en', fr:'fr', zh:'zh-Hans', tw:'zh-Hant'};
       let locale = 'en';
@@ -16,16 +19,12 @@
         const [, variant] = preferred;
         locale = ['hant','tw','hk','mo'].includes(variant) ? 'tw' : 'zh';
       }
-      const routes = {en:'/', zh:'/zh/', tw:'/zh-hant/', fr:'/fr/'};
       const fixed = document.documentElement.dataset.page;
-      if (fixed && fixed !== 'en') locale = fixed;
-      if (Object.hasOwn(tags, requested)) locale = requested;
-      if (fixed && (fixed !== locale || requested)) {
-        const url = new URL(location.href);
-        url.pathname = routes[locale];
-        url.searchParams.delete('lang');
-        if (locale === 'en') url.searchParams.set('lang','en');
-        if (url.href !== location.href) location.replace(url);
+      locale = Object.hasOwn(legacy, requested) ? legacy[requested] : fixed || locale;
+      url.pathname = homeLanguageRoutes[locale];
+      url.searchParams.delete('lang');
+      if (url.href !== location.href) {
+        location.replace(url);
       }
       document.documentElement.dataset.locale = locale;
       document.documentElement.lang = tags[locale];
@@ -54,7 +53,7 @@
   <link rel="stylesheet" href="./hero.css?v=reading109">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=seo1">
-  <link rel="modulepreload" href="./js/main.js?v=perf1">
+  <link rel="modulepreload" href="./js/main.js?v=locale-routes">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -583,6 +582,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=perf1"></script>
+  <script type="module" src="./js/main.js?v=locale-routes"></script>
 </body>
 </html>
