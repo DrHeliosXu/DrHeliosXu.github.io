@@ -1152,8 +1152,9 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
 }
 .station-board {
   display:block;min-width:0;width:calc(var(--station-height) * var(--ratio));aspect-ratio:var(--ratio);
-  background-image:url('./assets/station-boards.png');background-repeat:no-repeat;
+  background-repeat:no-repeat;
 }
+.atlas-near .station-board {background-image:url('./assets/station-boards.png');}
 .atlas-groups {
   display:grid;list-style:none;width:60cqw;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));

@@ -1,3 +1,4 @@
+import workFiles from './work-images.js';
 import { createHero } from './hero.js?v=seo1';
 import { mountBoard, playFlow } from './board.js?v=mobile153';
 import { position, renderLab } from './strategy.js?v=drive149';
@@ -402,6 +403,7 @@ const atlas = document.getElementById('atlas');
 new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
+  atlas.classList.add('atlas-near');
   preloadGreetings();
 }, {rootMargin:'1200px 0px'}).observe(atlas);
 const atlasModes = atlas.querySelectorAll('.atlas-modes button');
@@ -1060,52 +1062,29 @@ function workText(field) {
   return field[lang] || field.en;
 }
 
-// 按文件名缓存探测结果，切换筛选和分页时不重复请求缺失的图片。
-const workSources = new Map();
+// 列表只请求临近视口的缩略图，原图留给点击放大。
 function workSource(name) {
-  if (!workSources.has(name)) {
-    const probe = async () => {
-      for (const ext of ['png', 'jpg', 'webp', 'jpeg', 'avif']) {
-        const image = new Image();
-        image.src = './assets/works/' + name + '.' + ext;
-        try {
-          await image.decode();
-          return image.src;
-        } catch { /* 尝试下一种格式 */ }
-      }
-      return null;
-    };
-    workSources.set(name, probe());
-  }
-  return workSources.get(name);
+  return workFiles[name] ? './assets/works/' + workFiles[name] : null;
 }
 
-async function renderWorkPhotos(slot, work) {
+function renderWorkPhotos(slot, work) {
+  if (!workFiles[work.id]) return;
   const title = workText(work.title);
   const button = document.createElement('button');
   button.type = 'button';
-  button.setAttribute('aria-label', STRINGS[lang].preview + ': ' + title);
-  const first = new Image();
-  first.alt = title;
-  first.src = './assets/works/thumbs/' + work.id + '.jpg';
-  try {
-    await first.decode();
-  } catch {
-    const src = await workSource(work.id);
-    if (!src) return;
-    first.src = src;
-  }
-  if (!slot.isConnected) return;
   button.dataset.workId = work.id;
-  button.append(first);
-  slot.replaceChildren(button);
-  const second = await workSource(work.id + '-2');
-  if (second && slot.isConnected) {
+  button.setAttribute('aria-label', STRINGS[lang].preview + ': ' + title);
+  for (const id of [work.id, work.id + '-2']) {
+    if (!workFiles[id]) continue;
     const image = new Image();
-    image.alt = '';
-    image.src = second;
+    image.alt = id === work.id ? title : '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+    image.src = './assets/works/preview/' + id + '.webp';
     button.append(image);
   }
+  slot.replaceChildren(button);
 }
 
 function workPlaceholder(type) {
@@ -1166,7 +1145,7 @@ function renderWorks(animate = false) {
         </div>
       </div></div>
     </div>`).join('');
-    // 仅在图片加载成功后放入按钮，缺图时预留同样的空白尺寸。
+    // 无图片的条目保留占位图。
     list.querySelectorAll('.work-thumb').forEach((slot, index) => {
       const work = result.items[index];
       if (!/^[A-Z]\d+$/.test(work.id)) return;
@@ -1965,7 +1944,7 @@ function boot() {
     const img = thumb.querySelector('img');
     const id = thumb.dataset.workId;
     const [first, second] = id
-      ? await Promise.all([workSource(id), workSource(id + '-2')])
+      ? [workSource(id), workSource(id + '-2')]
       : [thumb.dataset.original || img.src];
     const photos = [first || img.src, second].filter(Boolean).map(src => {
       const photo = new Image();
