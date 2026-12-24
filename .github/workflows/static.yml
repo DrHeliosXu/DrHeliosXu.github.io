@@ -55,6 +55,8 @@ jobs:
             --exclude='*.xlsx' \
             --exclude='*.xls' \
             --exclude='*.csv'
+      - name: Build multilingual search pages
+        run: node scripts/build-search.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

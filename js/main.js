@@ -1,8 +1,8 @@
-import { createHero } from './hero.js?v=tour2';
+import { createHero } from './hero.js?v=seo1';
 import { mountBoard, playFlow } from './board.js?v=mobile153';
 import { position, renderLab } from './strategy.js?v=drive149';
 import { marketColumns, mountDesk } from './market.js?v=tea118';
-import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=101';
+import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=seo1';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
 import { distanceLabel } from './distance.js?v=91';
@@ -1220,6 +1220,7 @@ function essayDate(e) {
 }
 
 function renderEssays() {
+  const articlePath = e => (document.documentElement.dataset.page ? location.pathname.replace(/index\.html$/, '') : '/') + 'essays/' + e.id + '/';
   const grid = document.getElementById('essayGrid');
   if (!grid) return;
   const sorted = [...ESSAYS].sort((a, b) => essayDate(b).localeCompare(essayDate(a)));
@@ -1229,7 +1230,7 @@ function renderEssays() {
         <div class="ec-top"><span>${escapeHtml(e.tag[lang])}</span><time>${essayDate(e)}</time><span class="ec-foot" aria-hidden="true">→</span></div>
         <div class="ec-body-wrap">
           <div>
-            <h3 class="ec-title">${escapeHtml(e.title[lang])}</h3>
+            <h3 class="ec-title"><a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${escapeHtml(e.title[lang])}</a></h3>
             <p class="ec-excerpt">${escapeHtml(e.excerpt[lang])}</p>
           </div>
           <div class="ec-art" aria-hidden="true">${e.svg}</div>
@@ -1241,7 +1242,7 @@ function renderEssays() {
     const read = `<span class="essay-arrow" aria-hidden="true">→</span>`;
     const action = (label, attrs = "") => e.url
       ? `<a ${attrs} href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : e.body ? `<button ${attrs} type="button" data-eid="${e.id}">${label}</button>` : '';
+      : e.body ? `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>` : '';
     const title = escapeHtml(e.title[lang]);
     return `<article class="essay-row"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
       <h3>${action(title) || title}</h3>${action(read, `aria-label="${title}"`)}</article>`;
@@ -1265,7 +1266,11 @@ function renderEssays() {
       modal.querySelector('.em-dialog').scrollTop = 0;
       animateEssayArt(modal);
     };
-    card.addEventListener('click', openModal);
+    card.addEventListener('click', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      openModal();
+    });
     card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openModal(); } });
   });
 }
@@ -1291,6 +1296,14 @@ function renderLangMenu() {
   document.querySelectorAll('.lang-opt').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const next = btn.getAttribute('data-lang');
+      if (document.documentElement.dataset.page) {
+        const url = new URL(location.href);
+        url.pathname = {en:'/',zh:'/zh/',tw:'/zh-hant/',fr:'/fr/'}[next];
+        url.searchParams.delete('lang');
+        if (next === 'en') url.searchParams.set('lang','en');
+        location.assign(url);
+        return;
+      }
       if (next === 'tw') await prepareTraditional();
       lang = next;
       document.documentElement.dataset.locale = lang;
@@ -1658,7 +1671,7 @@ function searchIndex() {
   for (const e of ESSAYS) add('essays',e.title[lang],[e.tag[lang],e.excerpt?.[lang],e.body?.[lang],e.year],()=>{
     const row = [...document.querySelectorAll('#essayGrid article')].find(a=>a.dataset.eid===e.id||a.querySelector('h3')?.textContent===e.title[lang]);
     if (row?.dataset.eid) row.click();
-    else if (row?.querySelector('button[data-eid]')) row.querySelector('button[data-eid]').click();
+    else if (row?.querySelector('[data-eid]')) row.querySelector('[data-eid]').click();
     else row?.scrollIntoView({block:'center'});
   }, names.essays);
   for (const w of works) add('publications',workText(w.title),

@@ -1,0 +1,116 @@
+// GitHub Pages 发布时生成多语言页面；不改写源模板或归档。
+import fs from 'node:fs';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const site = 'https://dr.h-xu.com';
+const read = file => fs.readFileSync(file,'utf8');
+const data = name => JSON.parse(read('data/'+name+'.json'));
+const {STRINGS,LANG_META} = data('interface');
+const {ESSAYS} = data('essays');
+const {FIELD_STORIES,TEA} = data('research');
+const {CV_STAGES,ORG_LOGOS} = data('career');
+const dictionary = data('tongwen');
+const works = data('works.default').filter(w=>w.Type==='Academic_Article').reverse();
+const template = read('index.html');
+const routes = {en:'/',zh:'/zh/',tw:'/zh-hant/',fr:'/fr/'};
+const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr'};
+const descriptions = {
+  en:'Dr. Hong Xu, ETH Zurich PhD, connects energy materials research with hydrogen strategy, critical minerals and energy policy in China and Europe.',
+  fr:'Docteur de l’ETH Zurich, Hong Xu relie la recherche sur les matériaux aux stratégies industrielles et aux politiques de l’énergie en Chine et en Europe.',
+  zh:'徐泓博士，苏黎世联邦理工新能源博士，研究涵盖新能源材料、关键矿产、氢能产业战略、技术经济分析与中欧能源政策。',
+  tw:'徐泓博士，蘇黎世聯邦理工新能源博士，研究涵蓋新能源材料、關鍵礦產、氫能產業戰略、技術經濟分析與中歐能源政策。'
+};
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const person = {'@type':'Person','@id':site+'/#person',name:'Hong Xu',alternateName:['徐泓','Dr. Hong Xu'],
+  url:site+'/',image:site+'/assets/sls-experiment-1440.webp',
+  sameAs:['https://www.linkedin.com/in/xuhong','https://scholar.google.com/citations?user=UNchM2kAAAAJ'],
+  alumniOf:['ETH Zurich','Technical University of Munich','Beijing Jiaotong University'].map(name=>({'@type':'CollegeOrUniversity',name})),
+  knowsAbout:['Energy materials','Hydrogen','Fuel cells','Critical minerals','Energy policy','Techno-economic analysis']};
+const urls = [];
+function publish(lang,slug,html,title,description) {
+  const path = routes[lang]+slug, url=site+path;
+  const schema = {'@context':'https://schema.org',url,inLanguage:tags[lang],description,
+    ...(slug ? {'@type':'Article',headline:title,author:person,image:person.image} : {'@type':'ProfilePage',name:title,mainEntity:person})};
+  const head = [
+    '<title>'+esc(title)+'</title>',
+    '<meta name="description" content="'+esc(description)+'">',
+    '<link rel="canonical" href="'+url+'">',
+    ...Object.keys(routes).concat('x-default').map(k=>'<link rel="alternate" hreflang="'+(tags[k]||k)+'" href="'+site+(routes[k]||'/')+slug+'">'),
+    ...Object.entries({title,description,url,type:slug?'article':'profile',image:person.image,site_name:'Dr. Hong Xu'}).map(([k,v])=>'<meta property="og:'+k+'" content="'+esc(v)+'">'),
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
+  ].join('\n');
+  const dir=join('_site',path);
+  fs.mkdirSync(dir,{recursive:true});
+  assert(html.includes('</head>') && !urls.includes(url));
+  fs.writeFileSync(join(dir,'index.html'),html.replace('</head>',()=>head+'\n</head>'));
+  urls.push(url);
+}
+
+// 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
+for(const file of ['main','hero','weather','hero-engine']){
+  const src='js/'+file+'.js';
+  const js=read(src).replace(/(['"`])(?:\.\/)?(assets|images)\//g,'$1/$2/');
+  fs.writeFileSync('_site/'+src,js);
+}
+for (const [lang,base] of Object.entries(routes)) {
+  const traditional = s => s.replace(/[\u3400-\u9fff]/g,c=>dictionary[c]||c).replaceAll('之余','之餘');
+  const local = item => item[lang] ?? JSON.parse(traditional(JSON.stringify(item.zh)));
+  const dict = local(STRINGS);
+  const links = slug=>Object.entries(routes).map(([k,r])=>'<a hreflang="'+tags[k]+'" href="'+r+slug+'">'+LANG_META[k].label+'</a>').join(' · ');
+  const essays = ESSAYS.map(e=>{
+    const title=local(e.title),slug='essays/'+e.id+'/';
+    if(e.body){
+      const paragraphs=local(e.body).map(p=>'<p>'+esc(p)+'</p>').join('\n');
+      const html=`<!doctype html><html lang="${tags[lang]}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:light dark}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
+</head><body><nav><a href="${base}${lang==='en'?'?lang=en':''}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>
+<main><article><h1>${esc(title)}</h1><p>Dr. Hong Xu · ${e.year}</p>${paragraphs}</article></main>
+<footer>${links(slug)}</footer></body></html>`;
+      publish(lang,slug,html,title,local(e.excerpt));
+    }
+    return '<p><a href="'+esc(e.url||base+slug)+'">'+esc(title)+'</a></p>';
+  }).join('');
+  let html=template.replace('<html lang="en">','<html lang="'+tags[lang]+'" data-page="'+lang+'">')
+    .replace(/<title>.*?<\/title>/,'').replace(/\.\/(assets|images|js|data|style\.css|hero\.css)/g,'/$1')
+    .replace(/(<(\w+)[^<>]*data-i18n="([^"]+)"[^>]*>)[^<>]*(<\/\2>)/g,(_,start,tag,key,end)=>{
+      const text=esc(dict[key]).replace(/\[([^\]]+)\]\(([A-Z]+)\)/g,(_,label,id)=>{
+        const href=id==='TCRDL'?'https://www.tytlabs.co.jp/en/':ORG_LOGOS[id].url;
+        return '<a href="'+esc(href)+'">'+label+'</a>';
+      });
+      return start+text+end;
+    });
+  const fill=(id,body)=>{
+    const marker=new RegExp('(<div[^>]* id="'+id+'"[^>]*>)(</div>)');
+    assert(marker.test(html),id);
+    html=html.replace(marker,(_,a,b)=>a+body+b);
+  };
+  fill('langMenu',links(''));
+  fill('essayGrid',essays);
+  fill('fieldStories',FIELD_STORIES.filter(s=>!s.hidden).map(s=>'<article><h3>'+esc(local(s.title))+'</h3>'+s.sides.map(x=>'<p>'+esc(local(x.body))+'</p>').join('')+'</article>').join(''));
+  fill('atlasReading',CV_STAGES.flatMap(s=>[s.academia,s.industry]).map(c=>'<p>'+esc(local(c.org))+' · '+esc(local(c.role))+'</p>').join(''));
+  fill('worksList',works.map(w=>{
+    const title=esc(lang==='zh'?w.Title_CN:lang==='tw'?traditional(w.Title_CN):w.Title_EN);
+    return '<p>'+w.Year+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
+  }).join(''));
+  const scene=local(data('hero').HERO).scenes[0];
+  html=html.replace(/(<h2 id="sceneTitle">)[^<]*/,(_,start)=>start+esc(scene[2]))
+    .replace('id="sceneText"></span>','id="sceneText">'+esc(scene[3])+'</span>')
+    .replace('id="teaHeadline" hidden></h3>','id="teaHeadline">'+esc(local(TEA.cases[0].brief.headline))+'</h3>')
+    .replace('decoding="async" alt=""','decoding="async" loading="lazy" alt="'+esc(dict.hong_alt)+'"');
+  publish(lang,'',html,dict.page_title,descriptions[lang]);
+}
+fs.writeFileSync('_site/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
+console.log('已生成页面：',urls.length);
+// 发布前核对每个规范地址和对应语言页。
+for (const url of urls) {
+  const html = read(join('_site',new URL(url).pathname,'index.html'));
+  assert(html.includes('<link rel="canonical" href="'+url+'">'));
+  const variants = [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)];
+  assert.equal(variants.length,5);
+  for(const [,target] of variants) assert(urls.includes(target),target);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+  assert.equal(schema.url,url);
+  assert(!html.includes('>undefined<'),url);
+}

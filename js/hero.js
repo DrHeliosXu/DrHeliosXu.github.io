@@ -257,7 +257,7 @@ export function createHero(data) {
     if(!visible || failed)return;
     if(!started){
       started=true;
-      import('./hero-engine.js?v=return1').catch(fallback);
+      import('./hero-engine.js?v=seo1').catch(fallback);
     }else window.refreshHero?.();
   });
   new MutationObserver(()=>{if(byId('loading').classList.contains('error'))fallback();})
