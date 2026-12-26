@@ -1041,9 +1041,10 @@
           "fr": "Heraeus"
         },
         "role": {
-          "zh": "氢能市场战略与技术销售",
-          "en": "H₂ Strategy & Tech Sales",
-          "fr": "Stratégie H₂ & Ventes"
+          "zh": "市场战略与技术销售",
+          "tw": "市場戰略與技術銷售",
+          "en": "Market Strategy & Technical Sales",
+          "fr": "Stratégie de marché et ventes techniques"
         }
       },
       "headline": {
