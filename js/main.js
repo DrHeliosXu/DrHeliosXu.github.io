@@ -261,8 +261,14 @@ function storyImage(image) {
   const caption = escapeHtml(image.caption[lang]);
   // 用原图坐标记录取景框；只裁缩略图，放大始终读取原图。
   const [sw,sh,x,y,w,h] = image.print;
+  const thumb = image.thumb.split('?')[0];
+  const name = thumb.split('/').pop().replace(/\.[^.]+$/, '');
+  const responsive = !thumb.endsWith('.svg');
+  const preview = width => './assets/scale/preview/' + escapeHtml(name) + '-' + width + '.webp';
+  const src = responsive ? preview(720) : './assets/' + escapeHtml(image.thumb);
+  const mobile = responsive ? `<source media="(max-width:760px)" srcset="${preview(360)}">` : '';
   return `<button type="button" class="field-image" style="--ratio:${w/h}" data-original="./assets/${escapeHtml(image.original)}" aria-haspopup="dialog">
-    <span class="folio-print"><img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" src="./assets/${escapeHtml(image.thumb)}" alt="${caption}" loading="lazy" decoding="async"></span>
+    <picture class="folio-print">${mobile}<img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" src="${src}" alt="${caption}" loading="lazy" decoding="async"></picture>
   </button>`;
 }
 
