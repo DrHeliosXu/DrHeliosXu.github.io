@@ -21,10 +21,16 @@
           "subject": {"zh":"太阳能电池与锂电池","en":"Solar cells and lithium batteries","fr":"Cellules solaires et batteries au lithium"},
           "year": "2013",
           "body": {"zh":"在北京交通大学和中科院，我用电镜观察二氧化锡微球的内部结构，研究这种多孔材料在太阳能电池和锂电池中的应用。","en":"At Beijing Jiaotong University and the Chinese Academy of Sciences, I studied how the pore structure of tin oxide affects the performance of solar cells and lithium batteries.","fr":"À l’Université Jiaotong de Pékin et à l’Académie chinoise des sciences, j’ai étudié l’effet de la porosité de l’oxyde d’étain sur les performances des cellules solaires et des batteries au lithium."},
-          "thumb": "scale/tin-oxide-detail.webp",
-          "print": [491,203,2,0,487,203],
-          "original": "works/A003-2.png",
-          "caption": {"zh":"电镜下的二氧化锡微球","en":"Tin oxide grains under the electron microscope","fr":"Billes d’oxyde d’étain au microscope électronique"},
+          "thumb": "scale/energy-materials-tin-oxide-microscopy.png",
+          "print": [336,347,0,0,336,347],
+          "original": "scale/energy-materials-tin-oxide-microscopy.png",
+          "caption": {"zh":"二氧化锡微球电镜图","tw":"二氧化錫微球電鏡圖","en":"Electron micrograph of tin dioxide microspheres","fr":"Micrographie électronique de microsphères de dioxyde d’étain"},
+          "companionImage": {
+            "thumb": "scale/energy-materials-solar-cell.png",
+            "original": "scale/solar-cell-principle.webp",
+            "print": [552,349,0,0,552,349],
+            "caption": {"zh":"染料敏化太阳能电池原理示意图","tw":"染料敏化太陽能電池原理示意圖","en":"How a dye-sensitized solar cell works","fr":"Principe de fonctionnement d’une cellule solaire à colorant"}
+          },
           "links": [
             {"id":"A003","label":{"zh":"本科论文","en":"BSc thesis","fr":"Mémoire de licence"}}
           ]
@@ -35,10 +41,16 @@
           "subject": {"zh":"氢燃料电池","en":"Hydrogen fuel cells","fr":"Piles à hydrogène"},
           "year": "2021",
           "body": {"zh":"在苏黎世联邦理工读博时，我用 X 射线追踪氢燃料电池碳纸中的水，观察积水如何堵塞孔隙、阻碍氧气传输。","en":"During my PhD at ETH Zurich, I applied the same approach to hydrogen fuel cells. X-rays revealed where water blocked the paths oxygen takes through carbon paper.","fr":"Pendant ma thèse à l’ETH Zurich, j’ai appliqué la même approche aux piles à hydrogène. Les rayons X ont révélé où l’eau bloquait le passage de l’oxygène dans le papier carbone."},
-          "thumb": "scale/fuel-cell-detail.webp",
-          "print": [468,172,3,0,465,170],
-          "original": "scale/fuel-cell-water.jpg",
-          "caption": {"zh":"燃料电池中的液态水（蓝色）","en":"Liquid water in a fuel cell, shown in blue","fr":"L’eau liquide dans la pile apparaît en bleu"},
+          "thumb": "scale/energy-materials-fuel-cell-transport.png",
+          "print": [553,349,0,0,553,349],
+          "original": "scale/fuel-cell-transport.webp",
+          "caption": {"zh":"燃料电池气体扩散层中的水传输机制","tw":"燃料電池氣體擴散層中的水傳輸機制","en":"Water transport mechanisms in a fuel cell’s gas diffusion layer","fr":"Mécanismes de transport de l’eau dans la couche de diffusion des gaz d’une pile à combustible"},
+          "companionImage": {
+            "thumb": "scale/energy-materials-fuel-cell-microstructure.png",
+            "original": "scale/energy-materials-fuel-cell-microstructure.png",
+            "print": [336,349,0,0,336,349],
+            "caption": {"zh":"燃料电池多孔结构的灰度实验图","tw":"燃料電池多孔結構的灰階實驗圖","en":"Grayscale experimental images of a fuel cell’s porous structure","fr":"Images expérimentales en niveaux de gris de la structure poreuse d’une pile à combustible"}
+          },
           "links": [
             {"id":"A015","label":{"zh":"博士论文","en":"PhD thesis","fr":"Thèse"}},
             {"id":"A014","label":"J. Power Sources"},
@@ -62,10 +74,19 @@
           "subject": {"zh":"水质建模","en":"Water quality modelling","fr":"Modélisation de la qualité de l’eau"},
           "year": "2015",
           "body": {"zh":"法国路桥大学的研究团队将水库进出水量和气象数据输入水质模型，模拟藻类生长，预测蓝藻可能暴发的时间。","en":"At École des Ponts, researchers used reservoir inflows, outflows and weather data to forecast blooms of blue-green algae.","fr":"À l’École des Ponts, les chercheurs combinaient les débits entrants et sortants du réservoir avec les données météo pour prévoir les proliférations de cyanobactéries."},
-          "thumb": "scale/yuqiao-model-detail.webp",
-          "print": [660,330,31,16,399,299],
-          "original": "scale/yuqiao-model.jpg",
-          "caption": {"zh":"项目报告中的水体与生态模型","en":"The lake and ecosystem model in the project report","fr":"Le modèle du lac et de son écosystème, extrait du rapport"}
+          "thumb": "scale/water-paris-eu-china-cooperation.png?v=2",
+          "print": [382,354,0,0,382,354],
+          "original": "scale/water-paris-eu-china-cooperation.png?v=2",
+          "caption": {"zh":"欧中水资源合作展板","en":"EU–China water cooperation display","fr":"Panneau sur la coopération UE–Chine dans le domaine de l’eau"},
+          "companionImage": {
+            "thumb": "scale/water-paris-leesu-model.png",
+            "print": [554,354,0,0,554,354],
+            "original": "scale/water-paris-leesu-model.png",
+            "caption": {"zh":"LEESU 湖泊蓝藻模型封面","en":"Cover of the LEESU lake cyanobacteria model","fr":"Couverture du modèle LEESU des cyanobactéries lacustres"}
+          },
+          "links": [
+            {"year":null,"url":"https://www.oieau.org/en/actualites/france-china-cooperation-water-management-towards-stronger-partnership-water-ecological-security","label":{"zh":"法国国际水务办公室：中法水管理合作","en":"OiEau: France–China cooperation on water management","fr":"OiEau : coopération franco-chinoise pour la gestion de l’eau"}}
+          ]
         },
         {
           "country": "CN",
@@ -73,12 +94,18 @@
           "subject": {"zh":"水库预警","en":"Reservoir early warning","fr":"Alerte au réservoir"},
           "year": "2015",
           "body": {"zh":"我负责中法水资源合作项目的技术培训，以于桥水库为例，向海河水利委员会的同事讲解如何用当地观测数据预警藻华。","en":"I led technical training for the French–Chinese water project. Using Yuqiao Reservoir as a case study, I showed colleagues at the Haihe Water Conservancy Commission how local observations could help predict blooms.","fr":"J’ai assuré la formation technique du projet franco-chinois. À Yuqiao, j’ai montré à mes collègues de la commission du bassin du Haihe comment exploiter les relevés locaux pour anticiper les proliférations."},
-          "thumb": "scale/yuqiao-basin-detail.webp",
-          "print": [360,262,0,0,360,262],
-          "original": "scale/yuqiao-model.jpg",
-          "caption": {"zh":"于桥水库及其汇水区","en":"Yuqiao Reservoir and its catchment","fr":"Le réservoir de Yuqiao et son bassin versant"},
+          "thumb": "scale/water-tianjin-cyanobacteria-comparison.webp",
+          "print": [1244,800,0,0,1244,800],
+          "original": "scale/water-tianjin-cyanobacteria-comparison.webp",
+          "caption": {"zh":"蓝藻浓度实测与模拟对照图","en":"Measured and simulated cyanobacteria concentrations","fr":"Comparaison des concentrations de cyanobactéries mesurées et simulées"},
+          "companionImage": {
+            "thumb": "scale/water-tianjin-reservoir-view.png?v=2",
+            "print": [382,353,0,0,382,353],
+            "original": "scale/water-tianjin-reservoir-view.png?v=2",
+            "caption": {"zh":"水库水域航拍","en":"Aerial view of a reservoir","fr":"Vue aérienne d’un réservoir"}
+          },
           "links": [
-            {"id":"T001","label":{"zh":"于桥水库项目报告","en":"Yuqiao report","fr":"Rapport de Yuqiao"}}
+            {"year":null,"url":"https://cewp.eu/sites/default/files/2021-06/4-Sino-French%20Haihe%20River%20Basin.pdf","label":{"zh":"中法海河流域水资源综合管理项目成果汇报（PDF）","tw":"中法海河流域水資源綜合管理專案成果彙報（PDF）","en":"Sino–French Haihe River Basin Integrated Water Resources Management Project Results (PDF)","fr":"Résultats du projet franco-chinois de gestion intégrée des ressources en eau du bassin du Haihe (PDF)"}}
           ]
         }
       ]
@@ -87,7 +114,7 @@
       "id": "psi-toyota",
       "routeZh":"瑞日",
       "shortTitle":{"zh":"把瑞士的成像技术带到丰田","en":"From Swiss imaging to diagnostics at Toyota","fr":"L’imagerie suisse chez Toyota"},
-      "tab": {"zh":"电池诊断","en":"4D Diagnostics","fr":"Diagnostic 4D"},
+      "tab": {"zh":"四维成像","tw":"四維成像","en":"4D Imaging","fr":"Imagerie 4D"},
       "title": {"zh":"我把四维成像技术带到丰田，诊断燃料电池积水","en":"I brought 4D imaging to Toyota to detect fuel cell flooding","fr":"Transfert de l’imagerie 4D à Toyota pour le diagnostic des piles"},
       "role": {"zh":"技术转移","en":"Technology transfer","fr":"Transfert de technologie"},
       "connection": {"zh":"从原位成像到排水性能诊断","en":"From operando imaging to drainage diagnostics","fr":"De l’imagerie en fonctionnement au diagnostic du drainage"},
@@ -98,9 +125,14 @@
           "subject":{"zh":"原位成像","en":"Operando imaging","fr":"Imagerie en fonctionnement"},
           "year":"2018",
           "body":{"zh":"在瑞士光源，我们用 X 射线连续扫描运行中的燃料电池，逐帧重建液态水在碳纸孔隙中积聚和排出的过程。","en":"At PSI’s Swiss Light Source, we took successive X-ray scans of an operating fuel cell to reconstruct how water collected in the carbon paper and drained away.","fr":"À la Source de Lumière Suisse du PSI, nous avons suivi par tomographie X l’accumulation et l’évacuation de l’eau dans le papier carbone d’une pile en fonctionnement."},
-          "thumb":"scale/materials.jpg","original":"scale/materials.jpg",
-          "print":[638,426,108,52,401,319],
-          "caption":{"zh":"瑞士光源的燃料电池成像装置","en":"Fuel cell imaging setup at the Swiss Light Source","fr":"Dispositif d’imagerie de la pile à la Source de Lumière Suisse"},
+          "thumb":"scale/xray-psi-campus.png?v=2","original":"scale/xray-psi-campus.png?v=2",
+          "print":[363,360,0,0,363,360],
+          "caption":{"zh":"瑞士光源与 PSI 园区航拍","en":"Aerial view of the Swiss Light Source and PSI campus","fr":"Vue aérienne de la Source de Lumière Suisse et du campus du PSI"},
+          "companionImage": {
+            "thumb":"scale/xray-psi-lab.png","original":"scale/xray-psi-lab.png",
+            "print":[539,361,0,0,539,361],
+            "caption":{"zh":"瑞士光源燃料电池成像实验现场","en":"Fuel cell imaging experiment at the Swiss Light Source","fr":"Expérience d’imagerie de pile à combustible à la Source de Lumière Suisse"}
+          },
           "links": [
             {"id":"T004","label":{"zh":"瑞士基金项目","en":"SNSF project","fr":"Projet FNS"}}
           ]
@@ -111,9 +143,14 @@
           "subject":{"zh":"排水诊断","en":"Drainage diagnostics","fr":"Diagnostic du drainage"},
           "year":"2018",
           "body":{"zh":"我负责将这项成像技术从瑞士 PSI 转移到日本丰田。通过测量水在孔隙中所占的比例，我们比较了不同碳纸的排水性能。","en":"I led the transfer of this imaging technique from PSI to Toyota. We compared how well different carbon papers drained by measuring the fraction of pore space filled with water.","fr":"J’ai piloté le transfert de cette technique du PSI à Toyota. Pour comparer le drainage de différents papiers carbone, nous avons mesuré la fraction des pores occupée par l’eau."},
-          "thumb":"scale/water-transport.jpg","original":"scale/water-transport.jpg",
-          "print":[544,327,1,1,542,325],
-          "caption":{"zh":"合作论文图解：气体扩散层中的水传输","en":"Water transport in the gas diffusion layer, from our joint paper","fr":"Transport de l’eau dans la couche de diffusion, figure de notre publication commune"},
+          "thumb":"scale/xray-toyota-project-meeting.png","original":"scale/xray-toyota-project-meeting.png",
+          "print":[539,353,0,0,539,353],
+          "caption":{"zh":"瑞士 PSI 与日本丰田的项目讨论","en":"Project discussion between PSI and Toyota","fr":"Réunion de projet entre le PSI et Toyota"},
+          "companionImage": {
+            "thumb":"scale/xray-toyota-memento.png?v=2","original":"scale/xray-toyota-memento.png?v=2",
+            "print":[363,353,0,0,363,353],
+            "caption":{"zh":"带有丰田标志的纪念摆件","en":"Memento bearing the Toyota logo","fr":"Objet souvenir portant le logo Toyota"}
+          },
           "links": [
             {"id":"T003","label":{"zh":"项目报告","en":"Report","fr":"Rapport"}},
             {"id":"A014","label":{"zh":"成像论文","en":"Imaging","fr":"Imagerie"}},
@@ -174,9 +211,14 @@
           "country":"EU","place":{"zh":"欧盟","en":"EU","fr":"UE"},
           "subject":{"zh":"从工业需求到技术与标准","en":"Industrial demand and standards","fr":"Usages industriels et normes"},"year":"2024",
           "body":{"zh":"欧洲的优势在于电解技术和低碳认证。对莱茵河沿岸的钢厂和化工厂而言，采购绿氢的关键是能核实减排量。","en":"In my analogy with Tian Ji’s horse race, Europe’s strongest entries are electrolysis and certification. Steel and chemical plants along the Rhine need to know how much carbon they can save before committing to buy hydrogen.","fr":"Dans mon parallèle avec la course de chevaux de Tian Ji, l’Europe mise sur l’électrolyse et la certification. Avant d’acheter de l’hydrogène, les aciéries et les usines chimiques du Rhin doivent pouvoir chiffrer les émissions évitées."},
-          "thumb":"scale/rhine-hydrogen.webp","original":"scale/rhine-hydrogen.webp",
-          "print":[1269,614,17,58,514,505],
+          "thumb":"scale/hydrogen-strategy-rhine-corridor.png","original":"scale/rhine-hydrogen.webp",
+          "print":[259,248,0,0,259,248],
           "caption":{"zh":"鹿特丹至莱茵工业区：氢与二氧化碳走廊规划 · 论文图 18","en":"Rotterdam to the Rhine: proposed hydrogen and CO₂ corridor · Fig. 18","fr":"De Rotterdam au Rhin : projet de corridor hydrogène et CO₂ · fig. 18"},
+          "companionImage": {
+            "thumb":"scale/hydrogen-strategy-bonn-panel.png","original":"scale/hydrogen-strategy-bonn-panel.png",
+            "print":[440,248,0,0,440,248],
+            "caption":{"zh":"徐泓在波恩联合国气候变化会议上发言","tw":"徐泓在波恩聯合國氣候變化會議上發言","en":"Hong Xu speaking at the UN Climate Change Conference in Bonn","fr":"Hong Xu prend la parole à la conférence des Nations unies sur le climat à Bonn"}
+          },
           "links": [
             {"id":"E012","url":"https://arxiv.org/abs/2408.08874","label":{"zh":"中欧氢能战略论文","en":"China–EU paper","fr":"Étude Chine–UE"}}
           ]
@@ -185,9 +227,14 @@
           "country":"CN","place":{"zh":"中国","en":"China","fr":"Chine"},
           "subject":{"zh":"从设备制造到规模化","en":"Manufacturing at scale","fr":"Produire à grande échelle"},"year":"2024",
           "body":{"zh":"中国依靠规模化制造降低电解槽成本，再通过「西氢东送」等项目，将内蒙古的风光制氢与京津冀的工业需求相连。","en":"The proposed west–east pipeline would link Inner Mongolia’s wind and solar resources to industrial demand around Beijing. China can draw on its ability to mass-produce electrolysers and coordinate large projects to bring costs down.","fr":"Le projet de canalisation d’hydrogène relierait les sites de production de Mongolie-Intérieure aux industries de la région de Pékin. La Chine peut réduire les coûts en fabriquant les électrolyseurs en série et en coordonnant de grands projets."},
-          "thumb":"scale/inner-mongolia-hydrogen.webp","original":"scale/inner-mongolia-hydrogen.webp",
-          "print":[1251,581,22,58,555,510],
+          "thumb":"scale/hydrogen-strategy-west-east-route.png","original":"scale/inner-mongolia-hydrogen.webp",
+          "print":[259,248,0,0,259,248],
           "caption":{"zh":"内蒙古至京津冀：规划中的「西氢东送」线路 · 论文图 16","en":"Proposed west–east hydrogen route to the Beijing region · Fig. 16","fr":"Projet de liaison vers la région de Pékin · fig. 16"},
+          "companionImage": {
+            "thumb":"scale/hydrogen-strategy-china-conference.png","original":"scale/hydrogen-strategy-china-conference.png",
+            "print":[440,248,0,0,440,248],
+            "caption":{"zh":"中国氢能会议现场：燃料电池发动机与重卡应用","tw":"中國氫能會議現場：燃料電池發動機與重卡應用","en":"Hydrogen conference in China: fuel cell engines and heavy-duty trucks","fr":"Conférence sur l’hydrogène en Chine : moteurs à pile à combustible et poids lourds"}
+          },
           "links": [
             {"id":"C011","label":{"zh":"波恩会议","en":"Bonn conference","fr":"Conférence de Bonn"}}
           ]

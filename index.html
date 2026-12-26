@@ -49,11 +49,11 @@
     })();
   </script>
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./style.css?v=perf1">
+  <link rel="stylesheet" href="./style.css?v=rhine-figure-transparency">
   <link rel="stylesheet" href="./hero.css?v=reading109">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=seo1">
-  <link rel="modulepreload" href="./js/main.js?v=locale-routes">
+  <link rel="modulepreload" href="./js/main.js?v=water-case-references">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -489,6 +489,27 @@
     </template>
   </dialog>
   <dialog id="workImage" aria-labelledby="imageTitle">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="rhine-figure-background" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .5 .5 .5 0 0"/>
+        <feComponentTransfer result="annotations">
+          <feFuncA type="linear" slope="7" intercept="-.2"/>
+        </feComponentTransfer>
+        <feFlood x=".015" y=".095" width=".414" height=".824" result="map"/>
+        <feFlood x=".488" y=".10" width=".455" height=".229" result="upperPanel"/>
+        <feFlood x=".488" y=".364" width=".455" height=".377" result="middlePanel"/>
+        <feFlood x=".488" y=".776" width=".455" height=".135" result="lowerPanel"/>
+        <feMerge result="foreground">
+          <feMergeNode in="annotations"/>
+          <feMergeNode in="map"/>
+          <feMergeNode in="upperPanel"/>
+          <feMergeNode in="middlePanel"/>
+          <feMergeNode in="lowerPanel"/>
+        </feMerge>
+        <feComposite in="SourceGraphic" in2="foreground" operator="in"/>
+      </filter>
+    </svg>
     <figure class="work-photos"></figure>
     <div><span id="imageTitle"></span><button type="button" autofocus>×</button></div>
   </dialog>
@@ -582,6 +603,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=locale-routes"></script>
+  <script type="module" src="./js/main.js?v=water-case-references"></script>
 </body>
 </html>

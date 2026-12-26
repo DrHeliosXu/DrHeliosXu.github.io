@@ -144,7 +144,7 @@ function renderOrgLogos(keys) {
 function renderResearchLinks(refs = [], year) {
   const links = refs.map(ref => {
     const work = localRows.find(row => row.ID === ref.id);
-    const date = ref.year ?? work?.Year ?? year;
+    const date = Object.hasOwn(ref, 'year') ? ref.year : work?.Year ?? year;
     const link = researchLink(ref, work);
     if (!link || !date) return link;
     return `<span class="field-ref"><time datetime="${date}">${date}</time>${link}</span>`;
@@ -257,18 +257,23 @@ async function nextStory(seal) {
   }
 }
 
+function storyImage(image) {
+  const caption = escapeHtml(image.caption[lang]);
+  // 用原图坐标记录取景框；只裁缩略图，放大始终读取原图。
+  const [sw,sh,x,y,w,h] = image.print;
+  return `<button type="button" class="field-image" style="--ratio:${w/h}" data-original="./assets/${escapeHtml(image.original)}" aria-haspopup="dialog">
+    <span class="folio-print"><img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" src="./assets/${escapeHtml(image.thumb)}" alt="${caption}" loading="lazy" decoding="async"></span>
+  </button>`;
+}
+
 function storySide(side, i) {
   const place = side.subject ? escapeHtml(side.place[lang]) : escapeHtml(FLAG_NAMES[side.country][lang] + ' · ' + side.place[lang]);
   const subject = side.subject ? `<span class="field-subject">${escapeHtml(side.subject[lang])}</span>` : '';
-  const caption = escapeHtml(side.caption[lang]);
-  // 用原图坐标记录取景框；只裁缩略图，放大始终读取原图。
-  const [sw,sh,x,y,w,h] = side.print;
   return `<section class="folio-leaf" data-side="${i}">
     <h4 class="folio-place"><span>${place}</span>${subject}</h4>
-    <figure>
-      <button type="button" class="field-image" data-original="./assets/${escapeHtml(side.original)}" aria-haspopup="dialog">
-        <span class="folio-print" style="--ratio:${w/h}"><img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" src="./assets/${escapeHtml(side.thumb)}" alt="${caption}" loading="lazy" decoding="async"></span>
-      </button>
+    <figure${side.companionImage ? ' class="folio-image-pair"' : ''}>
+      ${storyImage(side)}
+      ${side.companionImage ? storyImage(side.companionImage) : ''}
     </figure>
     <div class="field-copy"><p class="field-body">${escapeHtml(side.body[lang])}</p>${renderResearchLinks(side.links,side.year)}</div>
   </section>`;
