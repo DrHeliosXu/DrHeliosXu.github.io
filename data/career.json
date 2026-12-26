@@ -916,9 +916,10 @@
           "fr": "Freudenberg"
         },
         "role": {
-          "zh": "燃料电池研发工程师",
-          "en": "Fuel Cell R&D Engineer",
-          "fr": "Ingénieur R&D en piles à combustible"
+          "zh": "专家组研发工程师",
+          "tw": "專家組研發工程師",
+          "en": "R&D Engineer, Expert Group",
+          "fr": "Ingénieur R&D au sein du groupe d’experts"
         }
       },
       "headline": {
@@ -1041,10 +1042,10 @@
           "fr": "Heraeus"
         },
         "role": {
-          "zh": "市场战略与技术销售",
-          "tw": "市場戰略與技術銷售",
-          "en": "Market Strategy & Technical Sales",
-          "fr": "Stratégie de marché et ventes techniques"
+          "zh": "市场战略与技术销售经理",
+          "tw": "市場戰略與技術銷售經理",
+          "en": "Market Strategy & Technical Sales Manager",
+          "fr": "Responsable de la stratégie de marché et des ventes techniques"
         }
       },
       "headline": {
