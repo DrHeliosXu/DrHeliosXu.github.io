@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="./hero.css?v=reading109">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=seo1">
-  <link rel="modulepreload" href="./js/main.js?v=work-detail-id">
+  <link rel="modulepreload" href="./js/main.js?v=clean-home-url">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -72,7 +72,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container">
       <div class="header-inner">
-        <a href="#top" class="brand" aria-label="Hong Xu Home">
+        <a href="/" class="brand" aria-label="Hong Xu Home">
           <img class="brand-seal" src="./assets/logo.png" width="34" height="38" alt="">
           <div class="brand-label">
             <span><span class="brand-zh">徐泓 · </span>Dr. Hong Xu</span>
@@ -603,6 +603,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=work-detail-id"></script>
+  <script type="module" src="./js/main.js?v=clean-home-url"></script>
 </body>
 </html>

@@ -90,6 +90,7 @@ for (const [lang,base] of Object.entries(routes)) {
     return '<p><a href="'+esc(e.url||base+slug)+'">'+esc(title)+'</a></p>';
   }).join('');
   let html=template.replace('<html lang="en">','<html lang="'+tags[lang]+'" data-page="'+lang+'">')
+    .replace('href="/" class="brand"', 'href="'+base+'" class="brand"')
     .replace(/<title>.*?<\/title>/,'').replace(/\.\/(assets|images|js|data|style\.css|hero\.css)/g,'/$1')
     .replace(/(<(\w+)[^<>]*data-i18n="([^"]+)"[^>]*>)[^<>]*(<\/\2>)/g,(_,start,tag,key,end)=>{
       const text=esc(dict[key]).replace(/\[([^\]]+)\]\(([A-Z]+)\)/g,(_,label,id)=>{

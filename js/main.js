@@ -297,10 +297,10 @@ function renderFieldStories() {
       title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
       <span class="field-tab-topic">${escapeHtml(s.tab[lang])}</span></button>`;
   }).join('');
-  selectStory(activeStory,false);
+  selectStory(activeStory);
 }
 
-function selectStory(index,remember=true) {
+function selectStory(index) {
   const story = FIELD_STORIES[index];
   if (!story) return;
   activeStory = index;
@@ -325,12 +325,6 @@ function selectStory(index,remember=true) {
     ${renderResearchLinks(story.links)}
     <button class="folio-end" type="button">${escapeHtml(STRINGS[lang].next_story + (next.shortTab?.[lang] ?? next.tab[lang]))} <span aria-hidden="true">→</span></button>
   </article>`;
-  if (remember) {
-    const url = new URL(location.href);
-    url.searchParams.set('note',story.id);
-    url.searchParams.delete('layout');
-    history.replaceState(history.state,'',url);
-  }
 }
 
 
@@ -1871,11 +1865,9 @@ function boot() {
   booted = true;
   document.querySelector('#siteHeader .brand').addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    if (location.href !== event.currentTarget.href) return;
     event.preventDefault();
-    // 移除章节锚点，保留语言和预览参数，避免刷新后回到原章节。
-    history.replaceState(history.state, '', location.pathname + location.search);
     window.scrollTo({top:0, behavior:'instant'});
-    location.reload();
   });
   applyLanguage();
 
