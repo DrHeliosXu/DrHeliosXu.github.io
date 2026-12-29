@@ -718,6 +718,11 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
   opacity: .94;
   line-height: 1;
 }
+#publications .el-sym {
+  text-transform:none;
+  font-variant-caps:normal;
+}
+#publications .el-sym-lower {font-size:.84em;}
 #publications .el-name {font-size:.58rem;}
 @media(min-width:761px) {
   .element-tile {width:54px;height:54px;align-self:center;padding:3px 2px;}

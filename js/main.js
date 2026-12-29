@@ -982,8 +982,8 @@ function renderWorksMetrics() {
   const types = [...pinned.filter(key => counts.has(key)), ...remaining];
   const dict = STRINGS[lang];
   const shortLabels = {
-    en: {Academic_Article:'Articles', Patent:'Patents', Academic_Conference:'Conferences', Institutional_Visit:'Visits', Review_Service:'Reviews', Equity_Research_Report:'Reports', Technical_Report:'Transfers'},
-    fr: {Academic_Article:'Articles', Patent:'Brevets', Academic_Conference:'Conférences', Institutional_Visit:'Visites', Equity_Research_Report:'Rapports', Technical_Report:'Transferts'}
+    en: {Academic_Article:'Articles', Patent:'Patents', Academic_Conference:'Conferences', Institutional_Visit:'Visits', Review_Service:'Reviews', Equity_Research_Report:'Reports', Technical_Report:'Collaboration'},
+    fr: {Academic_Article:'Articles', Patent:'Brevets', Academic_Conference:'Conférences', Institutional_Visit:'Visites', Equity_Research_Report:'Rapports', Technical_Report:'Coopération'}
   }[lang];
   function stat(value, label, key, tag = 'span', attrs = '') {
     return `<${tag} class="metric-part" ${attrs}>
