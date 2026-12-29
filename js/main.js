@@ -356,83 +356,24 @@ fieldTabs.addEventListener('keydown', event => {
   tab.parentElement.querySelector('[aria-selected="true"]').focus({preventScroll:true});
 });
 
-// 靠近经纬板块时预解码，点击时只启动音源，不阻塞首屏。
-const greetingBuffers = new Map();
 const greetingPlayer = new Audio();
+greetingPlayer.preload = 'none';
+let greetingsEnabled = readCache('atlas-greetings') === true;
 const greetingUrl = id => new URL('../assets/greetings/' + id + '.mp3?v=100', import.meta.url).href;
-let greetingContext, greetingSource;
-let greetingsMuted = true;
-
-function preloadGreetings() {
-  if (!window.AudioContext) return;
-  try {
-    greetingContext ||= new AudioContext({latencyHint:'interactive'});
-  } catch { return; }
-  for (const {id, audio = id} of CITIES) {
-    if (!audio || greetingBuffers.has(audio)) continue;
-    fetch(greetingUrl(audio))
-      .then(res => res.arrayBuffer())
-      .then(bytes => greetingContext.decodeAudioData(bytes))
-      .then(buffer => greetingBuffers.set(audio, buffer))
-      .catch(() => { /* 点击时仍可直接播放。 */ });
-  }
-}
-
-function playGreeting(cityId) {
-  greetingPlayer.pause();
-  greetingSource?.stop();
-  greetingSource = null;
-  if (!cityId || greetingsMuted) return;
-  const fallback = () => {
-    greetingPlayer.src = greetingUrl(cityId);
-    greetingPlayer.play().catch(() => {});
-  };
-  const buffer = greetingBuffers.get(cityId);
-  if (!buffer) return fallback();
-  const source = greetingSource = greetingContext.createBufferSource();
-  source.buffer = buffer;
-  source.connect(greetingContext.destination);
-  source.onended = () => {
-    source.disconnect();
-    if (source === greetingSource) greetingSource = null;
-  };
-  greetingContext.resume().catch(() => {
-    if (source === greetingSource) {
-      source.stop();
-      fallback();
-    }
-  });
-  source.start();
-}
+const greetingLabels = {
+  zh:['开启城市问候','静音城市问候'],tw:['開啟城市問候','靜音城市問候'],
+  en:['Enable city greetings','Mute city greetings'],fr:['Activer les salutations','Couper les salutations']
+};
 
 const atlas = document.getElementById('atlas');
 new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
   atlas.classList.add('atlas-near');
-  preloadGreetings();
 }, {rootMargin:'1200px 0px'}).observe(atlas);
 const atlasModes = atlas.querySelectorAll('.atlas-modes button');
 const atlasReading = document.getElementById('atlasReading');
 const atlasLegend = document.getElementById('atlasLegend');
-const atlasSound = document.getElementById('atlasSound');
-function syncSound() {
-  const labels = {
-    zh:['静音城市问候','开启城市问候声音'],tw:['靜音城市問候','開啟城市問候聲音'],
-    en:['Mute city greetings','Unmute city greetings'],fr:['Couper les salutations','Réactiver les salutations']
-  };
-  atlasSound.title = labels[lang][Number(greetingsMuted)];
-  atlasSound.setAttribute('aria-label',atlasSound.title);
-  atlasSound.classList.toggle('muted',greetingsMuted);
-}
-function playActiveGreeting() {
-  playGreeting(CITIES.find(c => c.id === activeCityId).audio ?? activeCityId);
-}
-atlasSound.addEventListener('click',()=>{
-  greetingsMuted = !greetingsMuted;
-  playActiveGreeting();
-  syncSound();
-});
 let atlasView = 'city';
 let highlightedTrack = null;
 const cityTrack = atlas.querySelector('.atlas-track-wrap');
@@ -440,17 +381,40 @@ const cityRail = atlas.querySelector('.atlas-rail');
 const cityArrows = atlas.querySelectorAll('.atlas-arrow');
 const scrollMode = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
+function syncGreeting() {
+  for (const button of cityTrack.querySelectorAll('[data-greeting]')) {
+    button.classList.toggle('is-enabled', greetingsEnabled);
+    button.classList.toggle('is-playing', greetingsEnabled && !button.hidden &&
+      greetingPlayer.src === greetingUrl(button.dataset.greeting) &&
+      !greetingPlayer.paused && !greetingPlayer.ended && !greetingPlayer.error);
+    button.setAttribute('aria-label', greetingLabels[lang][Number(greetingsEnabled)] + ': ' + button.textContent.trim());
+  }
+}
+for (const event of ['play','pause','ended','error']) {
+  greetingPlayer.addEventListener(event, syncGreeting);
+}
+function playGreeting(button) {
+  const url = greetingUrl(button.dataset.greeting);
+  if (greetingPlayer.src !== url || greetingPlayer.error) greetingPlayer.src = url;
+  greetingPlayer.play().catch(syncGreeting);
+}
+function stopGreeting() {
+  if (!greetingPlayer.hasAttribute('src')) return;
+  greetingPlayer.pause();
+  greetingPlayer.currentTime = 0;
+}
+cityTrack.addEventListener('click', event => {
+  const button = event.target.closest('[data-greeting]');
+  if (!button || button.hidden) return;
+  greetingsEnabled = !greetingsEnabled;
+  writeCache('atlas-greetings', greetingsEnabled);
+  if (greetingsEnabled) playGreeting(button);
+  else stopGreeting();
+  syncGreeting();
+});
+
 function syncArrows() {
   if (cityRail.hidden) return;
-  const greeting = cityTrack.querySelector('.active .ac-lat.ac-preview');
-  if (greeting) {
-    const rect = greeting.getBoundingClientRect();
-    const rail = cityRail.getBoundingClientRect();
-    const bounds = cityTrack.getBoundingClientRect();
-    atlasSound.hidden = rect.right > bounds.right + 1 || rect.left < bounds.left - 1;
-    atlasSound.style.left = rect.right - rail.left - 4 + 'px';
-    atlasSound.style.top = rect.top + rect.height/2 - rail.top - cityRail.clientTop + 'px';
-  }
   const step = cityTrack.querySelector('[data-city]')?.getBoundingClientRect().width;
   if (!step) return;
   const before = Math.round(cityTrack.scrollLeft / step);
@@ -520,16 +484,27 @@ function atlasStation(city) {
   const cards = cityCards(city.id);
   const dots = atlasInstitutions(cards)
     .map(group=>`<i class="signal ${group[0].track}${group.some(c=>c.current)?' here':''}"></i>`);
-  return `<button type="button" class="atlas-city-btn" data-city="${city.id}" aria-controls="atlasReading"
+  const audio = city.audio ?? city.id;
+  const greeting = escapeHtml(city.greeting.replace(/\s*!/g, '\u00a0!'));
+  return `<div class="atlas-city-slot">
+  <button type="button" class="atlas-city-btn${audio ? ' has-greeting' : ''}" data-city="${city.id}" aria-controls="atlasReading"
     aria-label="${escapeHtml(city.name[lang] + ' · ' + dots.length)}">
     <span class="ac-lat ac-coordinate">${city.lat}</span>
-    <span class="ac-lat ac-preview">${escapeHtml(city.greeting.replace(/\s*!/g, '\u00a0!'))}</span>
+    <span class="ac-lat ac-preview">${greeting}</span>
     <span class="ac-diamond"></span>
     <span class="ac-name">${escapeHtml(city.name[lang])}</span>
     <span class="ac-lon ac-coordinate">${city.lon}</span>
     <span class="ac-lon ac-preview ac-flag">${renderFlagBadges([city.flag])}</span>
     <span class="ac-signals" aria-hidden="true">${dots.join('')}</span>
-  </button>`;
+  </button>
+  ${audio ? `<button type="button" class="atlas-greeting" data-greeting="${escapeHtml(audio)}" hidden>
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path class="greeting-muted" d="M6 2 3.5 4H1v4h2.5L6 10zM8 4.5l3 3m0-3-3 3"/>
+      <path class="greeting-play" d="M3 1.5 10 6 3 10.5Z"/>
+      <path class="greeting-pause" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/>
+    </svg><span>${greeting}</span>
+  </button>` : ''}
+  </div>`;
 }
 
 function renderAtlas() {
@@ -692,8 +667,6 @@ function updateCurriculum(animate = false, view = 'city', track = null) {
   atlasView = view;
   highlightedTrack = track;
   cityRail.hidden = atlasLegend.hidden = view === 'all';
-  atlasSound.hidden = !!track || view !== 'city';
-  syncSound();
   atlasModes.forEach(b=>b.setAttribute('aria-pressed',String(!track && b.dataset.view===view)));
   atlasLegend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===track)));
   for (const btn of cityTrack.querySelectorAll('[data-city]')) {
@@ -702,7 +675,12 @@ function updateCurriculum(animate = false, view = 'city', track = null) {
     btn.classList.toggle('active', selected);
     btn.classList.toggle('matched', matched);
     btn.setAttribute('aria-pressed', String(selected || matched));
+    const greeting = btn.nextElementSibling;
+    if (greeting) greeting.hidden = !selected;
   }
+  const activeGreeting = cityTrack.querySelector('[data-greeting]:not([hidden])');
+  if (!activeGreeting || greetingPlayer.src !== greetingUrl(activeGreeting.dataset.greeting)) stopGreeting();
+  syncGreeting();
   if (track) {
     atlasReading.replaceChildren();
     syncCities(animate);
@@ -742,12 +720,18 @@ atlasLegend.addEventListener('click', event => {
   const track = event.target.closest('[data-track]')?.dataset.track;
   if (track) updateCurriculum(true,atlasView,track === highlightedTrack ? null : track);
 });
+function selectAtlasCity(city, animate = false) {
+  const changed = city !== activeCityId;
+  activeCityId = city;
+  updateCurriculum(animate);
+  if (!changed || !greetingsEnabled) return;
+  const greeting = cityTrack.querySelector('[data-greeting]:not([hidden])');
+  if (greeting) playGreeting(greeting);
+}
 atlas.addEventListener('click', event => {
   const button = event.target.closest('[data-city],[data-place]');
   if (!button) return;
-  activeCityId = button.dataset.city || button.dataset.place;
-  if (button.dataset.city) playActiveGreeting();
-  updateCurriculum(true);
+  selectAtlasCity(button.dataset.city || button.dataset.place, true);
   if (button.dataset.place) {
     cityTrack.querySelector('.active').focus({preventScroll:true});
     atlas.scrollIntoView({block:'start',behavior:scrollMode()});
@@ -1660,7 +1644,7 @@ function searchIndex() {
     add('atlas',city.name[lang]+' · '+cards.map(c=>c.org[lang]).join(' / '),
       [...city.airports,city.greeting,...Object.values(city.name),city.body?.[lang],
        ...cards.flatMap(c=>[periodText(c),...Object.values(c.org),c.role[lang],...c.logos])],
-      ()=>{activeCityId=city.id;updateCurriculum();},names.atlas);
+      ()=>selectAtlasCity(city.id),names.atlas);
   }
   TEA.cases.forEach((c,i)=>add('game',c.title[lang],[JSON.stringify(c.brief??c),JSON.stringify(c.params)],()=>selectCase(i),names.game));
   for (const e of essays) add('essays',e.title[lang],[e.tag[lang],e.excerpt?.[lang],e.body?.[lang],essayDate(e)],()=>{

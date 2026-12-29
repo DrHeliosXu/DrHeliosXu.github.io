@@ -718,11 +718,6 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
   opacity: .94;
   line-height: 1;
 }
-#publications .el-sym {
-  text-transform:none;
-  font-variant-caps:normal;
-}
-#publications .el-sym-lower {font-size:.84em;}
 #publications .el-name {font-size:.58rem;}
 @media(min-width:761px) {
   .element-tile {width:54px;height:54px;align-self:center;padding:3px 2px;}
@@ -992,11 +987,11 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
 
 /* 经纬：游标与读数窗共用各轨道的信号色。 */
 #atlas {
-  --academic:#123f78;--governance:#147653;
+  --academic:#123f78;--governance:#8a42ae;
   --paper:#f8fafd;
 }
 [data-theme=dark] #atlas {
-  --academic:#a8d7ff;--governance:#62d3a2;--paper:#182d44;
+  --academic:#a8d7ff;--governance:#d7a4f5;--paper:#182d44;
 }
 #atlas .academia {--signal:var(--academic);}
 #atlas .industry {--signal:var(--brand-orange);}
@@ -1068,8 +1063,9 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
 .atlas-cities {
   display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / var(--visible));
 }
+.atlas-city-slot {position:relative;min-width:0;scroll-snap-align:start;}
 .atlas-city-btn {
-  position:relative;display:grid;height:148px;scroll-snap-align:start;overflow:clip;
+  position:relative;display:grid;width:100%;height:148px;overflow:clip;
   font:500 .87rem/1.3 var(--font-sans);white-space:nowrap;outline-offset:-3px;
   color:var(--ink);
 }
@@ -1083,11 +1079,21 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
   background:var(--page);border:1px solid var(--ink-faint);
   transition:transform .2s var(--ease),box-shadow .2s;
 }
-.atlas-city-btn:is(.active,.matched,:focus-visible) .ac-diamond {
-  border:2px solid var(--prussian);transform:translate(-50%,-50%) rotate(45deg) scale(1.24);
-  box-shadow:0 0 0 3px var(--prussian-line);
+.atlas-city-btn:is(.active,.matched) .ac-diamond {
+  width:9px;height:9px;border:0;isolation:isolate;
+  background:var(--prussian);transform:translate(-50%,-50%) rotate(45deg);
+  box-shadow:0 0 6px var(--prussian-line-strong);
 }
-.atlas-city-btn:is(.active,.matched) .ac-diamond {background:var(--prussian);}
+/* 单道细轮廓保持稳定，呼吸光在它背后扩散。 */
+.atlas-city-btn:is(.active,.matched) .ac-diamond::before {
+  content:"";position:absolute;inset:-3px;z-index:1;pointer-events:none;
+  border:1px solid var(--prussian-line-strong);
+}
+.atlas-city-btn:is(.active,.matched) .ac-diamond::after {
+  content:"";position:absolute;inset:-15px;pointer-events:none;
+  background:radial-gradient(circle,var(--prussian-line-strong) 0%,var(--prussian-line) 32%,transparent 69%);
+  opacity:.88;
+}
 .ac-name {top:calc(var(--axis) + 17px);}
 .ac-lat,.ac-lon {font:400 .74rem/1.2 var(--font-scale);color:var(--ink-faint);}
 .ac-lat {top:calc(var(--axis) - 30px);}
@@ -1118,15 +1124,22 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
   transform:translateX(-50%) rotate(45deg);background:var(--page);
   border:solid var(--prussian-line-strong);border-width:1px 0 0 1px;
 }
-.atlas-city-btn.active .ac-lat.ac-preview {margin-left:-9px;}
-#atlasSound {
-  position:absolute;z-index:2;transform:translateY(-50%);width:30px;height:28px;
-  color:var(--ink-muted);display:grid;place-items:center;
+.atlas-city-btn.has-greeting.active .ac-lat.ac-preview {display:none;}
+.atlas-greeting {
+  position:absolute;z-index:1;left:50%;top:calc(var(--axis) - 23px);
+  transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;
+  min-height:28px;padding:0 3px;white-space:nowrap;outline-offset:0;
+  color:var(--prussian);font:600 .74rem/1.2 var(--font-scale);
 }
-#atlasSound svg {width:14px;height:14px;}
-#atlasSound[hidden],#atlasSound.muted .sound-waves,#atlasSound:not(.muted) .sound-off {display:none;}
-#atlasSound.muted {color:var(--ink-faint);}
-#atlasSound:hover {color:var(--ink);}
+.atlas-greeting svg {width:11px;height:11px;flex:none;fill:var(--brand-orange);}
+.atlas-greeting .greeting-muted {
+  fill:none;stroke:var(--ink-muted);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;
+}
+.atlas-greeting[hidden],.atlas-greeting.is-enabled .greeting-muted,
+.atlas-greeting:not(.is-enabled) :is(.greeting-play,.greeting-pause),
+.atlas-greeting.is-playing .greeting-play,
+.atlas-greeting:not(.is-playing) .greeting-pause {display:none;}
+.atlas-greeting:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:.18em;}
 #atlasReading {container-type:inline-size;}
 .atlas-profile {
   position:relative;isolation:isolate;background:var(--page);
@@ -1261,15 +1274,20 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .atlas-group:not(:last-child) .career-row:last-child {border-bottom:0;padding-bottom:10px;}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .atlas-city-btn.active .ac-diamond {animation:atlas-breathe 2.6s ease-in-out infinite;}
-  @keyframes atlas-breathe {50% {box-shadow:0 0 0 5px var(--prussian-tint);}}
+  .atlas-city-btn:is(.active,.matched) .ac-diamond::after {animation:atlas-diamond-glow 3.8s ease-in-out infinite;}
+  @keyframes atlas-diamond-glow {
+    0%,100% {transform:scale(.92);opacity:.74;}
+    38% {opacity:1;}
+    60% {transform:scale(1.12);opacity:.84;}
+  }
 }
 @container(width < 960px) {.atlas-track-wrap {--visible:7;}}
 @container(width < 768px) {.atlas-track-wrap {--visible:5;}}
 @container(width < 560px) {
   .atlas-track-wrap {--visible:3;--rail-inset:21px;}
-  .atlas-city-btn {--axis:47px;height:130px;font-size:.82rem;}
-  .ac-lat,.ac-lon {font-size:.69rem;}
+  .atlas-city-slot {--axis:47px;}
+  .atlas-city-btn {height:130px;font-size:.82rem;}
+  .ac-lat,.ac-lon,.atlas-greeting {font-size:.69rem;}
   .ac-lon {top:calc(var(--axis) + 38px);}
   .ac-signals {top:calc(var(--axis) + 58px);gap:3px;}
   .atlas-arrow {top:47px;width:23px;}
@@ -1279,10 +1297,9 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .atlas-arrow[data-step="-1"] {left:-9px;}
   .atlas-arrow[data-step="1"] {right:-9px;}
   .atlas-city-btn:not(:lang(zh)) {font-size:.74rem;}
-  .ac-preview.ac-lat {font-size:.61rem;}
+  .ac-preview.ac-lat,.atlas-greeting {font-size:.61rem;}
 }
 @container(width < 720px) {
-  #atlasSound {height:32px;}
   .atlas-profile {
     overflow:clip;
     --skyline-space:min(17cqw,72px);
