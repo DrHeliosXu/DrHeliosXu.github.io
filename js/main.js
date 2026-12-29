@@ -7,7 +7,7 @@ import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, set
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
 import { distanceLabel } from './distance.js?v=91';
-import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, countWorks, pageOf, latestByType } from './metrics.js?v=cert179';
+import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays } from './metrics.js?v=essays-sheet';
 
 async function readData(name) {
   const res = await fetch(new URL('../data/' + name + '.json', import.meta.url), {cache:'no-cache'});
@@ -50,6 +50,7 @@ const [HERO, parts, localRows, defaults] = await Promise.all([
 ]);
 const content = Object.assign({HERO}, ...parts);
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
+let essays = ESSAYS;
 const FIELD_STORIES = content.FIELD_STORIES.filter(story => !story.hidden);
 const noteParams = new URLSearchParams(location.search);
 const requestedNote = noteParams.get('note') || (noteParams.get('layout')==='field-proof' ? 'paris-tianjin' : null);
@@ -1067,10 +1068,16 @@ function renderPages({page, pages, total, start, items}, type) {
   ).join('') + arrow(page + 1, dict.page_next, '›');
 }
 
-// 成果表只有中英文。法文页保留英文原文，繁体转换只作用于可见文字。
+// 标题、作者和载体的法文页沿用英文原文，备注使用各自的语言列。
 function workText(field) {
   if (lang === 'tw') return field.zh.replace(/[\u3400-\u9fff]/g, c => dictionary[c] || c);
   return field[lang] || field.en;
+}
+
+function workRemarks(remarks) {
+  const localized = remarks[workRemarkColumn(lang)];
+  if (localized) return lang === 'tw' ? workText({zh: localized}) : localized;
+  return remarks.Remarks_EN || remarks.Remarks || '';
 }
 
 // 列表只请求临近视口的缩略图，原图留给点击放大。
@@ -1114,7 +1121,7 @@ function renderWorks(animate = false) {
     const [start, end = start] = w.year.split('–');
     if (worksYearFilter !== 'all' && (worksYearFilter < start || worksYearFilter > end)) return false;
     if (terms.length) {
-      const text = [w.id, w.remarks, ...[w.title, w.authors, w.platform]
+      const text = [w.id, ...Object.values(w.remarks), workRemarks(w.remarks), ...[w.title, w.authors, w.platform]
         .flatMap(field => [field.zh, field.en, workText(field)])].join(' ').normalize('NFKC').toLowerCase();
       if (!terms.every(term => text.includes(term))) return false;
     }
@@ -1134,7 +1141,9 @@ function renderWorks(animate = false) {
   if (!result.total) {
     list.innerHTML = `<div class="works-empty">${STRINGS[lang].works_empty}</div>`;
   } else {
-    list.innerHTML = result.items.map((w, i) => `
+    list.innerHTML = result.items.map((w, i) => {
+      const remarks = workRemarks(w.remarks);
+      return `
     <div class="work-row-wrap">
       <div class="work-row">
         <div class="w-year">${w.year}</div>
@@ -1151,11 +1160,12 @@ function renderWorks(animate = false) {
       <div class="work-summary" id="ws-${i}" inert aria-hidden="true"><div class="ws-clip">
         <div class="ws-inner">
           <div class="ws-authors">${highlightAuthor(workText(w.authors))}</div>
-          ${w.remarks ? `<div class="ws-remarks">${escapeHtml(w.remarks)}</div>` : ''}
+          ${remarks ? `<div class="ws-remarks">${escapeHtml(remarks)}</div>` : ''}
             ${w.link ? `<div class="ws-meta-row"><a class="ws-link" href="${escapeHtml(w.link)}" target="_blank" rel="noopener">${STRINGS[lang].link_lbl}</a></div>` : ''}
         </div>
       </div></div>
-    </div>`).join('');
+    </div>`;
+    }).join('');
     // 无图片的条目保留占位图。
     list.querySelectorAll('.work-thumb').forEach((slot, index) => {
       const work = result.items[index];
@@ -1174,7 +1184,7 @@ function renderWorks(animate = false) {
 function animateEssayArt(card) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const art = card.querySelector('.ec-art');
-  if (!art.offsetWidth || art.getAnimations({subtree:true}).length) return;
+  if (!art?.offsetWidth || art.getAnimations({subtree:true}).length) return;
   const duration = 2400;
   if (card.dataset.eid === 'leaving-the-lab') {
     art.querySelector('.beam').animate([0,-24,24,0].map(y=>({transform:'translateY('+y+'px)'})),
@@ -1206,33 +1216,40 @@ function animateEssayArt(card) {
 }
 
 function essayDate(e) {
-  return e.month ? e.year + '.' + String(e.month).padStart(2,'0') : e.year;
+  return [e.year, e.month, e.day].filter(Boolean).map(part => String(part).padStart(2, '0')).join('.');
 }
 
 function renderEssays() {
   const articlePath = e => homeLanguageRoutes[lang] + 'essays/' + e.id + '/';
   const grid = document.getElementById('essayGrid');
   if (!grid) return;
-  const sorted = [...ESSAYS].sort((a, b) => essayDate(b).localeCompare(essayDate(a)));
-  grid.innerHTML = sorted.filter(e => e.featured).map((e) => `
+  const sorted = sortEssays(essays);
+  const firstExternal = sorted.findIndex(e => !e.body);
+  const cardCount = firstExternal === -1 ? 3 : Math.min(3, firstExternal);
+  const articleTitle = e => {
+    const title = escapeHtml(e.title[lang]);
+    return e.staticPage === false ? title : `<a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${title}</a>`;
+  };
+  grid.innerHTML = sorted.slice(0, cardCount).map((e) => `
     <article class="essay-card" data-eid="${e.id}" tabindex="0" role="button">
       <div>
         <div class="ec-top"><span>${escapeHtml(e.tag[lang])}</span><time>${essayDate(e)}</time><span class="ec-foot" aria-hidden="true">→</span></div>
         <div class="ec-body-wrap">
           <div>
-            <h3 class="ec-title"><a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${escapeHtml(e.title[lang])}</a></h3>
-            <p class="ec-excerpt">${escapeHtml(e.excerpt[lang])}</p>
+            <h3 class="ec-title">${articleTitle(e)}</h3>
+            <p class="ec-excerpt">${escapeHtml(e.excerpt?.[lang] || '')}</p>
           </div>
-          <div class="ec-art" aria-hidden="true">${e.svg}</div>
+          ${e.svg ? `<div class="ec-art" aria-hidden="true">${e.svg}</div>` : ''}
         </div>
       </div>
     </article>`).join('');
 
-  const archive = sorted.filter(e => !e.featured).map(e => {
+  const archive = sorted.slice(cardCount).map(e => {
     const read = `<span class="essay-arrow" aria-hidden="true">→</span>`;
     const action = (label, attrs = "") => e.url
       ? `<a ${attrs} href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : e.body ? `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>` : '';
+      : e.staticPage === false ? `<button type="button" ${attrs} data-eid="${e.id}">${label}</button>`
+      : `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>`;
     const title = escapeHtml(e.title[lang]);
     return `<article class="essay-row"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
       <h3>${action(title) || title}</h3>${action(read, `aria-label="${title}"`)}</article>`;
@@ -1244,7 +1261,7 @@ function renderEssays() {
   });
   grid.querySelectorAll('[data-eid]').forEach((card) => {
     const openModal = () => {
-      const e = ESSAYS.find((it) => it.id === card.getAttribute('data-eid'));
+      const e = essays.find((it) => it.id === card.getAttribute('data-eid'));
       if (!e) return;
       document.getElementById('emMeta').textContent = `${e.tag[lang]} · ${essayDate(e)}`;
       document.getElementById('emTitle').textContent = e.title[lang];
@@ -1261,7 +1278,9 @@ function renderEssays() {
       ev.preventDefault();
       openModal();
     });
-    card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openModal(); } });
+    if (card.matches('.essay-card')) card.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openModal(); }
+    });
   });
 }
 
@@ -1647,14 +1666,14 @@ function searchIndex() {
       ()=>{activeCityId=city.id;updateCurriculum();},names.atlas);
   }
   TEA.cases.forEach((c,i)=>add('game',c.title[lang],[JSON.stringify(c.brief??c),JSON.stringify(c.params)],()=>selectCase(i),names.game));
-  for (const e of ESSAYS) add('essays',e.title[lang],[e.tag[lang],e.excerpt?.[lang],e.body?.[lang],e.year],()=>{
+  for (const e of essays) add('essays',e.title[lang],[e.tag[lang],e.excerpt?.[lang],e.body?.[lang],essayDate(e)],()=>{
     const row = [...document.querySelectorAll('#essayGrid article')].find(a=>a.dataset.eid===e.id||a.querySelector('h3')?.textContent===e.title[lang]);
     if (row?.dataset.eid) row.click();
     else if (row?.querySelector('[data-eid]')) row.querySelector('[data-eid]').click();
     else row?.scrollIntoView({block:'center'});
   }, names.essays);
   for (const w of works) add('publications',workText(w.title),
-    [w.year,w.remarks,...[w.title,w.platform,w.authors].flatMap(f=>[f.zh,f.en,workText(f)])],
+    [w.year,...Object.values(w.remarks),workRemarks(w.remarks),...[w.title,w.platform,w.authors].flatMap(f=>[f.zh,f.en,workText(f)])],
     ()=>{resetWorkFilters();worksSearch.value=w.id;updateWorkFilters();},
     [TYPE_LABELS[w.type]?.[lang],w.year,w.id].join(' · '));
   return items;
@@ -2151,9 +2170,14 @@ function boot() {
 }
 
 // 两张公开表各自更新。失败时保留随站快照或上一次成功读取的记录。
-async function fetchSheet(id, headers, range) {
-  const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&gid=0&headers=${headers}`;
-  const endpoint = range ? url + '&range=' + encodeURIComponent(range) : url;
+const achievementsSheet = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
+
+async function fetchSheet(id, headers, {sheet, range} = {}) {
+  const params = new URLSearchParams({tqx: 'out:json', headers: String(headers)});
+  if (sheet) params.set('sheet', sheet);
+  else params.set('gid', '0');
+  if (range) params.set('range', range);
+  const endpoint = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?${params}`;
   const response = await fetch(endpoint, {
     signal: AbortSignal.timeout(10000), cache: 'no-store', referrerPolicy: 'no-referrer'
   });
@@ -2214,19 +2238,40 @@ async function refreshMetrics() {
 }
 
 async function refreshWorks() {
-  const id = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
-  const text = await fetchSheet(id, 1);
-  const rows = await readWorkRows(text, range => fetchSheet(id, 0, range));
+  const sheet = 'Statistics';
+  const text = await fetchSheet(achievementsSheet, 1, {sheet});
+  const rows = await readWorkRows(text, range => fetchSheet(achievementsSheet, 0, {sheet, range}));
   const updated = normalizeWorks(rows);
+  const column = workRemarkColumn(lang);
+  if (!Object.hasOwn(rows[0], column)) {
+    console.warn(`成果备注缺少 ${column} 列，默认使用英文备注（Remarks_EN）。`);
+  } else if (column !== 'Remarks_EN') {
+    const missing = updated.filter(work => !work.remarks[column] && work.remarks.Remarks_EN);
+    if (missing.length) {
+      console.warn(`成果备注有 ${missing.length} 条缺少 ${column}，已使用英文备注：`,
+        missing.map(work => work.id).join(', '));
+    }
+  }
   writeCache('works-v7', { rows });
   if (JSON.stringify(works) === JSON.stringify(updated)) return;
   works = updated;
   renderWorksSection();
 }
 
+async function refreshEssays() {
+  const text = await fetchSheet(achievementsSheet, 1, {sheet:'Essays'});
+  const updated = readEssayRows(text, ESSAYS);
+  const external = ESSAYS.find(essay => essay.id === 'lithium-hydrogen');
+  if (external && !updated.some(essay => essay.id === external.id)) updated.push(external);
+  if (lang === 'tw') addTraditional(updated);
+  essays = updated;
+  renderEssays();
+}
+
 boot();
 refreshMetrics().catch(() => console.warn('未更新社交与引用数据，保留本地值。'));
 refreshWorks().catch(() => console.warn('未更新成果清单，保留本地记录。'));
+refreshEssays().catch(() => console.warn('未更新随笔清单，保留本地记录。'));
 function resolveResumeLink() {
   if (location.hash !== '#resume') return;
   history.replaceState(history.state, '', location.pathname + location.search + '#atlas');

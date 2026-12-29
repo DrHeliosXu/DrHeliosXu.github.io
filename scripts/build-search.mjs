@@ -73,7 +73,7 @@ for (const [lang,base] of Object.entries(routes)) {
   const local = item => item[lang] ?? JSON.parse(traditional(JSON.stringify(item.zh)));
   const dict = local(STRINGS);
   const links = slug=>Object.entries(routes).map(([k,r])=>'<a hreflang="'+tags[k]+'" href="'+r+slug+'">'+LANG_META[k].label+'</a>').join(' · ');
-  const essays = ESSAYS.map(e=>{
+  const essays = [...ESSAYS].sort((a,b) => Number(b.year) - Number(a.year) || Number(b.month || 0) - Number(a.month || 0)).map(e=>{
     const title=local(e.title),slug='essays/'+e.id+'/';
     if(e.body){
       const paragraphs=local(e.body).map(p=>'<p>'+esc(p)+'</p>').join('\n');

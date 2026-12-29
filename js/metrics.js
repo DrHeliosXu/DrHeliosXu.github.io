@@ -35,17 +35,90 @@ export function parseSheetResponse(text, allowedKeys) {
 
 const fields = ['ID', 'Type', 'Year', 'Title_CN', 'Title_EN', 'Author_CN', 'Author_EN',
   'Platform_CN', 'Platform_EN', 'Scale', 'Label', 'Region', 'Link'];
+const localizedRemarkColumn = /^Remarks_[A-Z]{2}$/;
+
+const essaySlugs = {
+  E001: 'leaving-the-lab',
+  E002: 'light-and-photography',
+  E003: 'infinite-games',
+  E004: 'xiangqi-strategy',
+  E005: 'lithium-hydrogen'
+};
+const essayTypes = {
+  Journey: ['经历', 'Journey', 'Parcours'],
+  Philosophy: ['哲学', 'Philosophy', 'Philosophie'],
+  Strategy: ['战略', 'Strategy', 'Stratégie'],
+  Investment: ['投资', 'Investment', 'Investissement']
+};
+
+export function readEssayRows(text, originals) {
+  const {cols, rows} = readTable(text);
+  const columns = new Map(cols.map((col, index) => [col.label.trim(), index]));
+  const fields = ['ID', 'Type', 'Date', 'Title_CN', 'Title_EN', 'Title_FR', 'Content_CN', 'Content_EN', 'Content_FR'];
+  if (fields.some(field => !columns.has(field))) throw new Error('随笔表缺少列');
+
+  const essays = new Map();
+  for (const {c} of rows) {
+    const cell = key => c?.[columns.get(key)];
+    const value = key => String(cell(key)?.v ?? cell(key)?.f ?? '').trim();
+    const key = value('ID');
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(key)) continue;
+    const rawDate = value('Date');
+    // 数字型日期以两位小数保存月份，保留 2026.10 中的尾零。
+    const numericDate = cell('Date')?.v;
+    const date = /^\d{4}$/.test(rawDate) || typeof numericDate !== 'number'
+      ? rawDate : numericDate.toFixed(2);
+    const dateParts = /^(\d{4})(?:[./-](0?[1-9]|1[0-2])(?:[./-](0?[1-9]|[12]\d|3[01]))?)?$/.exec(date);
+    if (!dateParts) continue;
+    const [, year, month, day] = dateParts;
+    const id = Object.hasOwn(essaySlugs, key) ? essaySlugs[key] : key;
+    const original = originals.find(essay => essay.id === id);
+    const localize = prefix => ({zh: value(prefix + '_CN'), en: value(prefix + '_EN'), fr: value(prefix + '_FR')});
+    const withFallback = translations => {
+      const fallback = translations.en || translations.zh || translations.fr;
+      return Object.fromEntries(Object.entries(translations).map(([locale, entry]) => [locale, entry || fallback]));
+    };
+    const title = withFallback(localize('Title'));
+    if (!title.en) continue;
+    const type = value('Type');
+    const [zh, en, fr] = Object.hasOwn(essayTypes, type) ? essayTypes[type] : [type, type, type];
+    const contents = localize('Content');
+    const url = original?.url || Object.values(contents).find(entry => /^https?:\/\/[^\s]+$/i.test(entry));
+    const body = url ? undefined : Object.fromEntries(Object.entries(withFallback(contents))
+      .map(([locale, entry]) => [locale, entry.split(/\r?\n+/).map(line => line.trim()).filter(Boolean)]));
+    if (!url && !body.en.length) continue;
+    const excerpt = original?.excerpt || (body && Object.fromEntries(Object.entries(body).map(([locale, paragraphs]) => {
+      const first = paragraphs[0];
+      return [locale, first.length > 150 ? first.slice(0, 150) + '…' : first];
+    })));
+    essays.set(id, {id, year, month, day, title, tag:type ? {zh,en,fr} : original?.tag || {zh,en,fr}, url, body, excerpt,
+      svg:original?.svg, staticPage:Boolean(original?.body)});
+  }
+  if (!essays.size) throw new Error('随笔表没有可用条目');
+  return [...essays.values()];
+}
+
+export function sortEssays(essays) {
+  const date = ({year, month, day}) => Number(year) * 10000 + Number(month || 0) * 100 + Number(day || 0);
+  return [...essays].sort((a, b) => date(b) - date(a));
+}
+
+export function workRemarkColumn(locale) {
+  const language = locale.toLowerCase().split('-')[0];
+  return 'Remarks_' + (['zh', 'tw', 'cn'].includes(language) ? 'CN' : language.toUpperCase());
+}
 
 export async function readWorkRows(text, loadRange) {
   const { cols, rows } = readTable(text);
   const names = cols.map(col => col.label.trim());
   const indices = fields.map(key => names.indexOf(key));
   if (indices.includes(-1)) throw new Error('成果表缺少列');
-  const remarksIndex = names.indexOf('Remarks');
-  const records = rows.map(({ c }) => ({
-    ...Object.fromEntries(fields.map((key, i) => [key, c[indices[i]]?.v ?? ''])),
-    Remarks: c[remarksIndex]?.v ?? ''
-  }));
+  const optionalRemarks = names.map((key, index) => [key, index])
+    .filter(([key]) => key === 'Remarks' || localizedRemarkColumn.test(key));
+  const records = rows.map(({ c }) => Object.fromEntries([
+    ...fields.map((key, i) => [key, c[indices[i]]?.v ?? '']),
+    ...optionalRemarks.map(([key, index]) => [key, c[index]?.v ?? ''])
+  ]));
   // 整列按数字读取时，Google 会把“2018-2019”一类区间变成空值。单独读取连续区间并按 ID 校验。
   for (let i = 0; i < records.length; i++) {
     if (!records[i].ID || records[i].Year) continue;
@@ -88,7 +161,9 @@ export function normalizeWorks(rows) {
     const link = String(row.Link ?? '').trim();
     const record = {
       id, type, year, title: localize('Title'), authors: localize('Author'), platform: localize('Platform'),
-      remarks: String(row.Remarks ?? '').trim(),
+      remarks: Object.fromEntries(Object.entries(row)
+        .filter(([key]) => key === 'Remarks' || localizedRemarkColumn.test(key))
+        .map(([key, value]) => [key, String(value ?? '').trim()])),
       scale: String(row.Scale ?? '').trim(), labels: split(row.Label),
       regions: split(String(row.Region ?? '').replaceAll('/', ';')).filter(code => /^[A-Z]{2}$/.test(code)),
       link: /^https?:\/\//i.test(link) ? link : ''
