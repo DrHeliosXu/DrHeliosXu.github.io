@@ -1161,7 +1161,10 @@ function renderWorks(animate = false) {
         <div class="ws-inner">
           <div class="ws-authors">${highlightAuthor(workText(w.authors))}</div>
           ${remarks ? `<div class="ws-remarks">${escapeHtml(remarks)}</div>` : ''}
-            ${w.link ? `<div class="ws-meta-row"><a class="ws-link" href="${escapeHtml(w.link)}" target="_blank" rel="noopener">${STRINGS[lang].link_lbl}</a></div>` : ''}
+          <div class="ws-meta-row">
+            <span>ID ${escapeHtml(w.id)}</span>
+            ${w.link ? `<a class="ws-link" href="${escapeHtml(w.link)}" target="_blank" rel="noopener">${STRINGS[lang].link_lbl}</a>` : ''}
+          </div>
         </div>
       </div></div>
     </div>`;

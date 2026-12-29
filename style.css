@@ -2531,10 +2531,11 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   font-size:.9375rem;
   color:var(--prussian);
 }
-.essay-row time { color:var(--ink-muted); font-family:var(--font-sans); }
+.essay-card-grid time { white-space:nowrap; }
+.essay-row time { color:var(--ink-muted); font-family:var(--font-sans); font-variant-numeric:tabular-nums; }
 .essay-row > span {white-space:nowrap;}
 @media(min-width:761px) {
-  .essay-archive {display:grid;grid-template-columns:4rem minmax(10rem,max-content) minmax(0,1fr) auto;column-gap:1rem;}
+  .essay-archive {display:grid;grid-template-columns:minmax(4rem,max-content) minmax(10rem,max-content) minmax(0,1fr) auto;column-gap:1rem;}
   .essay-row {grid-column:1 / -1;grid-template-columns:subgrid;}
 }
 .essay-row h3 { margin:0; font-size:inherit; }
@@ -2613,6 +2614,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 .ec-foot,.essay-arrow {display:inline-block;font-size:1.15rem;line-height:1;color:var(--prussian);}
 .ec-top time {margin-left:auto;}
 .essay-card .ec-art {width:64px;height:64px;}
+.essay-card[data-eid="infinite-games"] .ec-art svg {transform:scale(1.25);}
 @media(min-width:761px) {
   .essay-card {padding:1rem;}
   .ec-body-wrap {grid-template-columns:minmax(0,1fr) 64px;gap:.45rem .7rem;}
@@ -2776,6 +2778,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 .ft-place { min-width:0; font:400 .875rem/1.85 var(--font-sans); color:var(--ink); overflow-wrap:anywhere; }
 .ft-place h3 { display:flex; align-items:center; gap:.5rem; margin:.25rem 0 .5rem; font:500 1.25rem/1.4 var(--font-serif); }
 .ft-place h3 .flag-ico { font-size:inherit; height:1em; width:1.5em; }
+#weatherHome h3 .flag-ico { box-shadow:0 0 6px rgba(255, 255, 255, .29); }
 .ft-link { display:flex; align-items:baseline; gap:.4rem; }
 .ft-key { flex:0 0 3.5em; color:var(--key); }
 :is(:lang(en),:lang(fr)) .ft-key { flex-basis:5em; }
@@ -2890,7 +2893,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .essay-card-grid {display:block;border-block:1px solid var(--hairline-strong);}
   .essay-archive {border:0;}
   .essay-card,.essay-row {
-    position:relative;display:grid;grid-template-columns:4rem minmax(0,1fr) auto;
+    position:relative;display:grid;grid-template-columns:minmax(4rem,max-content) minmax(0,1fr) auto;
     align-items:center;gap:3px 6px;padding:10px 0;border:0;
     background:transparent;font-size:.75rem;line-height:1.5;color:var(--prussian);
   }
