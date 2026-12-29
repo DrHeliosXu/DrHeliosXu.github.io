@@ -2579,6 +2579,11 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   color: var(--ink-faint);
 }
 
+/* 请求期间为随笔列表预留高度，避免直达随笔时页脚先跳上来。 */
+@media (scripting:enabled) {
+  .works-frame:not(:has(.work-row,.works-empty)) {min-height:42rem;visibility:hidden;}
+  #essayGrid:not(:has(article)) {min-height:20rem;}
+}
 .essay-card-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));

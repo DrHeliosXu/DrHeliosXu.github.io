@@ -50,7 +50,7 @@ const [HERO, parts, localRows, defaults] = await Promise.all([
 ]);
 const content = Object.assign({HERO}, ...parts);
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
-let essays = ESSAYS;
+let essays = [];
 const FIELD_STORIES = content.FIELD_STORIES.filter(story => !story.hidden);
 const noteParams = new URLSearchParams(location.search);
 const requestedNote = noteParams.get('note') || (noteParams.get('layout')==='field-proof' ? 'paris-tianjin' : null);
@@ -74,11 +74,8 @@ function writeCache(key, value) {
 
 const cachedMetrics = readCache('metrics-v2');
 let stats = mergeMetrics(defaults, cachedMetrics).values;
-let works = normalizeWorks(localRows);
-const cachedRows = readCache('works-v7');
-if (cachedRows?.rows) {
-  try { works = normalizeWorks(cachedRows.rows); } catch { /* 缓存损坏时保留随站快照 */ }
-}
+let works = [];
+let metricsReady = false;
 
 let activeCityId = 'frankfurt';
 let worksPage = 1;
@@ -978,7 +975,7 @@ function renderWorksMetrics() {
       const scholar = 'https://scholar.google.com/citations?user=UNchM2kAAAAJ';
       return `<div class="metric-pair paper-metrics">
         ${stat(counts.get(type), label, null, 'button', 'type="button" data-mtype="Academic_Article" aria-controls="worksList"')}
-        ${stat(stats[citationKey], dict.citations, citationKey, 'a', `href="${escapeHtml(scholar)}" target="_blank" rel="noopener" title="Google Scholar"`)}
+        ${stat(metricsReady ? stats[citationKey] : '…', dict.citations, citationKey, 'a', `href="${escapeHtml(scholar)}" target="_blank" rel="noopener" title="Google Scholar"`)}
       </div>`;
     }
     const primary = stat(counts.get(type), label);
@@ -1000,6 +997,7 @@ function renderWorksDomainFilters(keys) {
 
 function updateWorkFilters() {
   worksPage = 1;
+  if (!works.length) return;
   renderWorks(true);
 }
 
@@ -1544,8 +1542,6 @@ function applyLanguage() {
 
   renderAtlas();
   renderStrategy();
-  renderWorksSection();
-  renderEssays();
   showStats();
 }
 
@@ -2213,7 +2209,6 @@ async function refreshMetrics() {
   const snapshot = mergeMetrics(defaults, cachedMetrics, incoming);
   stats = snapshot.values;
   writeCache('metrics-v2', snapshot);
-  showStats();
 }
 
 async function refreshWorks() {
@@ -2232,9 +2227,24 @@ async function refreshWorks() {
     }
   }
   writeCache('works-v7', { rows });
-  if (JSON.stringify(works) === JSON.stringify(updated)) return;
-  works = updated;
+  return updated;
+}
+
+async function loadWorks() {
+  const frame = document.querySelector('.works-frame');
+  frame.setAttribute('aria-busy', 'true');
+  try {
+    works = await refreshWorks();
+  } catch {
+    // 仅在线表不可用时才读取缓存，损坏的缓存退回随站快照。
+    const cached = readCache('works-v7');
+    try { works = normalizeWorks(cached?.rows ?? localRows); }
+    catch { works = normalizeWorks(localRows); }
+    console.warn('未更新成果清单，使用本地记录。');
+  }
   renderWorksSection();
+  frame.removeAttribute('aria-busy');
+  refreshOpenSearch();
 }
 
 async function refreshEssays() {
@@ -2243,14 +2253,37 @@ async function refreshEssays() {
   const external = ESSAYS.find(essay => essay.id === 'lithium-hydrogen');
   if (external && !updated.some(essay => essay.id === external.id)) updated.push(external);
   if (lang === 'tw') addTraditional(updated);
-  essays = updated;
+  return updated;
+}
+
+async function loadEssays() {
+  const grid = document.getElementById('essayGrid');
+  grid.setAttribute('aria-busy', 'true');
+  try {
+    essays = await refreshEssays();
+  } catch {
+    console.warn('未更新随笔清单，使用本地记录。');
+    essays = ESSAYS;
+  }
   renderEssays();
+  grid.removeAttribute('aria-busy');
+  refreshOpenSearch();
+}
+
+function refreshOpenSearch() {
+  if (searchDialog.open) {
+    searchItems = searchIndex();
+    showMatches();
+  }
 }
 
 boot();
-refreshMetrics().catch(() => console.warn('未更新社交与引用数据，保留本地值。'));
-refreshWorks().catch(() => console.warn('未更新成果清单，保留本地记录。'));
-refreshEssays().catch(() => console.warn('未更新随笔清单，保留本地记录。'));
+refreshMetrics().catch(() => console.warn('未更新社交与引用数据，保留本地值。')).finally(() => {
+  metricsReady = true;
+  showStats();
+});
+loadWorks();
+loadEssays();
 function resolveResumeLink() {
   if (location.hash !== '#resume') return;
   history.replaceState(history.state, '', location.pathname + location.search + '#atlas');

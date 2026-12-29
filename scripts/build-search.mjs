@@ -105,13 +105,14 @@ for (const [lang,base] of Object.entries(routes)) {
     html=html.replace(marker,(_,a,b)=>a+body+b);
   };
   fill('langMenu',links(''));
-  fill('essayGrid',essays);
+  // 静态链接只供禁用脚本的访客使用，避免在线列表就绪前显示旧标题。
+  fill('essayGrid','<noscript>'+essays+'</noscript>');
   fill('fieldStories',FIELD_STORIES.filter(s=>!s.hidden).map(s=>'<article><h3>'+esc(local(s.title))+'</h3>'+s.sides.map(x=>'<p>'+esc(local(x.body))+'</p>').join('')+'</article>').join(''));
   fill('atlasReading',CV_STAGES.flatMap(s=>[s.academia,s.industry]).map(c=>'<p>'+esc(local(c.org))+' · '+esc(local(c.role))+'</p>').join(''));
-  fill('worksList',works.map(w=>{
+  fill('worksList','<noscript>'+works.map(w=>{
     const title=esc(lang==='zh'?w.Title_CN:lang==='tw'?traditional(w.Title_CN):w.Title_EN);
     return '<p>'+w.Year+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
-  }).join(''));
+  }).join('')+'</noscript>');
   const scene=local(data('hero').HERO).scenes[0];
   html=html.replace(/(<h2 id="sceneTitle">)[^<]*/,(_,start)=>start+esc(scene[2]))
     .replace('id="sceneText"></span>','id="sceneText">'+esc(scene[3])+'</span>')
