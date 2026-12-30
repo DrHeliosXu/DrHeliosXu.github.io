@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import { menuLanguages, orderedLanguages } from '../js/language-order.mjs';
+import { aliases, menuLanguages, orderedLanguages, routes } from '../js/language-order.mjs';
+import { buildLocalePacks } from './locale-packs.mjs';
 import { biographyHtml } from '../js/biography.mjs';
 const site = 'https://dr.h-xu.com';
 const read = file => fs.readFileSync(file,'utf8');
@@ -14,7 +15,7 @@ const {CV_STAGES} = data('career');
 const dictionary = data('tongwen');
 const works = data('works.default').filter(w=>w.Type==='Academic_Article').reverse();
 const template = read('index.html');
-const routes = {en:'/en/',zh:'/cn/',tw:'/zh/',fr:'/fr/',ja:'/jp/',ko:'/kr/'};
+const traditional = s => s.replace(/[\u3400-\u9fff]/g,c=>dictionary[c]||c).replaceAll('之余','之餘');
 const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr',ja:'ja',ko:'ko'};
 const languages = orderedLanguages(LANG_META).filter(([key]) => Object.hasOwn(routes,key));
 const descriptions = {
@@ -64,11 +65,34 @@ function publishRedirect(from, to) {
 `);
 }
 
-fs.writeFileSync('_site/index.html', template);
+// 根入口只负责选语，避免自动跳转前预加载另一种语言的资源。
+fs.mkdirSync('_site/js',{recursive:true});
+fs.writeFileSync('_site/index.html', `<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Dr. Hong Xu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="module">
+  import {routes, aliases, preferredLocale, defaultLocale} from '/js/language-order.mjs?v=3';
+  const url = new URL(location.href);
+  const requested = (url.searchParams.get('lang') || '').toLowerCase();
+  let lang = Object.hasOwn(aliases, requested) ? aliases[requested] : preferredLocale(navigator);
+  if (!lang) {
+    try {
+      const {locateEntry} = await import('/js/visitor.mjs');
+      lang = defaultLocale(await locateEntry());
+    } catch { lang = 'en'; }
+  }
+  url.pathname = routes[lang];
+  url.searchParams.delete('lang');
+  location.replace(url);
+</script>
+<noscript>${languages.map(([k,meta])=>'<a href="'+routes[k]+'">'+esc(meta.label)+'</a>').join(' · ')}</noscript></html>`);
+buildLocalePacks(data, traditional);
 publishRedirect('/zh-hant/', routes.tw);
 
 // 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
 fs.copyFileSync('js/language-order.mjs','_site/js/language-order.mjs');
+fs.copyFileSync('js/visitor.mjs','_site/js/visitor.mjs');
+fs.copyFileSync('js/metrics.js','_site/js/metrics.js');
 fs.copyFileSync('js/biography.mjs','_site/js/biography.mjs');
 fs.copyFileSync('js/hanja.mjs','_site/js/hanja.mjs');
 for(const file of ['main','hero','weather','hero-engine']){
@@ -77,7 +101,6 @@ for(const file of ['main','hero','weather','hero-engine']){
   fs.writeFileSync('_site/'+src,js);
 }
 for (const [lang,base] of Object.entries(routes)) {
-  const traditional = s => s.replace(/[\u3400-\u9fff]/g,c=>dictionary[c]||c).replaceAll('之余','之餘');
   const local = item => item[lang] ?? (lang==='tw' ? JSON.parse(traditional(JSON.stringify(item.zh))) : item.en);
   const dict = local(STRINGS);
   const links = (slug, options = languages)=>options.map(([k,meta])=>'<a hreflang="'+tags[k]+'" href="'+routes[k]+slug+'">'+esc(meta.label)+'</a>').join(' · ');
@@ -103,6 +126,11 @@ for (const [lang,base] of Object.entries(routes)) {
     return '<p><a href="'+esc(e.url||base+slug)+'">'+esc(title)+'</a></p>';
   }).join('');
   let html=template.replace('<html lang="en">','<html lang="'+tags[lang]+'" data-page="'+lang+'">')
+    .replace(/const homeLanguageRoutes = .*?;/, 'const homeLanguageRoutes = '+JSON.stringify(routes)+';')
+    .replace(/const legacy = .*?;/, 'const legacy = '+JSON.stringify(aliases)+';')
+    .replace(/(<script id="firstFrame" type="application\/json">)(.+?)(<\/script>)/,(_,start,json,end)=>
+      start+JSON.stringify({[lang]:JSON.parse(json)[lang]})+end)
+    .replace(/\.\/data\/(hero|content)\.json/g,'/data/locales'+base+'$1.json')
     .replace('href="/" class="brand"', 'href="'+base+'" class="brand"')
     .replace(/<title>.*?<\/title>/,'').replace(/\.\/(assets|images|js|data|style\.css|hero\.css)/g,'/$1')
     .replace(/(<(\w+)[^<>]*data-i18n="([^"]+)"[^>]*>)[^<>]*(<\/\2>)/g,(_,start,tag,key,end)=>{

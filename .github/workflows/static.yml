@@ -57,6 +57,8 @@ jobs:
             --exclude='*.csv'
       - name: Build multilingual search pages
         run: node scripts/build-search.mjs
+      - name: Check language routing and localized data
+        run: node --test scripts/check-locales.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

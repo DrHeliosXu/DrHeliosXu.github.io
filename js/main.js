@@ -1,14 +1,15 @@
 import workFiles from './work-images.js';
-import { menuLanguages } from './language-order.mjs?v=2';
+import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=3';
+import { pageVisitor } from './visitor.mjs';
 import { createHero } from './hero.js?v=hanja1';
 import { mountBoard, playFlow } from './board.js?v=mobile153';
 import { position, renderLab } from './strategy.js?v=drive149';
 import { marketColumns, mountDesk } from './market.js?v=tea118';
-import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=ko2';
+import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=locale1';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
 import { distanceLabel } from './distance.js?v=ko1';
-import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays, readBiography } from './metrics.js?v=ko1';
+import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays, readBiography, sheetSelection } from './metrics.js?v=locale1';
 import { biographyHtml } from './biography.mjs';
 
 async function readData(name) {
@@ -17,7 +18,9 @@ async function readData(name) {
   return res.json();
 }
 
-let lang = document.documentElement.dataset.locale;
+const lang = document.documentElement.dataset.locale;
+const readLocal = name => readData('locales' + homeLanguageRoutes[lang] + name);
+const visitorPromise = pageVisitor();
 const fieldStories = document.getElementById('fieldStories');
 const fieldTabs = document.getElementById('fieldTabs');
 const fieldSelect = document.getElementById('fieldSelect');
@@ -42,36 +45,26 @@ function renderReading(root) {
 }
 let showHero;
 async function startHero() {
-  const [{HERO}, traditional] = await Promise.all([readData('hero'), lang === 'tw' ? readData('tongwen') : null]);
+  const [{HERO}, traditional] = await Promise.all([readLocal('hero'), lang === 'tw' ? readData('tongwen') : null]);
   if (traditional) {
     dictionary = traditional;
-    addTraditional(HERO);
+    addTraditional(slogans);
   }
   showHero = createHero(HERO, readHeading);
   showHero(lang, dictionary);
   return HERO;
 }
 
-const sections = ['interface', 'research', 'career', 'works', 'essays'];
-const [HERO, parts, localRows, defaults] = await Promise.all([
-  startHero(), Promise.all(sections.map(readData)), readData('works.default'), readData('metrics.default')
+const [HERO, body, defaults] = await Promise.all([
+  startHero(), readLocal('content'), readData('metrics.default')
 ]);
-const content = Object.assign({HERO}, ...parts);
+const content = {HERO, ...body};
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
 let essays = [];
 const FIELD_STORIES = content.FIELD_STORIES.filter(story => !story.hidden);
 const noteParams = new URLSearchParams(location.search);
 const requestedNote = noteParams.get('note') || (noteParams.get('layout')==='field-proof' ? 'paris-tianjin' : null);
 let activeStory = Math.max(0, FIELD_STORIES.findIndex(s=>s.id===requestedNote));
-async function prepareTraditional() {
-  if (STRINGS.tw) return;
-  dictionary ??= await readData('tongwen');
-  addTraditional(content);
-  STRINGS.tw.works_lead = STRINGS.tw.works_lead.replace('采用', '採用');
-  STRINGS.tw.essays_lead = STRINGS.tw.essays_lead.replace('之余', '之餘');
-  addTraditional(slogans);
-}
-if (lang === 'tw') await prepareTraditional();
 
 function readCache(key) {
   try { return JSON.parse(localStorage.getItem('pb:' + key)); } catch { return null; }
@@ -149,7 +142,7 @@ function renderOrgLogos(keys) {
 
 function renderResearchLinks(refs = [], year) {
   const links = refs.map(ref => {
-    const work = localRows.find(row => row.ID === ref.id);
+    const work = content.CITATIONS[ref.id];
     const date = Object.hasOwn(ref, 'year') ? ref.year : work?.Year ?? year;
     const link = researchLink(ref, work);
     if (!link || !date) return link;
@@ -1287,10 +1280,26 @@ function syncTraditionalFlag() {
   if (lang === 'tw') document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
 }
 
+const browserLanguage = preferredLocale(navigator);
+const moreLabels = {
+  zh:'更多语言', tw:'更多語言', en:'More languages', fr:'Autres langues', ja:'ほかの言語', ko:'다른 언어'
+};
+function filterLanguages(expanded = false) {
+  const menu = document.getElementById('langMenu');
+  const preferred = suggestedLanguages(lang, browserLanguage, visitorRegion);
+  let hidden = 0;
+  for (const button of menu.querySelectorAll('[data-lang]')) {
+    const key = button.dataset.lang;
+    button.hidden = !expanded && !preferred.has(key === 'tw' ? 'zh' : key);
+    if (button.hidden) hidden++;
+  }
+  menu.querySelector('.lang-more').hidden = !hidden;
+}
+
 function renderLangMenu() {
   const isChinese = lang === 'zh' || lang === 'tw';
   if (isChinese) writeCache('chinese-script', lang);
-  const chinese = isChinese ? lang : (readCache('chinese-script') === 'tw' ? 'tw' : 'zh');
+  const chinese = isChinese ? lang : ((readCache('chinese-script') || browserLanguage) === 'tw' ? 'tw' : 'zh');
   const options = menuLanguages(LANG_META, chinese);
   const meta = options.find(([key]) => key === lang)[1];
   document.getElementById('langBtn').setAttribute('aria-label', meta.label);
@@ -1312,11 +1321,17 @@ function renderLangMenu() {
   }
   document.getElementById('langCurrentFlag').innerHTML = flagImage(meta.flag);
   document.getElementById('langCurrentLabel').textContent = meta.label;
-  document.getElementById('langMenu').innerHTML = options.map(([k, v]) => `
-    <button type="button" class="lang-opt ${k === lang ? 'active' : ''}" data-lang="${k}" role="option" aria-selected="${k === lang}">
+  const menu = document.getElementById('langMenu');
+  menu.innerHTML = options.map(([k, v]) => `
+    <button type="button" class="lang-opt ${k === lang ? 'active' : ''}" data-lang="${k}" aria-current="${k === lang}">
       <span class="lang-opt-left"><span class="flag-ico">${flagImage(v.flag)}</span><span>${v.label}</span></span>
-    </button>`).join('');
-
+    </button>`).join('') + `<button type="button" class="lang-more">${moreLabels[lang]}</button>`;
+  menu.querySelector('.lang-more').addEventListener('click', () => {
+    const first = menu.querySelector('[data-lang][hidden]');
+    filterLanguages(true);
+    first?.focus({preventScroll:true});
+  });
+  filterLanguages();
   syncTraditionalFlag();
   document.querySelectorAll('.lang-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1403,7 +1418,7 @@ function showFootprint(code) {
     el.textContent = prefix[lang]+place+(year ? ' ('+year+')' : '');
   } else {
     const city = footprintPlaces?.capitals[region];
-    const destination = (lang === 'ko' ? footprintPlaces?.citiesKO[city] : lang === 'ja' ? footprintPlaces?.citiesJA[city] : footprintPlaces?.cities[city]?.[{zh:0,tw:1,fr:2}[lang]]) || city || name;
+    const destination = footprintPlaces?.cities[city] || city || name;
     el.textContent = {ko:'가고 싶은 곳: '+destination,ja:destination+'を訪ねたい',zh:'期待去'+destination+'旅行',tw:'期待去'+destination+'旅行',en:'Hope to visit '+destination,fr:'Destination rêvée : '+destination}[lang];
   }
 }
@@ -1925,6 +1940,7 @@ function boot() {
     e.stopPropagation();
     const wrap = document.getElementById('langWrap');
     const open = wrap.classList.toggle('open');
+    if (open) filterLanguages();
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
@@ -2129,46 +2145,23 @@ function boot() {
     setInterval(refreshVisitors, 60000);
     document.addEventListener('visibilitychange', refreshVisitors);
   }).catch(() => { /* 统计不可用时保留普通欢迎语 */ });
-  Promise.all([readData('footer'),readData('visitors.default'),readData('visitor-regions').catch(()=>({}))])
-    .then(([info, snapshot, regions]) => {
-      initPlaces(info, snapshot.capitalZones, flagImage, regions);
+  Promise.all([readLocal('places'),readData('visitors.default')])
+    .then(([info, snapshot]) => {
+      initPlaces(info, snapshot.capitalZones, flagImage);
       footprintPlaces = info;
       updateGuestDetails();
       previous = '';
       localizeVisitorMap?.();
     });
-  const localPreview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  if (localPreview || location.protocol === 'https:') {
-    const trace = localPreview ? 'https://www.cloudflare.com/cdn-cgi/trace' : '/cdn-cgi/trace';
-    const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'};
-    async function locate() {
-      let city, zone;
-      try {
-        const res = await fetch('https://ipinfo.io/json?token=228a7bb192c4fc', {...options, signal:AbortSignal.timeout(3500)});
-        if (!res.ok) throw new Error();
-        const info = await res.json();
-        const {country,loc} = info;
-        if (typeof country !== 'string' || !/^[A-Z]{2}$/.test(country) || country === 'XX') throw new Error();
-        city = typeof info.city === 'string' ? info.city.trim() : '';
-        zone = typeof info.timezone === 'string' ? info.timezone : '';
-        region = country;
-        province = typeof info.region === 'string' ? info.region : '';
-        const coords = typeof loc === 'string' ? loc.split(',') : [];
-        if (coords.length === 2 && coords.every((s,i)=>s.trim() && Math.abs(Number(s)) <= (i ? 180 : 90))) {
-          visitorLocation = coords.map(Number);
-
-        }
-      } catch {
-        const res = await fetch(trace, options);
-        if (res.ok) region = (await res.text()).match(/^loc=([A-Z]{2})$/m)?.[1] || '';
-      }
-      visitorRegion = region;
-      syncTraditionalFlag();
-      setVisitor({city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation});
-      localizeVisitorMap?.();
-    }
-    locate().catch(() => { /* 无国家代码时保留全球统计 */ });
-  }
+  visitorPromise.then(({country = '', province:area = '', coords, city, zone}) => {
+    region = visitorRegion = country;
+    province = area;
+    visitorLocation = coords;
+    syncTraditionalFlag();
+    if (!document.getElementById('langWrap').classList.contains('open')) filterLanguages();
+    setVisitor({city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation});
+    localizeVisitorMap?.();
+  });
   const welcome = document.getElementById('guestWelcome');
   setTimeout(()=>welcome.closest('.hero-bottom-bar').classList.add('is-faded'),6000);
   const guestNumber = document.getElementById('guestNumber');
@@ -2216,17 +2209,25 @@ function boot() {
 // 两张公开表各自更新。失败时保留随站快照或上一次成功读取的记录。
 const achievementsSheet = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
 
-async function fetchSheet(id, headers, {sheet, range} = {}) {
+async function fetchSheet(id, headers, {sheet, range, query, signal} = {}) {
   const params = new URLSearchParams({tqx: 'out:json', headers: String(headers)});
   if (sheet) params.set('sheet', sheet);
   else params.set('gid', '0');
   if (range) params.set('range', range);
+  if (query) params.set('tq', query);
   const endpoint = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?${params}`;
   const response = await fetch(endpoint, {
-    signal: AbortSignal.timeout(10000), cache: 'no-store', referrerPolicy: 'no-referrer'
+    signal: signal || AbortSignal.timeout(10000), cache: 'no-store', referrerPolicy: 'no-referrer'
   });
   if (!response.ok) throw new Error('无法读取数据表：' + response.status);
   return response.text();
+}
+
+async function localizedSheet(sheet) {
+  const signal = AbortSignal.timeout(10000);
+  const header = await fetchSheet(achievementsSheet, 1, {sheet, query:'limit 0', signal});
+  const query = sheetSelection(header, sheet, lang);
+  return fetchSheet(achievementsSheet, 1, {sheet, query, signal});
 }
 
 const strip = document.querySelector('.impact-strip');
@@ -2286,12 +2287,12 @@ async function loadBiography() {
   const key = 'biography-v1-' + lang;
   let text;
   try {
-    const sheet = await fetchSheet(achievementsSheet, 1, {sheet:'Biography'});
+    const sheet = await localizedSheet('Biography');
     text = readBiography(sheet, lang);
     writeCache(key, text);
   } catch (error) {
     const cached = readCache(key);
-    text = typeof cached === 'string' && cached.trim() ? cached : STRINGS[lang === 'tw' ? 'zh' : lang].biography;
+    text = typeof cached === 'string' && cached.trim() ? cached : STRINGS[lang].biography;
     console.warn('未更新个人简介，使用本地记录。', error);
   }
   // 仅润色已审过的韩语原稿，表格有新版本时优先采用新稿。
@@ -2306,7 +2307,7 @@ async function loadBiography() {
 
 async function refreshWorks() {
   const sheet = 'Statistics';
-  const text = await fetchSheet(achievementsSheet, 1, {sheet});
+  const text = await localizedSheet(sheet);
   const rows = await readWorkRows(text, range => fetchSheet(achievementsSheet, 0, {sheet, range}));
   const updated = normalizeWorks(rows);
   if (lang === 'ja' || lang === 'ko') {
@@ -2326,7 +2327,7 @@ async function refreshWorks() {
         missing.map(work => work.id).join(', '));
     }
   }
-  writeCache('works-v9', { rows });
+  writeCache('works-v10-' + lang, { rows });
   return updated;
 }
 
@@ -2337,9 +2338,9 @@ async function loadWorks() {
     works = await refreshWorks();
   } catch {
     // 仅在线表不可用时才读取缓存，损坏的缓存退回随站快照。
-    const cached = readCache('works-v9');
-    try { works = normalizeWorks(cached?.rows ?? localRows); }
-    catch { works = normalizeWorks(localRows); }
+    const cached = readCache('works-v10-' + lang) || readCache('works-v9');
+    try { works = normalizeWorks(cached?.rows); }
+    catch { works = normalizeWorks(await readLocal('works')); }
     console.warn('未更新成果清单，使用本地记录。');
   }
   renderWorksSection();
@@ -2348,7 +2349,7 @@ async function loadWorks() {
 }
 
 async function refreshEssays() {
-  const text = await fetchSheet(achievementsSheet, 1, {sheet:'Essays'});
+  const text = await localizedSheet('Essays');
   const updated = readEssayRows(text, ESSAYS, lang);
   if (lang === 'ko') {
     for (const essay of updated) {

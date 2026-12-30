@@ -6,21 +6,14 @@
   <title>Dr. Hong Xu | Energy and Materials Strategist</title>
   <script>
     const homeLanguageRoutes = {en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
-    // 根路径按浏览器语言跳转，旧分享参数仍使用原有的简繁含义。
+    // 构建后的语言页以路径为准，保留旧分享参数的简繁含义。
     (() => {
       const url = new URL(location.href);
       const requested = (url.searchParams.get('lang') || '').toLowerCase();
       const legacy = {en:'en', fr:'fr', jp:'ja', ja:'ja', kr:'ko', ko:'ko', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
-      const preferred = (navigator.language || 'en').toLowerCase().split('-');
       const tags = {en:'en', fr:'fr', ja:'ja', ko:'ko', zh:'zh-Hans', tw:'zh-Hant'};
-      let locale = 'en';
-      if (['fr', 'ja', 'ko'].includes(preferred[0])) locale = preferred[0];
-      if (preferred[0] === 'zh') {
-        const [, variant] = preferred;
-        locale = ['hant','tw','hk','mo'].includes(variant) ? 'tw' : 'zh';
-      }
       const fixed = document.documentElement.dataset.page;
-      locale = Object.hasOwn(legacy, requested) ? legacy[requested] : fixed || locale;
+      const locale = Object.hasOwn(legacy, requested) ? legacy[requested] : fixed || 'en';
       url.pathname = homeLanguageRoutes[locale];
       url.searchParams.delete('lang');
       if (url.href !== location.href) {
@@ -49,11 +42,11 @@
     })();
   </script>
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./style.css?v=script1">
+  <link rel="stylesheet" href="./style.css?v=locale1">
   <link rel="stylesheet" href="./hero.css?v=ko1">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=hanja1">
-  <link rel="modulepreload" href="./js/main.js?v=script2">
+  <link rel="modulepreload" href="./js/main.js?v=locale1">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -64,7 +57,7 @@
     }
   </script>
   <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
-  <link rel="preload" as="fetch" href="./data/interface.json" crossorigin>
+  <link rel="preload" as="fetch" href="./data/content.json" crossorigin>
 
 </head>
 <body>
@@ -100,14 +93,14 @@
           <button type="button" class="lang-btn" id="hanjaBtn" aria-label="한자 혼용" aria-pressed="false" hidden>漢</button>
           <button type="button" class="lang-btn" id="chineseScriptBtn" hidden></button>
           <div class="lang-wrap" id="langWrap">
-            <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+            <button type="button" class="lang-btn" id="langBtn" aria-controls="langMenu" aria-expanded="false">
               <span class="flag-ico" id="langCurrentFlag"></span>
               <span id="langCurrentLabel">English</span>
               <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.5 4.5L6 8l3.5-3.5" />
               </svg>
             </button>
-            <div class="lang-menu" id="langMenu" role="listbox"></div>
+            <div class="lang-menu" id="langMenu"></div>
           </div>
         </div>
       </div>
@@ -661,6 +654,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=script2"></script>
+  <script type="module" src="./js/main.js?v=locale1"></script>
 </body>
 </html>

@@ -55,6 +55,20 @@ const fields = ['ID', 'Type', 'Year', 'Title_CN', 'Title_EN', 'Author_CN', 'Auth
   'Platform_CN', 'Platform_EN', 'Scale', 'Label', 'Region', 'Link'];
 const localizedRemarkColumn = /^Remarks_[A-Z]{2}$/;
 
+// 只读取表头来定位列，允许在表格中随时插列、调整顺序。
+export function sheetSelection(header, sheet, locale) {
+  const suffix = workRemarkColumn(locale).slice('Remarks_'.length);
+  const wanted = new Set({
+    Biography: ['ID', 'Biography_EN', 'Biography_' + suffix],
+    Essays: ['ID', 'Type', 'Date', 'Title_EN', 'Content_EN', 'Title_' + suffix, 'Content_' + suffix],
+    Statistics: [...fields, 'Remarks', 'Remarks_EN', 'Remarks_' + suffix,
+      ...(['JP','KR'].includes(suffix) ? ['Title_', 'Author_', 'Platform_'].map(key => key + suffix) : [])]
+  }[sheet]);
+  const ids = readTable(header).cols.filter(col => wanted.has(col.label.trim())).map(col => col.id);
+  if (!ids.length || ids.some(id => !/^[A-Z]+$/.test(id))) throw new Error('表头无法识别：' + sheet);
+  return 'select ' + ids.join(',');
+}
+
 const essaySlugs = {
   E001: 'leaving-the-lab',
   E002: 'light-and-photography',
@@ -72,7 +86,7 @@ const essayTypes = {
 export function readEssayRows(text, originals, locale) {
   const {cols, rows} = readTable(text);
   const columns = new Map(cols.map((col, index) => [col.label.trim(), index]));
-  const fields = ['ID', 'Type', 'Date', 'Title_CN', 'Title_EN', 'Title_FR', 'Content_CN', 'Content_EN', 'Content_FR'];
+  const fields = ['ID', 'Type', 'Date', 'Title_EN', 'Content_EN'];
   if (fields.some(field => !columns.has(field))) throw new Error('随笔表缺少列');
 
   const essays = new Map();
@@ -147,12 +161,15 @@ export async function readWorkRows(text, loadRange) {
     if (!records[i].ID || records[i].Year) continue;
     const first = i;
     while (records[i + 1]?.ID && !records[i + 1].Year) i++;
-    const lastColumn = cols[Math.max(...indices)].id;
-    const block = readTable(await loadRange('A' + (first + 2) + ':' + lastColumn + (i + 2)));
+    const [left, right] = [cols[names.indexOf('ID')].id, cols[names.indexOf('Year')].id]
+      .sort((a,b) => a.length - b.length || a.localeCompare(b));
+    const block = readTable(await loadRange(left + (first + 2) + ':' + right + (i + 2)));
+    const idIndex = left === cols[names.indexOf('ID')].id ? 0 : block.cols.length - 1;
+    const yearIndex = block.cols.length - 1 - idIndex;
     block.rows.forEach(({c}, offset) => {
       const record = records[first + offset];
-      if (record.ID !== c[names.indexOf('ID')]?.v) throw new Error('成果表行号已变化');
-      record.Year = c[names.indexOf('Year')]?.v;
+      if (record.ID !== c[idIndex]?.v) throw new Error('成果表行号已变化');
+      record.Year = c[yearIndex]?.v;
     });
   }
   return records.filter(row => Object.values(row).some(value => String(value).trim()));

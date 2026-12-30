@@ -166,7 +166,7 @@ function render(i, source) {
   row.querySelector('.flag-ico').innerHTML = i === 0 ? flag('EU') : source.code ? flag(source.code) : '';
   row.querySelector('h3 span:last-child').textContent = copy[lang][i];
   row.querySelectorAll('.ft-key').forEach((el,k)=>el.textContent=copy[lang][2+3*i+k]);
-  row.querySelector('.ft-city').textContent = (lang === 'ko' ? data.citiesKO[source.city] : lang === 'ja' ? data.citiesJA[source.city] : data.cities[source.city]?.[{zh:0,tw:1,fr:2}[lang]]) || source.city;
+  row.querySelector('.ft-city').textContent = data.cities[source.city] || source.city;
   row.querySelector('.ft-temp').textContent = '';
   tickPlaces(new Date());
   weather(place);
@@ -190,12 +190,11 @@ export function setLanguage(value) {
 
   if(data) { render(0,home); selectCountry(selected); }
 }
-export function initPlaces(info, zoneMap, flagImage, regions) {
+export function initPlaces(info, zoneMap, flagImage) {
   // 地理信息独立于访客计数，距离和天气使用同一份坐标。
-  for (const [code, {city, coords, zone, labels}] of Object.entries(regions)) {
+  for (const [code, {city, coords, zone}] of Object.entries(info.regions)) {
     capitals[code] = coords;
     info.capitals[code] = city;
-    info.cities[city] ??= labels;
     zoneMap[code] = zone;
   }
   data = info;

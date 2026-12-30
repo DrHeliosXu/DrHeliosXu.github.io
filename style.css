@@ -429,7 +429,16 @@ html:is(:lang(en),:lang(fr)) :is(.brand-zh,[data-i18n="hero_name_alt"],#about [d
   gap: 0.55rem;
 }
 
-.lang-opt:hover {
+.lang-opt[hidden], .lang-more[hidden] { display:none; }
+.lang-more {
+  width:100%;
+  padding:.5rem .65rem;
+  text-align:start;
+  border-top:1px solid var(--hairline-strong);
+  font-size:.8rem;
+  color:var(--prussian);
+}
+.lang-opt:hover, .lang-more:hover {
   background-color: var(--prussian-tint);
   color: var(--prussian);
 }
