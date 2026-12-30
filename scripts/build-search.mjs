@@ -2,19 +2,24 @@
 import fs from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import { menuLanguages, orderedLanguages } from '../js/language-order.mjs';
+import { biographyHtml } from '../js/biography.mjs';
 const site = 'https://dr.h-xu.com';
 const read = file => fs.readFileSync(file,'utf8');
 const data = name => JSON.parse(read('data/'+name+'.json'));
 const {STRINGS,LANG_META} = data('interface');
 const {ESSAYS} = data('essays');
 const {FIELD_STORIES,TEA} = data('research');
-const {CV_STAGES,ORG_LOGOS} = data('career');
+const {CV_STAGES} = data('career');
 const dictionary = data('tongwen');
 const works = data('works.default').filter(w=>w.Type==='Academic_Article').reverse();
 const template = read('index.html');
-const routes = {en:'/en/',zh:'/cn/',tw:'/zh/',fr:'/fr/'};
-const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr'};
+const routes = {en:'/en/',zh:'/cn/',tw:'/zh/',fr:'/fr/',ja:'/jp/',ko:'/kr/'};
+const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr',ja:'ja',ko:'ko'};
+const languages = orderedLanguages(LANG_META).filter(([key]) => Object.hasOwn(routes,key));
 const descriptions = {
+  ko:'취리히 연방공대에서 박사 학위를 받은 쉬홍의 연구와 발자취. 에너지 소재부터 수소 산업과 핵심 광물, 중국과 유럽의 에너지 정책까지.',
+  ja:'チューリヒ工科大学で博士号を取得した徐泓の研究と歩み。エネルギー材料から水素産業、重要鉱物、欧州と中国のエネルギー政策まで。',
   en:'Dr. Hong Xu, ETH Zurich PhD, connects energy materials research with hydrogen strategy, critical minerals and energy policy in China and Europe.',
   fr:'Docteur de l’ETH Zurich, Hong Xu relie la recherche sur les matériaux aux stratégies industrielles et aux politiques de l’énergie en Chine et en Europe.',
   zh:'徐泓博士，苏黎世联邦理工新能源博士，研究涵盖新能源材料、关键矿产、氢能产业战略、技术经济分析与中欧能源政策。',
@@ -63,6 +68,9 @@ fs.writeFileSync('_site/index.html', template);
 publishRedirect('/zh-hant/', routes.tw);
 
 // 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
+fs.copyFileSync('js/language-order.mjs','_site/js/language-order.mjs');
+fs.copyFileSync('js/biography.mjs','_site/js/biography.mjs');
+fs.copyFileSync('js/hanja.mjs','_site/js/hanja.mjs');
 for(const file of ['main','hero','weather','hero-engine']){
   const src='js/'+file+'.js';
   const js=read(src).replace(/(['"`])(?:\.\/)?(assets|images)\//g,'$1/$2/');
@@ -70,9 +78,9 @@ for(const file of ['main','hero','weather','hero-engine']){
 }
 for (const [lang,base] of Object.entries(routes)) {
   const traditional = s => s.replace(/[\u3400-\u9fff]/g,c=>dictionary[c]||c).replaceAll('之余','之餘');
-  const local = item => item[lang] ?? JSON.parse(traditional(JSON.stringify(item.zh)));
+  const local = item => item[lang] ?? (lang==='tw' ? JSON.parse(traditional(JSON.stringify(item.zh))) : item.en);
   const dict = local(STRINGS);
-  const links = slug=>Object.entries(routes).map(([k,r])=>'<a hreflang="'+tags[k]+'" href="'+r+slug+'">'+LANG_META[k].label+'</a>').join(' · ');
+  const links = (slug, options = languages)=>options.map(([k,meta])=>'<a hreflang="'+tags[k]+'" href="'+routes[k]+slug+'">'+esc(meta.label)+'</a>').join(' · ');
   const essays = [...ESSAYS].sort((a,b) => Number(b.year) - Number(a.year) || Number(b.month || 0) - Number(a.month || 0)).map(e=>{
     const title=local(e.title),slug='essays/'+e.id+'/';
     if(e.body){
@@ -82,7 +90,12 @@ for (const [lang,base] of Object.entries(routes)) {
 <style>html{color-scheme:light dark}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
 </head><body><nav><a href="${base}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>
 <main><article><h1>${esc(title)}</h1><p>Dr. Hong Xu · ${e.year}</p>${paragraphs}</article></main>
-<footer>${links(slug)}</footer></body></html>`;
+<footer>${links(slug)}</footer>${lang === 'ko' ? `<script type="module">
+  import { renderMixed } from '/js/hanja.mjs';
+  try {
+    if (localStorage.getItem('pb:hanja') === 'true') renderMixed(document.querySelector('article'), true);
+  } catch { /* 隐私模式下保留韩文原稿 */ }
+</script>` : ''}</body></html>`;
       publish(lang,slug,html,title,local(e.excerpt));
       if (lang === 'en') publishRedirect('/'+slug,base+slug);
       if (lang === 'tw') publishRedirect('/zh-hant/'+slug,base+slug);
@@ -93,24 +106,21 @@ for (const [lang,base] of Object.entries(routes)) {
     .replace('href="/" class="brand"', 'href="'+base+'" class="brand"')
     .replace(/<title>.*?<\/title>/,'').replace(/\.\/(assets|images|js|data|style\.css|hero\.css)/g,'/$1')
     .replace(/(<(\w+)[^<>]*data-i18n="([^"]+)"[^>]*>)[^<>]*(<\/\2>)/g,(_,start,tag,key,end)=>{
-      const text=esc(dict[key]).replace(/\[([^\]]+)\]\(([A-Z]+)\)/g,(_,label,id)=>{
-        const href=id==='TCRDL'?'https://www.tytlabs.co.jp/en/':ORG_LOGOS[id].url;
-        return '<a href="'+esc(href)+'">'+label+'</a>';
-      });
-      return start+text+end;
+      return start+esc(dict[key])+end;
     });
   const fill=(id,body)=>{
     const marker=new RegExp('(<div[^>]* id="'+id+'"[^>]*>)(</div>)');
     assert(marker.test(html),id);
     html=html.replace(marker,(_,a,b)=>a+body+b);
   };
-  fill('langMenu',links(''));
+  fill('langMenu',links('',menuLanguages(LANG_META,lang === 'tw' ? 'tw' : 'zh')));
+  fill('biography',biographyHtml(lang === 'tw' ? STRINGS.zh.biography : dict.biography, lang === 'tw' ? traditional : undefined));
   // 静态链接只供禁用脚本的访客使用，避免在线列表就绪前显示旧标题。
   fill('essayGrid','<noscript>'+essays+'</noscript>');
   fill('fieldStories',FIELD_STORIES.filter(s=>!s.hidden).map(s=>'<article><h3>'+esc(local(s.title))+'</h3>'+s.sides.map(x=>'<p>'+esc(local(x.body))+'</p>').join('')+'</article>').join(''));
   fill('atlasReading',CV_STAGES.flatMap(s=>[s.academia,s.industry]).map(c=>'<p>'+esc(local(c.org))+' · '+esc(local(c.role))+'</p>').join(''));
   fill('worksList','<noscript>'+works.map(w=>{
-    const title=esc(lang==='zh'?w.Title_CN:lang==='tw'?traditional(w.Title_CN):w.Title_EN);
+    const title=esc(lang==='zh'?w.Title_CN:lang==='tw'?traditional(w.Title_CN):lang==='ko'?(w.Title_KR || w.Title_EN):lang==='ja'?(w.Title_JP || w.Title_EN):w.Title_EN);
     return '<p>'+w.Year+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
   }).join('')+'</noscript>');
   const scene=local(data('hero').HERO).scenes[0];
@@ -127,7 +137,7 @@ for (const url of urls) {
   const html = read(join('_site',new URL(url).pathname,'index.html'));
   assert(html.includes('<link rel="canonical" href="'+url+'">'));
   const variants = [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)];
-  assert.equal(variants.length,5);
+  assert.equal(variants.length,Object.keys(routes).length+1);
   for(const [,target] of variants) assert(urls.includes(target),target);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   assert.equal(schema.url,url);

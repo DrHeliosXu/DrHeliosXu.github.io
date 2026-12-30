@@ -17,7 +17,7 @@ function pin(x,y,dx,dy,w,label,caption,fixed) {
     <text x="${tx}" y="${level+19}" text-anchor="${anchor}" class="cap">${caption}</text></g>`;
 }
 
-export function createHero(data) {
+export function createHero(data, readHeading = value => value) {
   const stage = byId('stage'), hero = byId('heroSection'), dock = byId('dock');
   const canvas = byId('view'), modal = byId('modal');
   let current = 0, visible = false, started = false, failed = false;
@@ -130,6 +130,8 @@ export function createHero(data) {
   const wetting=byId('wetting'), angle=byId('contactAngle');
   function angleLabel(){
     const [label,wet,neutral,dry]={
+      ko:['접촉각','친수성','중성','소수성'],
+      ja:['接触角','親水性','中性','撥水性'],
       zh:['接触角','亲水','中性','疏水'],
       tw:['接觸角','親水','中性','疏水'],
       en:['Contact angle','Hydrophilic','Neutral','Hydrophobic'],
@@ -271,11 +273,15 @@ export function createHero(data) {
   byId('starfield').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760">'+sky+'</svg>')+'")';
   return (locale,dict)=>{
     lang=locale;dictionary=dict;text=data[lang];
+    if (lang === 'ko') {
+      text = {...text, note:readHeading(text.note), scenes:text.scenes.map(scene=>scene.map(readHeading)),
+        labels:Object.fromEntries(Object.entries(text.labels).map(([key,label])=>[key,readHeading(label)]))};
+    }
     [...dock.children].forEach((el,i)=>{
       if(i===3){
         const label=text.scenes[i][0];
         const phrase=document.createElement('span');
-        phrase.textContent=lang === 'en' ? 'Energy transition' : lang === 'fr' ? 'Transition énergétique' : label.slice(3);
+        phrase.textContent=lang === 'en' ? 'Energy transition' : lang === 'fr' ? 'Transition énergétique' : lang === 'ja' ? '気候変動' : lang === 'ko' ? readHeading('기후 변화') : label.slice(3);
         const prefix=document.createElement('span');
         prefix.className='climate-prefix';
         phrase.className='climate-short';

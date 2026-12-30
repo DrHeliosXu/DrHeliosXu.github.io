@@ -72,7 +72,7 @@
 .hero-identity { grid-area:id; align-self:end; position:relative; z-index:1; }
 #stage .hero-title { font-size:2.8rem; align-items:baseline; }
 #stage .hero-title span+span { color:var(--hero-secondary); font-size:.62em; }
-#stage .hero-title:lang(zh) span+span { transform:translateY(.11em); }
+#stage .hero-title:is(:lang(zh),:lang(ja),:lang(ko)) span+span { transform:translateY(.11em); }
 #stage .hero-degree { margin-top:.5rem; font-size:.96rem; color:var(--hero-muted); }
 #stage .copy { grid-area:story; align-self:start; margin:clamp(28px,6vh,84px) 0 0; position:relative; z-index:1; pointer-events:none; }
 .scene-value { display:flex; align-items:baseline; gap:1.3rem; font-size:7.3rem; }
@@ -202,7 +202,7 @@
 #dock strong {max-width:100%;overflow-wrap:anywhere;}
 @media(max-width:440px){
   #dock button strong {font-size:11px;line-height:1.45;}
-  #dock button:nth-child(4) strong:lang(zh) {max-width:4em;}
+  #dock button:nth-child(4) strong:is(:lang(zh),:lang(ja),:lang(ko)) {max-width:4em;}
 }
 @media(max-width:350px) {
   #dock:lang(fr) button strong {font-size:10px;}
@@ -306,7 +306,7 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
   #dock .climate-prefix {display:none;}
   #dock .climate-short {display:inline;white-space:normal;}
   #dock strong {overflow-wrap:normal;}
-  #dock button:nth-child(4) strong:not(:lang(zh)) {max-width:calc(100% + 28px);}
+  #dock button:nth-child(4) strong:not(:is(:lang(zh),:lang(ja),:lang(ko))) {max-width:calc(100% + 28px);}
   #dock:lang(fr) button:nth-child(3) strong .scale-full {display:none;}
   #dock:lang(fr) button:nth-child(3) strong .scale-short {display:inline;}
   #dock button {flex-direction:column;gap:0;line-height:1.6;padding-top:12px;font-size:.8rem;align-items:start;}
@@ -389,7 +389,7 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
   width:.875rem;height:.875rem;font-size:.57rem;line-height:1;
   clip-path:inset(-3px);transition:transform .26s cubic-bezier(.22,1.35,.4,1),opacity .16s,clip-path .22s;
 }
-.nav-desktop a:lang(zh) .nav-sym {width:1rem;height:1rem;font-size:.625rem;}
+.nav-desktop a:is(:lang(zh),:lang(ja),:lang(ko)) .nav-sym {width:1rem;height:1rem;font-size:.625rem;}
 .site-header .nav-desktop a:is(:lang(en),:lang(fr)) {
   --element-size:1.5em;
   line-height:1;
@@ -420,7 +420,15 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
 
 .scene-heading {display:flex;align-items:baseline;gap:0 12px;flex-wrap:wrap;margin:1.1rem 0 .55rem;}
 #stage #sceneTitle {margin:0;}
-#stage:lang(zh) #measure {font-size:clamp(12px,.26em,25px);}
+/* 日语和韩语前四幕保持同一行，适配双栏布局中较窄的标题区。 */
+@media (min-width:821px) and (aspect-ratio > 4/5) {
+  #sceneTitle:is(:lang(ja),:lang(ko)) {font-size:min(2.55rem, 3.2vw);}
+}
+@media (min-width:821px) and (aspect-ratio > 4/5) and (max-width:1200px),
+       (min-width:821px) and (aspect-ratio > 4/5) and (max-height:760px) {
+  #sceneTitle:is(:lang(ja),:lang(ko)) {font-size:min(1.95rem, 3.2vw);}
+}
+#stage:is(:lang(zh),:lang(ja),:lang(ko)) #measure {font-size:clamp(12px,.26em,25px);}
 #topic {display:inline;font:600 .94rem/1.45 var(--font-sans);color:var(--hero-secondary);}
 #topic:not(:empty)::after {content:":\00a0";}
 #topic:lang(fr):not(:empty)::after {content:"\202f:\00a0";}
@@ -459,7 +467,9 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
   #stage .scene-heading {margin:3px 0;}
   #stage #sceneTitle {font-size:21px;}
 }
+#stage:lang(ko) .scene-summary {word-break:keep-all;}
 @media(max-width:380px){
+  #stage:lang(ko) #sceneTitle {font-size:min(6.6vw, 1.5rem);}
 }
 /* 文案中的手动换行在普通预览和发布页同样生效。 */
 body :is([data-i18n],#sceneTitle,#measure,#sceneText,#topic,#rulerHint,#dock strong,

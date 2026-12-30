@@ -82,11 +82,11 @@ const railCountries = new Set('DE AT BE CH CZ DK FR GB HR HU IT LI LU MC NL PL S
 
 // 距离上限（公里）、按直线距离折算的参考速度（公里/小时）。
 const travelModes = [
-  [2, 4.5, {zh:'走路',tw:'走路',en:'Walk',fr:'À pied'}],
-  [15, 15, {zh:'骑车',tw:'騎車',en:'Bike',fr:'Vélo'}],
-  [120, 50, {zh:'开车',tw:'開車',en:'Drive',fr:'Voiture'}],
-  [800, 100, {zh:'火车',tw:'火車',en:'Train',fr:'Train'}],
-  [Infinity, 800, {zh:'飞行',tw:'飛行',en:'Flight',fr:'Vol'}]
+  [2, 4.5, {ko:'도보',ja:'徒歩',zh:'走路',tw:'走路',en:'Walk',fr:'À pied'}],
+  [15, 15, {ko:'자전거',ja:'自転車',zh:'骑车',tw:'騎車',en:'Bike',fr:'Vélo'}],
+  [120, 50, {ko:'자동차',ja:'車',zh:'开车',tw:'開車',en:'Drive',fr:'Voiture'}],
+  [800, 100, {ko:'기차',ja:'鉄道',zh:'火车',tw:'火車',en:'Train',fr:'Train'}],
+  [Infinity, 800, {ko:'항공',ja:'飛行機',zh:'飞行',tw:'飛行',en:'Flight',fr:'Vol'}]
 ];
 
 export function travelLabel(meters, locale, lang, code) {

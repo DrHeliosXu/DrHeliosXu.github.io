@@ -1,25 +1,151 @@
 {
   "ESSAYS": [
     {
+      "id": "E006",
+      "year": "2021",
+      "month": "01",
+      "tag": {
+        "ko": "여정",
+        "ja": "歩み",
+        "zh": "经历",
+        "en": "Journey",
+        "fr": "Parcours"
+      },
+      "title": {
+        "ko": "산 너머 산, 인생이라는 부정방정식",
+        "ja": "山外に山あり、人生という不定式",
+        "zh": "山外有山，人生不定式",
+        "en": "Mountains Beyond Mountains: Life as an Open Equation",
+        "fr": "Au-delà des montagnes : la vie comme une équation ouverte"
+      },
+      "excerpt": {
+        "ko": "4년 전, 박사 학위를 받는 날을 상상할 때면 성취감이 폭발할 것만 같았다.",
+        "ja": "四年前、自分が博士号を手にする日を想像していた頃は、きっと達成感で胸がいっぱいになるだろうと思っていた。",
+        "zh": "四年前，想象着自己拿到博士学位的那一天，应该会成就感爆棚。",
+        "en": "Four years ago, when I imagined the day I would finally receive my PhD, I thought I would be overwhelmed with a sense of accomplishment.",
+        "fr": "Il y a quatre ans, en imaginant le jour où j'obtiendrais enfin mon doctorat, je pensais être submergé par un immense sentiment d'accomplissement."
+      },
+      "body": {
+        "ko": [
+          "4년 전, 박사 학위를 받는 날을 상상할 때면 성취감이 폭발할 것만 같았다.",
+          "4년이 지나 실제로 디펜스를 통과하고 지도교수님이 축하를 건네던 그 순간, 모든 것이 오히려 조금 비현실적으로 느껴졌다. 특별히 들뜨지도, 몹시 격앙되지도 않았고, 그저 이 4년간의 노력이 내 인생의 한 여정에 부끄럽지 않았다는 생각만 들었다.",
+          "박사 과정 동안 가장 눈에 띄는 변화를 꼽자면 아마 내가 더 강해졌고, 또 머리가 더 벗겨졌다는 점일 것이다. 박사 전에는 멋진 올백 머리를 할 수 있었는데, 박사 후에야 앞머리가 진정한 은인이라는 걸 알았다. 만약 박사 교육 과정에 《달관한 박사의 양생학 개론》 같은 과목이 있었다면 나는 무조건 수강 신청을 했을 것이다.",
+          "머리카락 얘기는 접어 두고, 박사 과정이 내게 준 가장 큰 수확은 낯선 세계를 여는 열쇠 하나였을 것이다. 매사 남이 내놓은 이차적인 견해와 결론에 의존하지 않고, 백지상태에서 시작해 천천히 나만의 인식을 세워 갈 수 있다는 자신감을 얻었다. 박사 막바지에 금융을 공부하기 시작했을 때 나는 이처럼 서로 다른 학문 간의 사고가 하나로 통하는 느낌을 무척 즐겼다.",
+          "학부 때는 근심 걱정 없이 보냈고, 석사 때는 자신감이 넘쳤다면, 박사 과정은 아마 겸손, 겸손, 또 겸손이었을 것이다. 4년 동안 연구에 두들겨 맞고 나니 내가 잘 모르는 사물에 대해 오히려 존중(Respect)하는 마음이 생겼고, 남들이 나와 다른 방식으로 세상을 이해하는 것도 훨씬 잘 받아들이게 되었다.",
+          "물론 후유증도 있다. 그리 이성적일 필요 없는 일들에도 지나치게 비판적(Critical)인 태도를 유지하다 보니 감정적인 동물로서 누리는 즐거움을 다소 잃게 된다. 앞으로 내가 철저한 너드(Nerd)가 되지 않기를 바랄 뿐이다.",
+          "2017년의 어느 맑은 날, 취리히 거리에서 우연히 《산외유산(山外有山)》이라는 중국 회화전을 마주쳤다. 훗날 그 네 글자는 내 박사 학위논문 속표지에 적힌 한 문장이 되었다.",
+          "Hinter jedem Berg steht noch ein Berg.",
+          "스위스처럼 겹겹이 산봉우리가 이어진 나라에서는 말 그대로 산 너머 산이 있고, ETH처럼 스위스 롤을 먹으며 자란 수재들이 모인 곳에서는 말 그대로 사람 위에 사람이 있으며, 연구라는 이 고독한 길 위에서는 모든 현상 너머에 또 다른 하늘이 있다.",
+          "애초에 박사 과정을 선택한 것은 그저 어떤 삶의 방식을 동경했기 때문이다. 몇 년 동안 마음 편히 내가 관심 있는 연구를 하며 인류의 지식 창고에 작은 땀방울 하나 보탤 수 있고, 취업·결혼·출산이라는 ‘정년 트랙(Tenure-track)’으로 곧장 옮겨 타지 않아도 되는 삶 말이다.",
+          "나는 교육이 가져다주는 자유란 단순히 한 사람에게 더 많은 선택지를 주는 것뿐만 아니라, 그 선택지들을 스스로 살필 수 있는 능력을 길러 주는 것이라고 늘 생각해 왔다. 그렇지 않으면 아무리 많은 기회가 주어져도 남이 정의한 성공을 쫓는 데 그칠 수 있기 때문이다.",
+          "열여섯 살에 대학에 들어온 이래 줄곧 더 나은 내가 되기 위해 애써 온 것 같다. 하지만 박사 과정을 마치고 나니, 끊임없이 자신을 뛰어넘는 것보다 진짜 자신의 모습을 알고 받아들이는 것이 어쩌면 더 어려울지도 모른다는 생각이 든다. 자신의 한계를 인정하고, 어떤 일은 잘하지 않아도 되며, 어떤 성취는 얻지 않아도 되고, 어떤 사람들의 기대는 채우지 않아도 된다는 것을 받아들이는 일 말이다.",
+          "정작 내가 어떤 삶을 살고 싶은지는 아직 명확히 정리하지 못했다. 세상은 이토록 넓고 인생은 이토록 짧으니, 나는 여전히 몇 가지 다른 가능성들을 경험해 보고 싶다.",
+          "4년의 청춘, 얇은 종이 한 장. 이 겹겹의 산봉우리를 시와 술의 세월과 바꾸어 보려 한다.",
+          "스물일곱, 남긴 후회는 없다.",
+          "다들 CNS나 탑 학회 논문을 펑펑 쓰시길 바란다는 인사는 더 하지 않겠다. 그저 모든 박사과정생 여러분이 자신만의 소중한 인연과 돌아갈 곳을 찾기를 바란다."
+        ],
+        "ja": [
+          "四年前、自分が博士号を手にする日を想像していた頃は、きっと達成感で胸がいっぱいになるだろうと思っていた。",
+          "四年後、本当に口頭試問を通過し、指導教授から祝福されたその瞬間、すべてはかえってどこか現実味を欠いて感じられた。特別な興奮も、激しい感情の揺れもなく、ただこの四年間の努力が、自分の人生の一つの旅路に十分報いてくれたのだと思った。",
+          "博士課程での最もわかりやすい変化を挙げるとすれば、おそらく「強くなったこと」と「薄くなったこと」だろう。博士課程の前はクールなオールバックにできたのに、修了後にようやく前髪のありがたみを知った。もし博士課程のカリキュラムに『仏系博士のための養生学入門』という科目があったなら、間違いなく履修していただろう。",
+          "髪のことはさておき、博士課程が私にくれた最大の収穫は、見知らぬ世界を開く一本の鍵だったのかもしれない。何事においても他人が出した二番煎じの意見や結論に頼るのではなく、ゼロから始めて少しずつ自分の認識を築いていく自信がついた。博士課程の終盤にファイナンスを学び始めたとき、異なる分野の思考が互いに通じ合うこの感覚を私は大いに楽しんだ。",
+          "学部時代は気楽に過ごし、修士時代は自信に満ちあふれていたが、博士課程はおそらく「謙虚、謙虚、さらに謙虚」の連続だった。四年間研究に打ちのめされたことで、自分が知らない事柄に対してかえって敬意を抱くようになり、他人が自分とは違うやり方で世界を理解していることもずっと受け入れられるようになった。",
+          "もちろん、後遺症もある。それほど理性的である必要のない事柄に対しても過度に批判的な態度をとってしまい、感情を持つ生き物としての楽しさをいくらか失ってしまうのだ。将来、自分が徹頭徹尾のナード（オタク）になってしまわないことを願うばかりだ。",
+          "2017年のある晴れた日、チューリッヒの街角で偶然『山外有山（山の上にさらに山あり）』という中国絵画展に出会った。その後、この四文字は私の博士論文の扉ページに記す言葉となった。",
+          "Hinter jedem Berg steht noch ein Berg.",
+          "スイスのように幾重にも山々が連なる国では、まさに「山外に山あり」だ。ETH（チューリッヒ工科大学）のような「スイスロールを食べて育つ」優秀な人材が集う場所では、まさに「人外に人あり」だ。そして研究というこの孤独な道の上では、あらゆる現象の背後にまた「天外に天あり」の広がりがある。",
+          "そもそも博士課程を選んだのは、ある生き方への憧れに過ぎなかった。数年間、安心して自分の興味ある研究に打ち込み、人類の知識の蓄積にほんの少しの汗を流し、仕事や結婚、子育てといった「テニュアトラック」にすぐさま移行せずに済む暮らしだ。",
+          "私はずっとこう思っている。教育がもたらす自由とは、人に多くの選択肢を与えることだけではなく、それらの選択肢を吟味する力を与えることでもあるのだ、と。そうでなければ、どれほど多くの機会に恵まれても、結局は他人が定義した成功を追いかけているだけになりかねない。",
+          "16歳で大学に入って以来、ずっと「より良い自分」になろうと努力してきたように思う。しかし博士課程を終えてからは、ありのままの自分を知り受け入れることの方が、絶えず自分を超えようとすることよりも少し難しいのではないかと感じ始めている。自分の限界を認め、得意でなくてよいことがあると受け入れ、得られなくてよい成果があり、満たさなくてよい期待があると受け入れること。",
+          "自分が一体どんな人生を送りたいのかについては、まだはっきりとはわからない。世界はこれほど広く、人生はこれほど短いのだから、やはりいくつかの異なる可能性を体験してみたい。",
+          "四年の青春、一枚の薄い紙。この連なる峰々を、詩と酒の歳月へと換えてゆこう。",
+          "二十七歳、やり残した後悔は何もない。",
+          "みんなにCNSやトップカンファレンスの論文が山ほど出ますように、といったお決まりの言葉はこれくらいにして、すべての博士課程の学生が、自分なりの心の拠り所と、帰るべき場所を見つけられることを願っている。"
+        ],
+        "zh": [
+          "四年前，想象着自己拿到博士学位的那一天，应该会成就感爆棚。",
+          "四年后，真的答辩通过，教授恭喜你的那一刻，一切反倒显得有些不真实。没有特别兴奋，也没有十分激动，只是觉得这四年的付出，对得起自己的一段人生旅程。",
+          "要说读博最直观的变化，大概就是我变强了，也变秃了。读博前可以梳个酷酷的背头，读博后才知道刘海是亲妈。如果博士培养方案里有一门《佛系博士养生学导论》，我一定选修。",
+          "抛开头发不谈，读博给我最大的收获，可能是打开陌生世界的一把钥匙。不必凡事依赖别人给出的二手观点和结论，而是有信心从零开始，慢慢建立自己的认识。读博尾声开始学习金融时，我就很享受这种不同学科之间的思维相互贯通的感觉。",
+          "本科读得无忧无虑，硕士读得自信心爆棚，博士大概就是谦卑、谦卑、再谦卑。被科研吊打了四年，对自己不了解的事物反而多了几分Respect，也更能接受别人以不同于自己的方式理解世界。",
+          "当然，后遗症也有。对很多不需要那么理性的事物保持过于Critical的态度，多少会失去一些人作为情绪动物的乐趣。希望自己以后不要成为一个彻头彻尾的Nerd。",
+          "2017年的某个晴天，在苏黎世街头偶遇一个中国画展，叫作《山外有山》。后来，这四个字成了我的博士论文扉页上的一句话。",
+          "Hinter jedem Berg steht noch ein Berg.",
+          "在瑞士这样一个层峦叠嶂的国家，可谓山外有山；在ETH这种吃瑞士卷长大的地方，可谓人外有人；在科研这条寂寞的道路上，每一个现象背后又可谓天外有天。",
+          "当初选择读博，无非是向往一种生活方式。可以安心做几年自己感兴趣的研究，为人类的知识库贡献那么一点点汗水，且不用马上Transfer到工作、结婚、生小孩的Tenure-track上。",
+          "我一直觉得，教育所带来的自由，不仅是让一个人有更多的选择，也是让一个人有能力审视这些选择。否则，即使拥有再多的机会，也可能只是在追逐别人定义的成功。",
+          "16岁上大学以来，似乎一直在努力成为一个更好的自己。但读完博士，也开始觉得，认识和接受真实的自己，或许比不断超越自己更难一些。承认自己的局限，接受有些事情不必擅长，有些成就不必获得，也有些人的期待不必满足。",
+          "至于自己究竟想过怎样的生活，其实还没有想清楚。世界这么大，人生何其短，我还是愿意去体验一些不同的可能性。",
+          "四年青春，一张薄纸。且将这把峰峦叠嶂，换了诗酒年华。",
+          "27岁，木有留下什么遗憾了。",
+          "祝福大家CNS和顶会文章发到手软的话就不多说了，愿各位博士生们都能找到自己的牵挂，和归途。"
+        ],
+        "en": [
+          "Four years ago, when I imagined the day I would finally receive my PhD, I thought I would be overwhelmed with a sense of accomplishment.",
+          "Four years later, when I actually passed my defense and my professor congratulated me, it all felt somewhat surreal instead. There was no extraordinary excitement, nor any intense surge of emotion; I simply felt that these four years of effort had done justice to a chapter of my life's journey.",
+          "If I had to name the most obvious changes from doing a PhD, I suppose it would be that I became stronger, and also balder. Before the PhD, I could slick my hair back in a cool style; afterward, I learned that bangs are a true lifesaver. If the doctoral curriculum offered a course called \"Introduction to Zen Health Preservation for PhD Students,\" I would definitely enroll.",
+          "Hair aside, perhaps the greatest gift the PhD gave me is a key to unfamiliar worlds. Instead of relying on secondhand opinions and conclusions from others for everything, I have the confidence to start from scratch and gradually build my own understanding. When I began studying finance toward the end of my PhD, I truly enjoyed the feeling of thinking across different disciplines and watching those perspectives connect.",
+          "My undergraduate years were carefree, and my master's years were brimming with confidence, while the PhD was mostly about humility, humility, and more humility. After four years of being humbled by research, I have actually developed greater respect for the things I do not understand, and I am much better at accepting that others may make sense of the world in ways different from my own.",
+          "Of course, there are side effects too. Maintaining an overly critical attitude toward things that do not really call for such rationality takes away some of the joy of being an emotional creature. I hope I do not turn into a complete nerd in the future.",
+          "On a sunny day in 2017, I stumbled upon a Chinese painting exhibition on the streets of Zurich titled \"Mountains Beyond Mountains.\" Later, those words became the epigraph on the title page of my doctoral dissertation.",
+          "Hinter jedem Berg steht noch ein Berg.",
+          "In a country of endless peaks like Switzerland, there truly is always another mountain beyond the one in front of you. At a place like ETH, where brilliance seems almost commonplace, there is always someone even more capable. And along the solitary path of scientific research, behind every phenomenon lies an even vaster sky.",
+          "When I first chose to pursue a PhD, it was really because I longed for a certain way of life. I wanted a few quiet years to work on research that genuinely interested me, to contribute a small drop of effort to humanity's store of knowledge, and to avoid jumping straight onto the conventional track of job, marriage, and children.",
+          "I have always believed that the freedom education brings lies not only in giving a person more choices, but also in giving them the ability to examine those choices. Otherwise, even with abundant opportunities, one might still end up chasing someone else's definition of success.",
+          "Ever since entering university at sixteen, I seemed to have been constantly striving to become a better version of myself. Yet after finishing my PhD, I have begun to feel that knowing and accepting who I truly am may be even harder than continually pushing past my limits. It means acknowledging my own boundaries, accepting that I do not have to excel at everything, that not every achievement needs to be won, and that not everyone's expectations need to be met.",
+          "As for what kind of life I truly want to live, I still haven't quite figured it out. The world is so vast and life is so brief; I would still like to experience a few different possibilities.",
+          "Four years of youth, condensed onto a single thin sheet of paper. Let us trade these towering peaks for years of poetry and wine.",
+          "At twenty-seven, I have no regrets left behind.",
+          "I won't go on wishing everyone endless publications in top journals and leading conferences; instead, I hope every PhD student finds what they truly care about, and a place to call home."
+        ],
+        "fr": [
+          "Il y a quatre ans, en imaginant le jour où j'obtiendrais enfin mon doctorat, je pensais être submergé par un immense sentiment d'accomplissement.",
+          "Quatre ans plus tard, lorsque j'ai réellement réussi ma soutenance et que mon professeur m'a félicité, tout m'a plutôt semblé un peu irréel. Il n'y avait ni excitation particulière ni vive émotion ; j'avais simplement le sentiment que ces quatre années d'efforts avaient été à la hauteur d'une étape de mon parcours de vie.",
+          "S'il fallait citer les changements les plus visibles apportés par le doctorat, je dirais que je suis devenu plus fort, mais aussi plus dégarni. Avant ma thèse, je pouvais me coiffer les cheveux en arrière avec style ; après, j'ai compris que la frange était une véritable bénédiction. Si le programme doctoral proposait un cours intitulé « Introduction à l'art de préserver sa santé pour doctorant zen », je m'y inscrirais sans hésiter.",
+          "Mis à part les cheveux, le plus grand acquis de mon doctorat est sans doute une clé ouvrant sur des mondes inconnus. Plutôt que de dépendre en toute chose d'opinions et de conclusions de seconde main, j'ai désormais la confiance nécessaire pour partir de zéro et construire peu à peu ma propre compréhension. Lorsque j'ai commencé à étudier la finance vers la fin de ma thèse, j'ai beaucoup apprécié cette sensation de voir les modes de pensée de différentes disciplines se répondre et s'éclairer mutuellement.",
+          "Mes années de licence ont été insouciantes, et celles de master débordantes de confiance, tandis que le doctorat a surtout été une école d'humilité, encore et toujours. Après avoir été rudement mis à l'épreuve par la recherche pendant quatre ans, j'éprouve finalement davantage de respect pour ce que je ne connais pas, et j'accepte plus facilement que d'autres comprennent le monde différemment de moi.",
+          "Bien sûr, il y a aussi des séquelles. Garder une attitude trop critique envers des choses qui n'exigent pas autant de rationalité fait perdre une part du plaisir d'être un être d'émotions. J'espère ne pas devenir un nerd accompli à l'avenir.",
+          "Par une journée ensoleillée de 2017, je suis tombé par hasard sur une exposition de peinture chinoise dans les rues de Zurich, intitulée « Des montagnes au-delà des montagnes ». Plus tard, ces mots sont devenus la phrase d'ouverture de la page de garde de ma thèse.",
+          "Hinter jedem Berg steht noch ein Berg.",
+          "Dans un pays aux sommets infinis comme la Suisse, il y a véritablement toujours une autre montagne derrière celle que l'on voit. Dans un lieu comme l'ETH, où l'excellence semble aller de soi, il y a toujours plus fort que soi. Et sur le chemin solitaire de la recherche scientifique, derrière chaque phénomène s'étend un horizon plus vaste encore.",
+          "Lorsque j'ai choisi de faire un doctorat, c'était avant tout par attrait pour un certain mode de vie. Je voulais pouvoir me consacrer sereinement pendant quelques années à des recherches qui m'intéressaient, apporter une modeste contribution au savoir humain, sans avoir à basculer immédiatement sur la voie toute tracée du travail, du mariage et des enfants.",
+          "J'ai toujours pensé que la liberté qu'apporte l'éducation ne consiste pas seulement à offrir davantage de choix, mais aussi à donner la capacité d'examiner ces choix avec recul. Sans cela, même avec une multitude d'opportunités, on risque de ne faire que courir après une réussite définie par d'autres.",
+          "Depuis mon entrée à l'université à seize ans, il me semble avoir sans cesse cherché à devenir une meilleure version de moi-même. Mais après le doctorat, j'en suis venu à penser que se connaître et s'accepter tel que l'on est peut être encore plus difficile que de se dépasser continuellement. Cela suppose de reconnaître ses limites, d'accepter qu'il n'est pas nécessaire d'exceller en tout, que tous les accomplissements n'ont pas besoin d'être obtenus, ni toutes les attentes satisfaites.",
+          "Quant au genre de vie que je souhaite réellement mener, je n'y vois pas encore tout à fait clair. Le monde est si vaste et la vie si courte ; j'ai encore envie d'explorer d'autres possibilités.",
+          "Quatre années de jeunesse pour une simple feuille de papier. Échangeons donc ces sommets escarpés contre des années de poésie et de vin.",
+          "À vingt-sept ans, je ne garde aucun regret.",
+          "Je ne m'attarderai pas à souhaiter à chacun des publications à n'en plus finir dans les meilleures revues et conférences ; je souhaite plutôt à tous les doctorants de trouver ce qui leur tient à cœur, ainsi que le chemin du retour."
+        ]
+      }
+    },
+    {
       "id": "infinite-games",
       "year": "2025",
       "month": "09",
       "tag": {
+        "ko": "철학",
+        "ja": "哲学",
         "zh": "思想随笔 · 哲学",
         "en": "Philosophy",
         "fr": "Philosophie"
       },
       "title": {
+        "ko": "유한 게임과 무한 게임: 에너지 전환의 진정한 척도",
+        "ja": "有限と無限のゲーム：エネルギー転換の真の尺度",
         "zh": "有限与无限的游戏：能源转型的真正尺度",
         "en": "Finite and Infinite Games in Energy Transition",
         "fr": "Jeux finis et infinis dans la transition énergétique"
       },
       "excerpt": {
+        "ko": "열여섯 살에 대학에 들어간 뒤부터 박사 졸업, 그리고 산업계 진출까지 나는 줄곧 목표가 비교적 명확한 체계 속에서 살아온 듯하다.",
+        "ja": "十六歳で大学に入ってから博士号を取得し、さらに産業界へ進むまで、私はずっと目標が比較的明確なシステムの中で生きてきたように思う。",
         "zh": "专利布局、市场份额与季度考核是有明确边界的有限游戏；而推动全球能源脱碳、维系欧亚之间的信任与科学合作，则是一场没有终点的无限游戏。",
         "en": "Patents and quarterly targets are finite games. Decarbonizing infrastructure and sustaining trust between Europe and Asia is an infinite game.",
         "fr": "Brevets et parts de marché sont des jeux finis. Décarboner l’économie et maintenir la confiance entre Europe et Asie est un jeu infini."
       },
       "body": {
+        "ko": ["열여섯 살에 대학에 들어간 뒤부터 박사 졸업, 그리고 산업계 진출까지 나는 줄곧 목표가 비교적 명확한 체계 속에서 살아온 듯하다. 시험에는 성적이 있고, 연구에는 논문이 있으며, 기업에는 프로젝트와 제품이 있다. 한 단계를 마칠 때마다 곧바로 다음 단계를 준비한다. 아주 오랫동안 나는 이렇게 눈에 보이는 성과들로 내 발전을 가늠하는 데 익숙해져 있었다.","제임스 카스(James Carse)의 《유한 게임과 무한 게임》을 읽으면서 나는 이러한 습관을 다시 생각해 보게 되었다. 카스가 말하는 유한과 무한은 단순히 시간의 길고 짧음이 아니라 게임에 참여하는 목적의 차이다. 유한 게임은 정해진 규칙 아래 누가 이길 것인가에 관심을 두지만, 무한 게임은 게임 그 자체가 어떻게 계속 이어질 것인가에 관심을 두며, 필요할 때는 규칙마저 새롭게 정의할 수 있다.","유엔 유럽경제위원회(UNECE)에서 전기 모빌리티 의제에 참여하는 과정에서 나는 이 점을 깊이 체감하였다.","예를 들어 한 충전 사업자가 고객 충성도를 유지하기 위해 독자적인 회원 체계와 결제 수단을 구축하는 것은 기업 입장에서 지극히 자연스러운 경영 선택이다. 하지만 모든 기업이 그렇게 한다면, 소비자는 국경선 하나를 넘을 때마다 새로운 앱을 다운로드하고 계정을 등록해야 하며 심지어 완전히 낯선 요금 체계와 마주해야 할 수도 있다.","기업 간의 경쟁에는 일정한 규칙이 필요하지만, 경쟁 그 자체가 새로운 문제를 낳기도 하므로 참여자들이 협력을 통해 규칙을 조정할 필요가 있다. 기업이 경쟁과 혁신의 동력을 유지하면서도 소비자에게 과도한 부담을 지우지 않도록 하는 것은 실로 꽤 복잡한 일이다.","비슷한 고민은 내가 수소에너지 산업을 연구할 때도 나타났다.","연료전지 연구를 막 시작했을 때 나는 수소연료전지와 리튬 배터리 간의 기술 노선 경쟁에 큰 관심을 가졌다. 두 기술의 효율, 출력 밀도, 내구성 및 비용은 계산을 통해 비교적 객관적인 결론을 얻을 수 있을 것처럼 보였다.","하지만 이후 더 많은 산업 및 정책 문제를 접하면서 그 계산들이 의존하던 전제 조건이 생각만큼 안정적이지 않다는 사실을 깨달았다. 인프라 구축은 기술의 경제성을 바꾸고, 시장 규모는 제조 비용에 영향을 미치며, 핵심 광물의 공급 상황 역시 기존의 기술적 우위를 뒤바꿀 수 있다. 심지어 소비자의 이용 습관마저 기술의 보급과 함께 변할 수 있다.","기술은 현실에 적응하는 동시에 끊임없이 현실을 바꾸고 있다.","이것이 바로 에너지 전환이 많은 전통적인 공학 문제와 다른 지점이다. 구체적인 공학 프로젝트에서는 제한된 시간과 자원 안에서 실행 가능한 해법을 찾아야 한다. 그러나 전체 에너지 시스템에 있어서는 영원히 성립하는 최적해란 존재하지 않는다. 단계마다 다른 문제가 있고, 서로 다른 이해관계와 기술적 선택이 존재한다.","내 경력을 되돌아보면 기능성 소재에서 에너지 소자로, 다시 에너지 시스템과 산업 정책으로 새로운 분야에 들어설 때마다 과거에는 미처 생각하지 못했던 문제들을 발견하곤 했다. 한때 의심 없이 믿었던 판단 중 일부도 지금 돌이켜 보면 특정 조건에서만 성립하는 것이었다.","이러한 경험은 전문 지식에 대한 내 이해를 적잖이 바꾸어 놓았다. 나는 여전히 한 가지 기술을 깊이 있게 습득하는 것이 중요하다고 믿지만, 그 기술이 놓인 환경과 그 환경이 겪을 수 있는 변화를 이해하는 것 역시 점점 더 중요하게 여기고 있다.","이제 어떤 에너지 기술이 미래를 대표하는가에 대한 논쟁을 보더라도 박사 시절처럼 서둘러 결론을 내리려 하지 않는다. 누가 이길 것인가보다 이 경쟁이 어떻게 전개되고 있으며 어떤 조건들이 조용히 변하고 있는지가 더 궁금해졌다."],
+        "ja": ["十六歳で大学に入ってから博士号を取得し、さらに産業界へ進むまで、私はずっと目標が比較的明確なシステムの中で生きてきたように思う。試験には成績があり、研究には論文があり、企業にはプロジェクトと製品がある。ひとつの段階を終えるたびに、すぐ次の段階への準備を始める。長い間、私はこうした目に見える成果によって自分の進歩を測ることに慣れていた。","ジェームズ・カースの『有限と無限のゲーム』を読んだとき、私はこの習慣を見つめ直すようになった。カースの言う「有限」と「無限」とは、単なる時間の長短ではなく、ゲームに参加する目的の違いを指している。有限のゲームは定められたルールの下で誰が勝つかを気にし、無限のゲームはゲームそのものをどう続けていくかを気にする。必要とあれば、ルールそのものを再定義することさえ厭わない。","国連欧州経済委員会（UNECE）で電動モビリティの議論に参加する中で、私はこのことを強く実感した。","たとえば、ある充電事業者が顧客の定着を図るために独自の会員システムや決済チャネルを構築することは、企業としてごく自然なビジネス上の選択である。しかし、すべての企業が同じことをすれば、消費者は国境をひとつ越えるたびに新しいアプリをダウンロードし、アカウントを登録し、場合によってはまったく見知らぬ課金方式に向き合わなければならなくなる。","企業間の競争には一定のルールが必要だが、競争そのものが新たな問題を生み出すこともあり、参加者が協力してルールを調整することが求められる。企業に競争とイノベーションの意欲を保たせながら、同時に消費者に過度な負担を強いないようにすることは、実のところかなり複雑な問題である。","同様の思考は、水素産業に関する私の研究の中でも浮かび上がってきた。","燃料電池の研究を始めたばかりの頃、私は水素燃料電池とリチウム電池の技術路線の争いに強い関心を持っていた。二つの技術の効率、出力密度、耐久性、コストは、計算によって比較的客観的な結論を導き出せるように思えた。","しかしその後、より多くの産業や政策の問題に触れるにつれて、そうした計算が前提としている条件が想像以上に不安定であることに気づいた。インフラの整備は技術の経済性を変え、市場規模は製造コストに影響し、重要鉱物の供給状況も既存の技術的優位性を覆しうる。さらには消費者の利用習慣でさえ、技術の普及とともに変化していく可能性がある。","技術は現実に適応すると同時に、絶えず現実をも変えているのである。","この点こそ、エネルギー転換が多くの伝統的な工学上の問題と異なる部分だ。特定の工学プロジェクトにおいては、限られた時間と資源の中で実行可能な解を見いだす必要がある。しかしエネルギーシステム全体について言えば、永遠に成り立つ最適解など存在しない。段階ごとに異なる課題があり、それぞれ異なる利害関係や技術選択が生じる。","自分自身のキャリアを振り返ってみても、機能性材料からエネルギーデバイスへ、そしてエネルギーシステムと産業政策へと新しい分野に足を踏み入れるたびに、過去には考えたこともなかった問題に出会ってきた。かつて疑いもなく信じていた判断のいくつかも、今になって見れば特定の条件下でのみ成り立つものだったとわかる。","こうした経験は、専門知識に対する私の理解を少なからず変えた。ひとつの技術を深く習得することの重要性は今も変わらないが、その技術が置かれている環境や、その環境が今後どう変化しうるかを理解することの大切さを、ますます重視するようになっている。","今となっては、どのエネルギー技術が未来を代表するかという議論を目にしても、博士課程の頃ほど急いで結論を出そうとは思わなくなった。誰が勝つかということ以上に、この競争がどのように展開しているのか、そしてどの前提条件が静かに変わりつつあるのかを知りたいと思う。"],
         "zh": [
           "假如有一天，我开着一辆在德国租的电动车去法国，到了充电站，插上枪，刷卡，充完电就走。回来以后，有人问我这趟旅行怎么样，我大概会讲讲沿途的风景，压根想不起来在哪里充过电。",
           "我在联合国欧洲经济委员会参与的工作，有一部分恰恰是希望人们忘掉这件事。",
@@ -58,21 +184,30 @@
       "year": "2024",
       "month": "06",
       "tag": {
+        "ko": "전략",
+        "ja": "戦略",
         "zh": "博弈札记 · 战略",
         "en": "NOTES · STRATEGY",
         "fr": "NOTES · STRATÉGIE"
       },
       "title": {
+        "koSheetOriginal": "샹치(중국 장기), 강을 건너는 다리 놓기와 전략적 균형",
+        "ko": "중국 장기와 다리 놓기, 전략적 선택",
+        "ja": "中国将棋（シャンチー）、河を渡る橋渡しと戦略的トレードオフ",
         "zh": "象棋、过河架桥与战略权衡",
         "en": "Xiangqi, Tempo, and Strategic Trade-Offs",
         "fr": "Xiangqi, tempo et arbitrages stratégiques"
       },
       "excerpt": {
+        "ko": "중국 장기(샹치)에서 ‘졸(兵)’은 강을 건너면 움직임이 하나 더 늘어난다.",
+        "ja": "中国象棋（シャンチー）では、兵（ポーン）が河を越えると動き方が一つ増える。",
         "zh": "不同于单纯的子力堆砌，中国象棋更奖励先手、通畅的线路，以及为了过河架桥而主动取舍的决断。前沿技术转化为商业与政策路径遵循同样的逻辑。",
         "en": "Xiangqi rewards tempo, open files, and disciplined sacrifice to bridge the river—the same grammar behind translating deep tech into strategy.",
         "fr": "Le Xiangqi récompense le tempo et les sacrifices mesurés pour traverser la rivière — la même grammaire que la stratégie industrielle."
       },
       "body": {
+        "ko": ["중국 장기(샹치)에서 ‘졸(兵)’은 강을 건너면 움직임이 하나 더 늘어난다. 원래는 앞으로만 갈 수 있었지만, 이제는 좌우로도 이동할 수 있다. 물론 뒤로는 결코 물러설 수 없다.","어린 시절 장기를 둘 때는 졸이 판 위에서 가장 보잘것없는 말이라고 여겼다. 그러다 적당한 위치에 자리 잡은 ‘과하병(강을 건넌 졸)’은 상대의 말을 하나도 잡지 않고도 상대의 차와 마를 견제하며 아군에게 새로운 공격 기회를 열어 줄 수 있다는 사실을 천천히 깨달았다.","작년 옥스퍼드 에너지 연구소에서 중국과 유럽의 수소에너지 산업을 연구할 때 나는 고전적인 난제와 자주 마주쳤다. 수소 모빌리티를 발전시키려면 차량이 먼저인가, 아니면 수소충전소가 먼저인가 하는 문제였다.","충전소를 지어 놓았는데 차가 없으면 투자금을 회수하기 어렵고, 차를 사 왔는데 충전소가 없으면 정상적인 운행이 불가능하다. 차량 운영사와 충전소 운영사 모두 상대가 먼저 약속을 이행하기를 기다린다. 각자의 입장에서는 그러한 선택이 충분히 이해되지만, 결과적으로는 아무도 행동에 나서지 않게 될 수도 있다.","흥미로운 점은 전국적인 수소 충전 네트워크를 구축하겠다는 구상을 잠시 내려놓고, 시선을 하나의 항구와 몇 개의 고정 물류 노선, 그리고 하나의 차량 플릿(fleet)으로 좁히면 전혀 다른 논의가 가능해진다는 것이다. 차량 플릿은 비교적 안정적인 수소 수요를 제공할 수 있고, 충전소는 이를 바탕으로 설비 용량과 가격을 계획할 수 있다. 양측 모두 여전히 위험을 감수해야 하지만 적어도 추가 협력을 위한 조건은 갖추어지는 셈이다.","이것이 기술적으로 가장 최적화된 방안이나 규모 면에서 가장 경제적인 해법은 아닐지라도, 현존하는 조건 아래서 실제로 통할 수 있는 한 걸음일 수는 있다.","과거 공학 연구를 할 때 나는 주어진 조건 하에서 최적해를 찾는 데 익숙했다. 산업 전략을 접한 뒤로는 때때로 문제를 푸는 것보다 문제 자체의 제약 조건을 바꾸는 것이 더 어렵다는 사실을 알게 되었다.","이는 전략에서의 선택과 집중을 새롭게 이해하는 계기가 되기도 했다. 먼저 행동에 나서면 선점 효과를 얻을 수도 있지만, 그만큼 자원을 투입하고 위험을 감수하며 다른 선택지를 포기해야 함을 의미한다. 마치 강을 건넌 졸이 새로운 활동 공간을 얻는 대신 다시는 원래 위치로 돌아갈 수 없는 것과 같다.","게다가 수많은 독립적인 참여자로 구성된 산업에서는 전략을 세울 때 또 한 가지를 고려해야 한다. 바로 나의 행동이 다른 이들의 선택을 어떻게 바꿀 것인가 하는 점이다. 기업 간의 관계는 장기와 달라서, 많은 경우 서로가 경쟁자이면서도 동시에 상대방의 발전에 필요한 조건이 되기 때문이다.","장기판의 졸이 강을 건너는 데는 다리가 필요 없지만, 산업 발전에는 누군가 다리를 놓아야 하는 경우가 많다. 그 다리를 정부, 기업, 시장 중 누가 놓아야 하는지, 얼마나 투자해야 하며 누가 위험을 부담해야 하는지에 대해서는 보편적으로 적용되는 정답이 없다.","이제 다시 한 판의 장기를 바라볼 때 내가 흥미를 느끼는 것은 특정 수 하나를 잘 두었느냐가 아니라, 그 수를 두고 난 뒤 판 위에 이전에는 존재하지 않았던 어떤 가능성들이 생겨났는가 하는 점이다."],
+        "ja": ["中国象棋（シャンチー）では、兵（ポーン）が河を越えると動き方が一つ増える。もともとは前にしか進めなかったのが、左右にも動けるようになるのだ。もちろん、後ろに下がることは決してできない。","子どもの頃に象棋を指していた頃は、兵は盤上で最も目立たない駒だといつも思っていた。それが後に、絶妙な位置に配置された「過河の兵」は、相手の駒を一つも取らなくとも、相手の車や馬の動きを牽制し、自陣に新たな攻撃のチャンスを生み出しうるのだと次第に気づくようになった。","昨年、オックスフォード・エネルギー研究所で中欧の水素産業を研究していたとき、私はある古典的な難題にたびたび直面した。水素モビリティを発展させるには、車両が先か、それとも水素ステーションが先か、という問題である。","ステーションを建てても車両がなければ投資を回収するのは難しく、車両を買ってもステーションがなければまともに運行できない。フリート事業者も水素ステーション事業者も、相手が先にコミットするのを待っている。それぞれの立場からすれば至極もっともな選択だが、その結果として誰も動かないという事態に陥りかねない。","興味深いことに、全国規模の水素供給網を築くという構想をいったん脇に置き、一つの港湾、いくつかの固定された物流ルート、そして一つの車両フリートへと視野を絞ってみると、議論のあり方が変わってくる。フリート側が比較的安定した水素需要を提供できれば、ステーション側はそれに基づいて供給能力や価格を計画できる。双方とも依然としてリスクを負う必要はあるものの、少なくともさらなる協力に向けた条件は整う。","これは技術的に最適でも、規模の面で最も経済的な解決策でもないかもしれない。しかし、現在の条件下で現実に踏み出せる一歩にはなり得る。","かつて工学研究をしていた頃、私は与えられた条件の下で最適解を探すことに慣れていた。産業戦略に触れてからは、ときに最も難しいのは解を求めることではなく、問題そのものの制約条件を変えることなのだと気づいた。","このことは、戦略におけるトレードオフの理解をも新たにしてくれた。先陣を切って行動すれば先行者利益を得られるかもしれないが、同時に資源を投じ、リスクを負い、さらには他の選択肢を放棄することも意味する。それはまさに河を越えた兵が、新たな活動空間を得る代わりに二度と元の位置には戻れないのと同じである。","そして、多くの独立したプレイヤーから成る産業においては、戦略はもう一つのことを考慮しなければならない。すなわち、自らの行動が他者の選択をどう変えるかという点だ。結局のところ、企業同士の関係は象棋のようなものではなく、多くの場合、互いが競争相手であると同時に、互いの発展に不可欠な条件でもあるのだ。","象棋の兵が河を越えるのに橋は必要ないが、産業の発展にはしばしば誰かが橋を架ける必要がある。その橋を政府、企業、市場の誰が架けるべきか、どれほど投資すべきか、そして誰がリスクを負うべきかについて、普遍的に当てはまる答えは存在しない。","今あらためて一局の棋譜を眺めるとき、私が興味を惹かれるのは、ある一手が上手いかどうかだけではなく、その一手を指した後に、盤上にそれまで存在しなかったどのような可能性が生まれたのかということなのだ。"],
         "zh": [
           "中国象棋里，有一个动作我觉得很有意思：兵过了河，忽然可以横着走了。",
           "过河以前，面前要是堵着一枚己方的棋子，这个兵就只好等着。过了河，哪怕前面还是走不通，往旁边挪一步，可能就护住了一匹马，或者给身后的车让出一条直线。",
@@ -108,29 +243,36 @@
     },
     {
       "id": "lithium-hydrogen",
-      "year": "2022",
+      "year": "2023",
       "month": "08",
-      "tag": {"zh":"汇银资本 · 投资","en":"Huiyin Capital · Investment","fr":"Huiyin Capital · Investissement"},
-      "title": {"zh":"新能源太极图：锂电 vs 氢能，谁可摘得碳中和王冠？","en":"Lithium batteries vs. hydrogen: which will lead the race to carbon neutrality?","fr":"Batteries au lithium ou hydrogène : quelle voie vers la neutralité carbone ?"},
+      "tag": {"ko": "투자","ja": "投資","zh":"汇银资本 · 投资","en":"Huiyin Capital · Investment","fr":"Huiyin Capital · Investissement"},
+      "title": {"ko": "신에너지 태극도: 리튬 배터리 vs 수소에너지, 탄소중립의 왕관은 누구에게?【후이인 캐피탈 전재】","ja": "新エネルギー太極図：リチウム電池 vs 水素エネルギー、カーボンニュートラルの王冠を勝ち取るのは誰か？【匯銀資本転載】","zh":"新能源太极图：锂电 vs 氢能，谁可摘得碳中和王冠？","en":"Lithium batteries vs. hydrogen: which will lead the race to carbon neutrality?","fr":"Batteries au lithium ou hydrogène : quelle voie vers la neutralité carbone ?"},
       "url": "https://mp.weixin.qq.com/s/d3ittBYgANRRPPvhV20aCw"
     },
     {
       "id": "leaving-the-lab",
       "month": "12",
-      "excerpt": {"zh":"要是想知道电堆里有没有积水，总不能把一辆重卡开进同步辐射光源。把手里最好用的仪器拿走，再试一次。","en":"You can hardly drive a truck into a synchrotron to check for water in its stack. Take away your best instrument and try again.","fr":"Difficile de faire entrer un camion dans un synchrotron. Et si je me passais de mon meilleur instrument ?"},
+      "excerpt": {"ko": "연구실을 떠난 지도 벌써 2년이 다 되어 간다.","ja": "研究室を離れてもうすぐ二年になる。","zh":"要是想知道电堆里有没有积水，总不能把一辆重卡开进同步辐射光源。把手里最好用的仪器拿走，再试一次。","en":"You can hardly drive a truck into a synchrotron to check for water in its stack. Take away your best instrument and try again.","fr":"Difficile de faire entrer un camion dans un synchrotron. Et si je me passais de mon meilleur instrument ?"},
       "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M37 15h26m-21 0v27L16 81q-3 6 5 6h58q8 0 5-6L58 42V15M31 59h38M42 25h8m-8 7h5\"/><path d=\"M25 78l7-10 8 10 10-13 9 13 8-10 8 10\" opacity=\".45\"/><path class=\"beam\" d=\"M8 54h84\" stroke=\"var(--brand-orange)\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"54\" r=\"3\" fill=\"currentColor\"/></svg>",
       "year": "2022",
       "tag": {
+        "ko": "여정",
+        "ja": "歩み",
         "zh": "思想随笔 · 经历",
         "en": "Journey",
         "fr": "Parcours"
       },
       "title": {
+        "koSheetOriginal": "박사 졸업 후, 내가 연구실을 떠난 이유",
+        "ko": "박사 학위를 받고, 나는 왜 연구실을 떠났나",
+        "ja": "博士号取得後、なぜ私は研究室を離れたのか",
         "zh": "博士毕业之后，我为什么离开实验室",
         "en": "Why I left the lab after my PhD",
         "fr": "Pourquoi j’ai quitté le laboratoire après ma thèse"
       },
       "body": {
+        "ko": ["연구실을 떠난 지도 벌써 2년이 다 되어 간다.","가끔 뮌헨의 겨울밤이면 스위스 방사광 가속기에서 밤을 새우며 실험하던 날들이 떠오른다. 십수 테라바이트의 원시 데이터를 재구성하면, 몇 마이크로미터 너비의 액체 물이 탄소 섬유 기공 속에서 생성되고, 뭉치고, 이동하는 모습이 눈앞에 펼쳐진다. 그동안 이론 속에만 존재하던 물리 현상을 직접 눈으로 볼 수 있다는 것이 과학 연구에서 가장 흥미로운 부분이다.","사실 나는 연구하는 것을 꽤 좋아하는 편이어서, 박사 졸업 후 산업계로 가기로 결정했을 때 주변의 몇몇 친구들도 적잖이 놀랐다.","어느 해 가을, 벨뷰(Bellevue)의 쿱(Coop) 마트에서 종이봉투를 들고 나와 취리히의 다리 위를 걷던 기억이 난다. 호숫가에 흩날리는 낙엽을 보며 문득 이런 생각이 들었다. 이 세상에 우리가 내려놓지 못할 것이 도대체 무엇이며, 모든 청춘과 가을을 놓쳐 가면서까지 걸어야 할 만큼 험난한 길이 과연 있을까.","박사 과정 동안, 특히 코로나19 이후에는 삶이 아주 단순해졌다. 매일 생각하는 것이라곤 실험, 데이터, 그리고 논문뿐이었다. 포닥(박사후연구원)을 계속했다면 아마 몇 년은 더 이런 생활을 이어갔을 것이다. 그게 나쁘다는 것은 아니지만, 그저 다른 삶의 방식에도 조금 호기심이 생겼을 뿐이다.","연료전지 연구를 할 때부터 나는 내가 연구하는 미시적인 물질 전달 현상이 하나의 완전한 에너지 시스템 속에서 과연 어떤 역할을 하는지 늘 알고 싶었다. 탄소 섬유 기공 속의 물방울 하나에서부터 도로 위를 달리는 수소 트럭까지, 그 사이에는 아직 내가 파헤쳐 보고 싶은 것들이 너무나 많았다.","게다가 스물일곱에 박사 학위를 받았는데, 지난 4년간 꽤 잘해 왔다는 이유만으로 앞으로 10년 동안 무엇을 할지 결정해 버리고 싶지는 않았다.","산업계에서 일한 지 1년 반이 지나니 신선함도 있었지만 적지 않은 허탈감도 느꼈다. 연구실을 떠난 뒤에도 나는 여전히 연구를 하고 논문을 쓰며 산업 특허도 작성하기 시작했다. 박사 과정 동안 쌓은 지식은 사장되지 않고 오히려 실제 엔지니어링 현장에서 새로운 응용 무대를 찾았다. 다만 부딪히는 문제가 많아질수록 내 지식의 경계도 더욱 뚜렷하게 깨닫게 된다. 어떤 때는 내가 아주 많은 것을 아는 것 같다가도, 어떤 때는 아는 것이 거의 없다는 생각이 든다.","올해 유럽의 에너지 위기를 겪으면서 예전에는 그다지 관심이 없었던 에너지 경제, 산업 정책, 국제 정치 같은 문제에도 눈을 돌리게 되었다. 똑같은 에너지를 연구하더라도 시선만 조금 바꾸면 이토록 다른 세상이 보인다는 사실이 놀라웠다.","가끔 예전 동기들이 잇달아 새 논문을 발표하는 모습을 보면 연구하던 시절이 그리워지기도 하고, 나중에는 다시 학계로 돌아가 지금과는 다른 주제를 연구해 볼 수도 있지 않을까 하는 생각도 든다.","앞으로 기술 분야에서 계속 깊이 파고들지, 아니면 다른 일에 도전해 볼지는 아직 명확히 정하지 못했다.","그저 나에게 아직 배우고 싶은 것이 많고, 가 보고 싶은 곳도 아직 많이 남아 있다고 느낄 뿐이다."],
+        "ja": ["研究室を離れてもうすぐ二年になる。","時折、ミュンヘンの冬の夜に、スイス放射光施設（SLS）で徹夜して実験を行っていた日々を思い出す。十数テラバイトの生データを再構成すると、数マイクロメートル幅の液体の水が炭素繊維の細孔の中で生成し、凝集し、移動していく様子が見えてくる。かつては理論の中にしか存在しなかった物理現象を自分の目で直接見られることこそ、科学研究の最も面白いところだ。","実のところ、私は研究をするのがとても好きだ。だからこそ、博士課程を修了した際に産業界へ進むと決めたことは、周りの友人たちを少なからず驚かせた。","ある年の秋、ベルビューのCoopを出て紙袋を提げながらチューリッヒの橋を歩いていたとき、湖畔に舞い落ちる無数の枯れ葉を見て、思わずこう考えたのを覚えている。この世界に、どうしても手放せないものなどあるのだろうか。すべての青春と秋を見過ごしてまで歩まなければならないほど険しい道が、果たしてあるのだろうか、と。","博士課程の間、とりわけコロナ禍以降は、生活がとてもシンプルになった。毎日考えるのは実験、データ、論文のことばかり。このままポスドクを続ければ、おそらくあと数年はそんな生活を送ることになるだろう。それ自体は悪いことではない。ただ、別の生き方にも少し好奇心があったのだ。","燃料電池の研究をしていた頃、私はずっと知りたいと思っていた。自分が研究しているミクロな物質移動現象が、一つの完全なエネルギーシステムの中で一体どのような役割を果たしているのか。炭素繊維の細孔にある一滴の水から、道路を走る水素トラックまで、その間にはまだ解明したいことが山ほどあった。","それに、二十七歳で博士号を取得したばかりで、過去四年間がまずまずうまくいったというだけで、今後十年間の生き方を決めてしまう気にはあまりなれなかった。","産業界で一年半働いてみて、新鮮さもあれば、少なからぬ失望もあった。研究室を離れた後も、私は依然として研究を続け、論文を書き、さらには産業特許の執筆も始めた。博士課程で培った知識はお蔵入りになったわけではなく、むしろ実際のエンジニアリングの中で新たな応用分野を見いだしている。ただ、向き合う問題が増えるにつれ、自分の知識の境界をますます意識するようにもなった。多くを知っていると感じることもあれば、ほとんど何も知らないと感じることもある。","今年の欧州エネルギー危機をきっかけに、これまであまり関心のなかった問題——たとえばエネルギー経済、産業政策、国際政治などにも目を向けるようになった。同じエネルギーを研究していても、視点を変えるだけで、これほどまでに違う世界が見えるのかと驚かされる。","時折、かつての同級生たちが次々と新しい論文を発表しているのを見ると、研究の日々が懐かしくなることもある。将来またアカデミアに戻り、今とは異なるテーマを研究する可能性はないだろうか、と考えることさえある。","今後、技術分野をさらに深掘りしていくのか、それとも別の仕事に挑戦してみるのかは、今のところまだはっきりとは決めていない。","ただ、自分にはまだ学びたいことがたくさんあり、行ってみたい場所もまだたくさんある、と感じている。"],
         "zh": [
           "如果把一张燃料电池的断层图放在我面前，我大概还是会先找水。",
           "在瑞士光源做实验时，我和同事把一小片碳纸放大，逐帧看水从哪里冒出来，沿着哪条孔道走，又在哪里停下。把温度从 40 °C 调到 80 °C，再看一次。同一片碳纸，足够让人看上好几年。",
@@ -169,20 +311,26 @@
     {
       "id": "light-and-photography",
       "month": "02",
-      "excerpt": {"zh":"做断层成像时，我总希望保留尽可能多的信息。轮到自己拍照，最费时间的却常常是决定哪些东西不要。","en":"In tomography I wanted to keep as much information as possible. With a camera I spend ages deciding what to leave out.","fr":"En tomographie, je voulais conserver le plus d’informations possible. Avec mon appareil, je passe un temps fou à décider quoi éliminer."},
+      "excerpt": {"ko": "나는 스위스에서 아주 커다란 ‘카메라’를 써 본 적이 있다.","ja": "私はスイスで、とても大きな「カメラ」を使ったことがある。","zh":"做断层成像时，我总希望保留尽可能多的信息。轮到自己拍照，最费时间的却常常是决定哪些东西不要。","en":"In tomography I wanted to keep as much information as possible. With a camera I spend ages deciding what to leave out.","fr":"En tomographie, je voulais conserver le plus d’informations possible. Avec mon appareil, je passe un temps fou à décider quoi éliminer."},
       "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"50\" r=\"41\"/><circle cx=\"50\" cy=\"50\" r=\"36\"/><g transform=\"rotate(0 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(60 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(120 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(180 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(240 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><g transform=\"rotate(300 50 50)\"><path class=\"blade\" d=\"M18.82 32H60.39\"/></g><circle cx=\"50\" cy=\"50\" r=\"3.5\" fill=\"var(--brand-orange)\" stroke=\"none\"/></svg>",
       "year": "2026",
       "tag": {
+        "ko": "여정",
+        "ja": "歩み",
         "zh": "思想随笔 · 摄影",
         "en": "Photography",
         "fr": "Photographie"
       },
       "title": {
+        "ko": "빛과 사진: 세상을 관찰하는 또 하나의 실험",
+        "ja": "光と写真：世界を観察するもう一つの実験",
         "zh": "光与摄影：另一种观察世界的实验",
         "en": "Light and photography: another experiment in seeing",
         "fr": "Lumière et photographie : une autre expérience du regard"
       },
       "body": {
+        "ko": ["나는 스위스에서 아주 커다란 ‘카메라’를 써 본 적이 있다. 얼마나 컸던지, 사진을 몇 장 찍고 싶을 때마다 매번 먼저 빔타임을 신청해야만 했다.","그것은 바로 스위스 방사광 가속기였다. 찍는 대상은 연료전지였고, 사용하는 빛은 X선이었다. 두 프레임 사이에 물의 위치가 얼마나 변했는지 선명하게 보려면 광원과 시료, 검출기가 모두 가만히 있어야 했다. 그렇지 않으면 움직인 것이 물인지, 아니면 카메라인지 어떻게 알 수 있겠는가.","하지만 거리에 나서면 나는 오히려 빛이 조금 변하기를 바란다.","예를 들어 프랑크푸르트에서 마인강 변에 서서 강 건너편의 유리 빌딩들을 바라볼 때가 그렇다. 해가 아직 높을 때는 건물의 윤곽이 보인다. 조금 더 늦어지면 유리 표면에 또 다른 건물이 겹쳐 떠오른다. 사무실에 불이 켜지기 시작하면 반사가 서서히 옅어지면서 건물 내부가 한 층씩 모습을 드러내고, 때로는 창가에 서 있는 사람까지 볼 수 있다.","나는 이 세 장의 사진을 책상 위에 나란히 놓는 상상을 좋아한다. 첫 번째 사진에서는 프랑크푸르트라는 것을 알아볼 수 있고, 두 번째 사진은 어느 건물을 찍은 것인지 말하기 어려우며, 세 번째 사진에서는 그 창문 하나만 잘라 내고 싶을지도 모른다.","단층 촬영을 할 때는 늘 가능한 한 많은 정보를 남기고 싶었다. 정작 내가 직접 사진을 찍을 때 가장 시간이 오래 걸리는 일은 오히려 무엇을 빼야 할지 결정하는 것이다. 왼편으로 반 걸음 옮겨 도로 표지판을 프레임 밖으로 밀어냈다가, 다시 오른편으로 조금 돌아온다. 문득 그 표지판에 적힌 독일어가 몇 년 뒤에는 스카이라인보다도 이곳을 더 선명하게 떠올리게 해 줄 것 같다는 생각이 들기 때문이다.","여러 나라에서 살아 본 뒤로 나의 사진 찍는 습관도 천천히 변했다. 한 도시에 막 도착했을 때는 늘 그곳이 다른 곳과 무엇이 다른지 찍고 싶었다. 떠날 때가 다 되어서야 찍고 싶어지는 것은 어쩌면 매일 집으로 돌아가는 길에 지나치던 그 사거리일 뿐이다.","최근 몇 년 사이 예전에 스위스와 뮌헨에서 찍은 사진들을 들춰보다 보면, 가장 그리워지는 것은 정성껏 구도를 잡고 몇 번씩 보정한 풍경 사진이 아니라 그 당시 무심코 찍어 둔 것들이다. 익숙한 기차역, 길모퉁이의 카페, 해 질 녘 귀갓길의 빛. 사진 자체는 그리 예쁘지 않을지 몰라도, 그 시절 내 삶의 상태와 심지어 당시에 어떤 일로 고민하고 있었는지까지 떠올리게 해 준다.","이제는 사진을 찍으러 나가도 예전처럼 꼭 만족스러운 작품 몇 장을 건져야 한다는 집착은 없다. 다만 같은 대상을 서로 다른 각도에서 기록해 보고 싶을 뿐이다. 그래야만 비로소 사물의 진실을 재구성할 수 있을 것처럼—마치 180도 X선 단층 촬영 기술에서 몇 개의 각도가 빠지면 보간법에 의존해야 하는 것처럼 말이다.","손에 쥔 일을 잠시 내려놓고 내가 살고 있는 곳을 진지하게 바라보는 것, 그 자체로 꽤 편안하고 기분 좋은 일이다."],
+        "ja": ["私はスイスで、とても大きな「カメラ」を使ったことがある。あまりに大きいため、数枚の写真を撮りたいだけでも、毎回あらかじめマシンタイムを申請しなければならなかった。","それはスイス放射光施設だった。撮るのは燃料電池で、使う光はX線だ。2フレームの間で水の位置がどれだけ変化したかを正確に見極めるには、光源も試料も検出器も、できるだけじっとしていてくれなければならない。そうでなければ、動いたのが水なのか、それともカメラなのか、どうやって見分けられるだろうか。","一方で、街に出たときは、むしろ光に少し変化してほしいと思う。","たとえばフランクフルトで、マイン川のほとりに立ち、対岸のガラス張りのビルを眺める。太陽がまだ高いうちは、ビルの輪郭がはっきりと見える。もう少し時間が経つと、ガラスの表面に別のビルが浮かび上がってくる。やがてオフィスの明かりが灯り始めると、反射が次第に薄れ、建物の内部が一層ずつ姿を現し、ときには窓辺に立つ人の姿まで見えることがある。","私はこの3枚の写真をテーブルの上に並べてみるのを想像するのが好きだ。1枚目を見ればフランクフルトだとわかる。2枚目はどのビルを撮ったのかさえ判別しにくい。そして3枚目では、おそらくその窓ひとつだけを切り取りたくなるだろう。","トモグラフィー（断層撮影）を行っていた頃は、できるだけ多くの情報を残したいといつも思っていた。ところが自分で写真を撮るとなると、最も時間がかかるのは、しばしば何を入れないかを決めることだ。半歩左へ動いて道路標識をフレームの外に出す。そしてまた少し右へ戻る。その標識に書かれたドイツ語の方が、数年後には高層ビル群のスカイラインよりも、この場所を鮮明に思い出させてくれるかもしれないとふと思うからだ。","いくつかの国で暮らすうちに、私の写真の撮り方も少しずつ変わってきた。ある街に着いたばかりの頃は、そこが他の場所とどう違うのかを撮りたくなる。そしてそこを離れる頃には、撮りたいと思うのは、毎日家へ帰る途中に通るあの交差点だけだったりする。","ここ数年、かつてスイスやミュンヘンで撮った写真を見返して最も懐かしく感じるのは、入念に構図を練って何度も調整した風景写真ではなく、そのとき何気なく撮ったものばかりだ。見慣れた駅、街角のカフェ、夕暮れの帰り道に差し込む光。写真そのものは必ずしも美しくなくても、当時の自分の生活ぶりや、そのとき何に悩んでいたかまで思い出させてくれる。","今では写真を撮りに出かけても、以前ほど「満足のいく作品」を何枚か撮らなければと固執することはなくなった。ただ、同じ対象をさまざまな角度から記録したいと思うようになった。そうして初めて物事の真実を再構成できるかのように——ちょうど180度のX線トモグラフィーで、いくつかの角度が欠ければ補間に頼らざるを得なくなるのと同じように。","手元の仕事をいったん脇に置き、自分が暮らしている場所をじっくり眺めることは、それ自体がとても心地よいものだ。"],
         "zh": [
           "我在瑞士用过一台很大的「相机」。大到每次想拍几张照片，都得先申请机时。",
           "那是瑞士光源。拍的是燃料电池，光是 X 射线。为了看清两帧之间水的位置变了多少，最好让光源、样品和探测器都安分一点。否则，怎么知道动的是水，还是相机？",

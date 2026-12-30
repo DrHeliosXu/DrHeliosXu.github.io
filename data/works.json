@@ -1,95 +1,129 @@
 {
   "TYPE_LABELS": {
     "Academic_Article": {
+      "ja": "学術論文",
+      "ko": "학술 논문",
       "zh": "学术论文",
       "en": "Article",
       "fr": "Article"
     },
     "Patent": {
+      "ja": "特許出願",
+      "ko": "특허 출원",
       "zh": "专利申请",
       "en": "Patent",
       "fr": "Brevet"
     },
     "Academic_Conference": {
+      "ja": "学会・会議",
+      "ko": "학술 행사",
       "zh": "会议活动",
       "en": "Conference",
       "fr": "Conférence"
     },
     "Equity_Research_Report": {
+      "ja": "産業調査",
+      "ko": "산업 분석",
       "zh": "行研报告",
       "en": "Industry reports",
       "fr": "Études sectorielles"
     },
     "Technical_Report": {
+      "ja": "国際協力",
+      "ko": "국제 협력",
       "zh": "跨国合作",
       "tw": "跨國合作",
       "en": "International Collaboration",
       "fr": "Coopération internationale"
     },
     "Policy_Report": {
+      "ja": "政策報告",
+      "ko": "정책 보고서",
       "zh": "政策报告",
       "en": "Policy",
       "fr": "Politique"
     },
     "Mentoring_Service": {
+      "ja": "学生指導",
+      "ko": "학생 지도",
       "zh": "带教学生",
       "en": "Mentees",
       "fr": "Mentorat"
     },
     "Review_Service": {
+      "ja": "専門査読",
+      "ko": "전문 심사",
       "zh": "专家评审",
       "en": "Expert reviews",
       "fr": "Expertises"
     },
     "Professional_Certification": {
+      "ja": "専門資格",
+      "ko": "전문 자격",
       "zh": "专业认证",
       "en": "Certifications",
       "fr": "Certifications"
     },
     "Institutional_Visit": {
+      "ja": "機関訪問",
+      "ko": "기관 방문",
       "zh": "机构参访",
       "en": "Institutional visits",
       "fr": "Visites institutionnelles"
     },
     "Honor_Award": {
+      "ja": "受賞歴",
+      "ko": "수상 내역",
       "zh": "学术荣誉",
       "en": "Honors",
       "fr": "Distinctions"
     },
     "Open_Dataset": {
+      "ja": "データ",
+      "ko": "데이터셋",
       "zh": "数据集",
       "en": "Dataset",
       "fr": "Données"
     }
   },
   "HONOR_LEVELS": {
-    "Institutional": {"zh":"机构级","en":"Institutional","fr":"Institutionnel"},
-    "Regional": {"zh":"区域级","en":"Regional","fr":"Régional"},
-    "National": {"zh":"国家级","en":"National","fr":"National"},
-    "International": {"zh":"国际级","en":"International","fr":"International"}
+    "Institutional": {"ja":"機関","ko":"기관","zh":"机构级","en":"Institutional","fr":"Institutionnel"},
+    "Regional": {"ja":"地域","ko":"지역","zh":"区域级","en":"Regional","fr":"Régional"},
+    "National": {"ja":"国内","ko":"국가","zh":"国家级","en":"National","fr":"National"},
+    "International": {"ja":"国際","ko":"국제","zh":"国际级","en":"International","fr":"International"}
   },
   "DOMAIN_MAP": {
     "Functional_Materials": {
+      "ja": "機能材料",
+      "ko": "기능성 소재",
       "zh": "功能材料",
       "en": "Functional Materials",
       "fr": "Matériaux"
     },
     "Electrochemistry": {
+      "ja": "電気化学",
+      "ko": "전기화학",
       "zh": "电化学",
       "en": "Electrochemistry",
       "fr": "Électrochimie"
     },
     "New_Energy": {
+      "ja": "新エネルギー",
+      "ko": "신에너지",
       "zh": "新能源",
       "en": "New Energy",
       "fr": "Énergies"
     },
     "Climate_Change": {
+      "ja": "気候変動",
+      "ko": "기후변화",
       "zh": "气候变化",
       "en": "Climate Change",
       "fr": "Climat"
     },
     "AI_and_Computer_Vision": {
+      "ja": "AIと画像認識",
+      "ko": "AI·컴퓨터 비전",
       "zh": "AI与计算机视觉",
       "en": "AI & Computer Vision",
       "fr": "IA & Vision"

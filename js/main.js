@@ -1,13 +1,15 @@
 import workFiles from './work-images.js';
-import { createHero } from './hero.js?v=seo1';
+import { menuLanguages } from './language-order.mjs?v=2';
+import { createHero } from './hero.js?v=hanja1';
 import { mountBoard, playFlow } from './board.js?v=mobile153';
 import { position, renderLab } from './strategy.js?v=drive149';
 import { marketColumns, mountDesk } from './market.js?v=tea118';
-import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=seo1';
+import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=ko2';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
-import { distanceLabel } from './distance.js?v=91';
-import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays } from './metrics.js?v=essays-sheet';
+import { distanceLabel } from './distance.js?v=ko1';
+import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays, readBiography } from './metrics.js?v=ko1';
+import { biographyHtml } from './biography.mjs';
 
 async function readData(name) {
   const res = await fetch(new URL('../data/' + name + '.json', import.meta.url), {cache:'no-cache'});
@@ -33,13 +35,19 @@ function addTraditional(item) {
 }
 
 // 同时请求正文，但首屏标尺和场景只依赖自己的文稿。
+const readHeading = koreanReading?.read ?? (value => value);
+const hanja = koreanReading ? await import('./hanja.mjs?v=2') : null;
+function renderReading(root) {
+  if (hanja) hanja.renderMixed(root, koreanReading.enabled);
+}
+let showHero;
 async function startHero() {
   const [{HERO}, traditional] = await Promise.all([readData('hero'), lang === 'tw' ? readData('tongwen') : null]);
   if (traditional) {
     dictionary = traditional;
     addTraditional(HERO);
   }
-  const showHero = createHero(HERO);
+  showHero = createHero(HERO, readHeading);
   showHero(lang, dictionary);
   return HERO;
 }
@@ -312,7 +320,7 @@ function selectStory(index) {
   }
   fieldStories.setAttribute('aria-labelledby','fieldTab-'+story.id);
   fieldStories.innerHTML = `<article class="reading-proof" id="fieldPanel-${story.id}" aria-labelledby="proofHeading">
-    <header class="proof-head"><h3 id="proofHeading" class="field-title">${escapeHtml(headingText(story.title[lang]))}</h3>
+    <header class="proof-head"><h3 id="proofHeading" class="field-title">${escapeHtml(readHeading(headingText(story.title[lang])))}</h3>
     </header>
     <div class="proof-spread">
       ${storySide(story.sides[0],0)}
@@ -358,6 +366,8 @@ greetingPlayer.preload = 'none';
 let greetingsEnabled = readCache('atlas-greetings') === true;
 const greetingUrl = id => new URL('../assets/greetings/' + id + '.mp3?v=100', import.meta.url).href;
 const greetingLabels = {
+  ko:['도시 인사말 듣기','도시 인사말 음소거'],
+  ja:['街の挨拶を再生','街の挨拶をミュート'],
   zh:['开启城市问候','静音城市问候'],tw:['開啟城市問候','靜音城市問候'],
   en:['Enable city greetings','Mute city greetings'],fr:['Activer les salutations','Couper les salutations']
 };
@@ -432,6 +442,8 @@ for (const arrow of cityArrows) {
 }
 
 const atlasLabels = {
+  ko:['도시별','전체 이력','글로벌 거버넌스','왼쪽 도시','오른쪽 도시','현재'],
+  ja:['都市別','全経歴','国際機関','左の都市へ','右の都市へ','現在'],
   zh:['单城视图','全部履历','国际治理','查看左侧城市','查看右侧城市','至今'],
   tw:['單城視圖','全部履歷','國際治理','查看左側城市','查看右側城市','至今'],
   en:['By city','Full CV','Global governance','Previous cities','Next cities','Present'],
@@ -806,12 +818,12 @@ function selectCase(index) {
   graph.classList.toggle('brief',brief);
   const title = document.getElementById('teaHeadline');
   title.hidden = !brief;
-  title.textContent = item.headline?.[lang] || '';
+  title.textContent = readHeading(item.headline?.[lang] || '');
   document.querySelectorAll('#teaCases button').forEach((btn,i) => btn.setAttribute('aria-pressed',String(i===index)));
   const state = position(item);
   const market = item.market;
   const headings = [...(market || TEA).headings[lang]];
-  if (brief) headings[2] = {zh:'市场与政策',tw:'市場與政策',en:'Markets & policy',fr:'Marchés et politiques'}[lang];
+  if (brief) headings[2] = {ko:'시장과 정책',ja:'市場と政策',zh:'市场与政策',tw:'市場與政策',en:'Markets & policy',fr:'Marchés et politiques'}[lang];
   const columns = market ? marketColumns(item,state.active) : item.columns;
   const desk = document.getElementById('marketDesk');
   desk.hidden = !market;
@@ -856,7 +868,7 @@ function selectCase(index) {
         </button>`;
       }).join('')}
     </div>`).join('');
-  if (brief) graph.querySelectorAll('.tea-column').forEach((col,i)=>col.dataset.heading=headings[i]);
+  if (brief) graph.querySelectorAll('.tea-column').forEach((col,i)=>col.dataset.heading=readHeading(headings[i]));
   const svg = graph.querySelector('svg');
   for (const edge of edges) {
     edge.path = document.createElementNS(svg.namespaceURI, 'path');
@@ -883,7 +895,7 @@ function selectCase(index) {
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'board-reset';
-    reset.title = {zh:'重置棋盘',tw:'重置棋盤',en:'Reset board',fr:'Réinitialiser le plateau'}[lang];
+    reset.title = {ko:'판 초기화',ja:'盤面をリセット',zh:'重置棋盘',tw:'重置棋盤',en:'Reset board',fr:'Réinitialiser le plateau'}[lang];
     reset.setAttribute('aria-label',reset.title);
     reset.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 8"/><path d="M3 3v5h5"/></svg>';
     reset.onclick = () => {
@@ -1099,7 +1111,8 @@ function renderWorks(animate = false) {
     if (terms.length) {
       const text = [w.id, ...Object.values(w.remarks), workRemarks(w.remarks), ...[w.title, w.authors, w.platform]
         .flatMap(field => [field.zh, field.en, workText(field)])].join(' ').normalize('NFKC').toLowerCase();
-      if (!terms.every(term => text.includes(term))) return false;
+      const searchable = hanja ? text + ' ' + hanja.mixedText(text).normalize('NFKC') : text;
+      if (!terms.every(term => searchable.includes(term))) return false;
     }
     const okScale = worksScaleFilter === 'all' || w.scaleLabel === worksScaleFilter;
     const okType = worksTypeFilter === 'all' || w.type === worksTypeFilter;
@@ -1153,6 +1166,7 @@ function renderWorks(animate = false) {
     });
   }
 
+  renderReading(list);
   // 只过渡新行的透明度，避免每帧重排成长短不同的列表。
   list.getAnimations().forEach(animation => animation.cancel());
   if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1234,6 +1248,7 @@ function renderEssays() {
       <h3>${action(title) || title}</h3>${action(read, `aria-label="${title}"`)}</article>`;
   }).join('');
   if (archive) grid.insertAdjacentHTML('beforeend', `<div class="essay-archive">${archive}</div>`);
+  renderReading(grid);
 
   grid.querySelectorAll('.essay-card').forEach(card => {
     card.addEventListener('mouseenter', () => animateEssayArt(card));
@@ -1247,6 +1262,7 @@ function renderEssays() {
       document.getElementById('emProse').innerHTML = e.body[lang].map((p) => `<p>${escapeHtml(p)}</p>`).join('');
       const modal = document.getElementById('essayModal');
       modal.dataset.eid = e.id;
+      for (const id of ['emMeta','emTitle','emProse']) renderReading(document.getElementById(id));
       modal.querySelector('.ec-art').innerHTML = e.svg || '';
       modal.showModal();
       modal.querySelector('.em-dialog').scrollTop = 0;
@@ -1264,10 +1280,30 @@ function renderEssays() {
 }
 
 
+function syncTraditionalFlag() {
+  const code = ['HK', 'MO'].includes(visitorRegion) ? visitorRegion : 'CN';
+  const option = document.querySelector('#langMenu [data-lang="tw"] .flag-ico');
+  if (option) option.innerHTML = flagImage(code);
+  if (lang === 'tw') document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
+}
+
 function renderLangMenu() {
-  const meta = LANG_META[lang];
+  const isChinese = lang === 'zh' || lang === 'tw';
+  if (isChinese) writeCache('chinese-script', lang);
+  const chinese = isChinese ? lang : (readCache('chinese-script') === 'tw' ? 'tw' : 'zh');
+  const options = menuLanguages(LANG_META, chinese);
+  const meta = options.find(([key]) => key === lang)[1];
   document.getElementById('langBtn').setAttribute('aria-label', meta.label);
   const {label, close, clear} = searchLabels[lang];
+  document.getElementById('emClose').setAttribute('aria-label', close);
+  if (lang === 'ko') {
+    document.querySelector('.brand').setAttribute('aria-label', '쉬홍 홈');
+    document.querySelector('.nav-desktop').setAttribute('aria-label', '주 메뉴');
+  }
+  if (lang === 'ja') {
+    document.querySelector('.brand').setAttribute('aria-label', '徐泓 ホーム');
+    document.querySelector('.nav-desktop').setAttribute('aria-label', 'メインメニュー');
+  }
   searchButton.title = query.placeholder = label;
   for (const el of [searchButton, query, searchDialog]) el.setAttribute('aria-label', label);
   for (const [button, text] of [[closeSearch,close],[clearSearch,clear]]) {
@@ -1276,11 +1312,12 @@ function renderLangMenu() {
   }
   document.getElementById('langCurrentFlag').innerHTML = flagImage(meta.flag);
   document.getElementById('langCurrentLabel').textContent = meta.label;
-  document.getElementById('langMenu').innerHTML = Object.entries(LANG_META).map(([k, v]) => `
+  document.getElementById('langMenu').innerHTML = options.map(([k, v]) => `
     <button type="button" class="lang-opt ${k === lang ? 'active' : ''}" data-lang="${k}" role="option" aria-selected="${k === lang}">
       <span class="lang-opt-left"><span class="flag-ico">${flagImage(v.flag)}</span><span>${v.label}</span></span>
     </button>`).join('');
 
+  syncTraditionalFlag();
   document.querySelectorAll('.lang-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-lang');
@@ -1344,8 +1381,8 @@ function updateGuestDetails() {
   const own = country && code === visitorRegion;
   const count = country ? visitors?.counts[code] ?? 0 : visitors?.total;
   const chinese = lang === 'zh' || lang === 'tw';
-  const total = chinese ? '共'+count+'位' : count+' '+(lang === 'fr' ? 'visiteur' : 'visitor')+(count === 1 ? '' : 's');
-  const ordinal = chinese ? '第'+count+'位' : 'N°'+count;
+  const total = lang === 'ko' ? count+'명' : lang === 'ja' ? count+'人' : chinese ? '共'+count+'位' : count+' '+(lang === 'fr' ? 'visiteur' : 'visitor')+(count === 1 ? '' : 's');
+  const ordinal = lang === 'ko' ? count+'번째' : lang === 'ja' ? count+'人目' : chinese ? '第'+count+'位' : 'N°'+count;
   const origin = document.getElementById('guestOrigin');
   origin.textContent = (footerRegion(origin,code,country) || STRINGS[lang].guest_earth)
     + (visitors && (!own || count) ? ' · '+(own ? ordinal : total) : '');
@@ -1359,15 +1396,15 @@ function showFootprint(code) {
   if (!name || !footprints || region === 'XX') { el.removeAttribute('title'); el.textContent = '—'; return; }
   const year = footprints[region];
   const place = footerRegion(el,region,name);
-  if (region === 'CN') el.textContent = {zh:'中国大陆 (故乡)',tw:'中國大陸 (故鄉)',en:'Mainland China (home)',fr:'Chine continentale (pays natal)'}[lang];
+  if (region === 'CN') el.textContent = {ko:'중국 본토 (고향)',ja:'中国大陸（故郷）',zh:'中国大陆 (故乡)',tw:'中國大陸 (故鄉)',en:'Mainland China (home)',fr:'Chine continentale (pays natal)'}[lang];
   else if (year !== undefined) {
-    const prefix = year ? {zh:'首访',tw:'首訪',en:'First visit: ',fr:'Première visite : '}
-      : {zh:'到访',tw:'到訪',en:'Visited: ',fr:'Visite : '};
+    const prefix = year ? {ko:'첫 방문: ',ja:'初訪問：',zh:'首访',tw:'首訪',en:'First visit: ',fr:'Première visite : '}
+      : {ko:'방문: ',ja:'訪問：',zh:'到访',tw:'到訪',en:'Visited: ',fr:'Visite : '};
     el.textContent = prefix[lang]+place+(year ? ' ('+year+')' : '');
   } else {
     const city = footprintPlaces?.capitals[region];
-    const destination = footprintPlaces?.cities[city]?.[{zh:0,tw:1,fr:2}[lang]] || city || name;
-    el.textContent = {zh:'期待去'+destination+'旅行',tw:'期待去'+destination+'旅行',en:'Hope to visit '+destination,fr:'Destination rêvée : '+destination}[lang];
+    const destination = (lang === 'ko' ? footprintPlaces?.citiesKO[city] : lang === 'ja' ? footprintPlaces?.citiesJA[city] : footprintPlaces?.cities[city]?.[{zh:0,tw:1,fr:2}[lang]]) || city || name;
+    el.textContent = {ko:'가고 싶은 곳: '+destination,ja:destination+'を訪ねたい',zh:'期待去'+destination+'旅行',tw:'期待去'+destination+'旅行',en:'Hope to visit '+destination,fr:'Destination rêvée : '+destination}[lang];
   }
 }
 
@@ -1522,21 +1559,6 @@ function applyLanguage() {
     }
   });
   document.getElementById('hongLogos').innerHTML=renderOrgLogos(['ETH']);
-  // 机构链接沿用履历数据，正文只维护显示名称和机构代号。
-  for(const p of document.querySelectorAll('.hong-story p')){
-    const parts=p.textContent.split(/\[([^\]]+)\]\(([A-Z]+)\)/);
-    if(parts.length===1)continue;
-    p.textContent=parts[0];
-    for(let i=1;i<parts.length;i+=3){
-      const link=document.createElement('a');
-      link.textContent=parts[i];
-      const key=parts[i+1];
-      link.href=key==='TCRDL'?'https://www.tytlabs.co.jp/en/':ORG_LOGOS[key].url;
-      link.target='_blank';
-      link.rel='noopener';
-      p.append(link,parts[i+2]);
-    }
-  }
   renderLangMenu();
   renderFieldStories();
 
@@ -1607,6 +1629,10 @@ const searchStatus = document.getElementById('searchStatus');
 const closeSearch = document.getElementById('closeSearch');
 const clearSearch = document.getElementById('clearSearch');
 const searchLabels = {
+  ko:{label:'사이트 검색', close:'닫기', clear:'검색어 지우기', index:'목차', home:'홈',
+    count:n=>n ? '검색 결과 '+n+'건' : '검색 결과가 없습니다'},
+  ja:{label:'サイト内検索', close:'閉じる', clear:'検索をクリア', index:'目次', home:'ホーム',
+    count:n=>n ? n+'件' : '該当する項目はありません'},
   zh:{label:'全站搜索', close:'关闭', clear:'清空搜索', index:'章节索引', home:'首页',
     count:n=>n ? n+' 条结果' : '未找到相关内容'},
   tw:{label:'全站搜尋', close:'關閉', clear:'清空搜尋', index:'章節索引', home:'首頁',
@@ -1622,7 +1648,9 @@ const fold = value => String(value).normalize('NFKD').replace(/\p{M}/gu,'').toLo
 function searchIndex() {
   const items = [];
   const add = (section, title, words, action, group = '') => {
-    items.push({section,title,group,action,key:fold(title),text:fold([title,group,...words].join(' '))});
+    const raw = [title,group,...words].join(' ');
+    const mixed = hanja && ['essays','publications'].includes(section) ? hanja.mixedText(raw) : '';
+    items.push({section,title,group,action,key:fold(title),text:fold(raw+' '+mixed)});
   };
   const names = Object.fromEntries(desktopLinks.map(a => [a.hash.slice(1),a.lastElementChild.textContent]));
   for (const [section,title] of Object.entries(names)) add(section,title,[]);
@@ -1644,7 +1672,9 @@ function searchIndex() {
   }
   TEA.cases.forEach((c,i)=>add('game',c.title[lang],[JSON.stringify(c.brief??c),JSON.stringify(c.params)],()=>selectCase(i),names.game));
   for (const e of essays) add('essays',e.title[lang],[e.tag[lang],e.excerpt?.[lang],e.body?.[lang],essayDate(e)],()=>{
-    const row = [...document.querySelectorAll('#essayGrid article')].find(a=>a.dataset.eid===e.id||a.querySelector('h3')?.textContent===e.title[lang]);
+    const row = [...document.querySelectorAll('#essayGrid article')].find(a =>
+      a.dataset.eid === e.id || a.querySelector('[data-eid]')?.dataset.eid === e.id ||
+      (e.url && a.querySelector('a[href]')?.getAttribute('href') === e.url));
     if (row?.dataset.eid) row.click();
     else if (row?.querySelector('[data-eid]')) row.querySelector('[data-eid]').click();
     else row?.scrollIntoView({block:'center'});
@@ -1850,6 +1880,44 @@ function boot() {
     window.scrollTo({top:0, behavior:'instant'});
   });
   applyLanguage();
+  // 只刷新标题，不重建交互组件，以保留当前案例参数和阅读位置。
+  if (koreanReading) {
+    const headings = document.querySelectorAll('[data-i18n^="nav_"], [data-i18n^="sec_"], .section-lead[data-i18n], .hero-degree, #hongName small, [data-i18n="hong_role"]');
+    function renderHeadings() {
+      for (const node of headings) node.textContent = readHeading(STRINGS.ko[node.dataset.i18n]);
+      document.getElementById('proofHeading').textContent = readHeading(headingText(FIELD_STORIES[activeStory].title.ko));
+      document.getElementById('teaHeadline').textContent = readHeading(TEA.cases[caseIndex].brief?.headline?.ko || '');
+    }
+    renderHeadings();
+    // 仅监听会重新生成内容的区域。文字转换只修改 Text.data，不触发 childList。
+    const panels = document.querySelectorAll(
+      '.atlas-modes,#atlasLegend,#atlasCities,#atlasReading,#teaCases,#boardLegend,#teaGraph,#marketDesk,.tea-reading,#labToggle,#teaLab,#teaSources'
+    );
+    const observer = new MutationObserver(records => {
+      for (const root of new Set(records.map(record => record.target))) {
+        if (root.isConnected && !root.closest('svg')) renderReading(root);
+      }
+    });
+    function renderPanels() {
+      observer.disconnect();
+      for (const panel of panels) {
+        renderReading(panel);
+        if (koreanReading.enabled) observer.observe(panel, {childList:true, subtree:true});
+      }
+      for (const column of graph.querySelectorAll('[data-heading]')) {
+        column.dataset.heading = readHeading(column.getAttribute('aria-label'));
+      }
+    }
+    renderPanels();
+    koreanReading.bind(() => {
+      renderHeadings();
+      renderPanels();
+      showHero(lang, dictionary);
+      for (const id of ['biography','worksList','essayGrid','emMeta','emTitle','emProse']) {
+        renderReading(document.getElementById(id));
+      }
+    });
+  }
 
   updateHeaderTheme();
 
@@ -2095,6 +2163,7 @@ function boot() {
         if (res.ok) region = (await res.text()).match(/^loc=([A-Z]{2})$/m)?.[1] || '';
       }
       visitorRegion = region;
+      syncTraditionalFlag();
       setVisitor({city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation});
       localizeVisitorMap?.();
     }
@@ -2183,7 +2252,7 @@ new ResizeObserver(layoutImpact).observe(strip);
 function showStats() {
   const metric = el => Math.max(0, Number(stats[el.dataset.platform + '_followers']) || 0);
   const leader = [...strip.children].reduce((a,b) => metric(a) >= metric(b) ? a : b);
-  const suffix = {zh:' 粉丝', tw:' 粉絲', en:' followers', fr:' abonnés'}[lang];
+  const suffix = {ko:' 팔로워',ja:' フォロワー',zh:' 粉丝', tw:' 粉絲', en:' followers', fr:' abonnés'}[lang];
   for (const el of strip.children) {
     const name = el.dataset.platform;
     const logo = el.querySelector('img');
@@ -2211,11 +2280,42 @@ async function refreshMetrics() {
   writeCache('metrics-v2', snapshot);
 }
 
+async function loadBiography() {
+  const story = document.getElementById('biography');
+  story.setAttribute('aria-busy', 'true');
+  const key = 'biography-v1-' + lang;
+  let text;
+  try {
+    const sheet = await fetchSheet(achievementsSheet, 1, {sheet:'Biography'});
+    text = readBiography(sheet, lang);
+    writeCache(key, text);
+  } catch (error) {
+    const cached = readCache(key);
+    text = typeof cached === 'string' && cached.trim() ? cached : STRINGS[lang === 'tw' ? 'zh' : lang].biography;
+    console.warn('未更新个人简介，使用本地记录。', error);
+  }
+  // 仅润色已审过的韩语原稿，表格有新版本时优先采用新稿。
+  if (lang === 'ko' && text === STRINGS.ko.biographySheetOriginal) text = STRINGS.ko.biography;
+  const convert = lang === 'tw' ? value => workText({zh:value}) : undefined;
+  story.innerHTML = biographyHtml(text, convert);
+  renderReading(story);
+  story.dataset.ready = 'true';
+  story.removeAttribute('aria-busy');
+  refreshOpenSearch();
+}
+
 async function refreshWorks() {
   const sheet = 'Statistics';
   const text = await fetchSheet(achievementsSheet, 1, {sheet});
   const rows = await readWorkRows(text, range => fetchSheet(achievementsSheet, 0, {sheet, range}));
   const updated = normalizeWorks(rows);
+  if (lang === 'ja' || lang === 'ko') {
+    const suffix = lang === 'ko' ? '_KR' : '_JP';
+    for (const key of ['Title', 'Author', 'Platform']) {
+      const missing = rows.filter(row => row[key + '_EN'] && !String(row[key + suffix] ?? '').trim());
+      if (missing.length) console.warn('成果缺少 ' + key + suffix + '，默认使用英文：', missing.map(row => row.ID));
+    }
+  }
   const column = workRemarkColumn(lang);
   if (!Object.hasOwn(rows[0], column)) {
     console.warn(`成果备注缺少 ${column} 列，默认使用英文备注（Remarks_EN）。`);
@@ -2226,7 +2326,7 @@ async function refreshWorks() {
         missing.map(work => work.id).join(', '));
     }
   }
-  writeCache('works-v7', { rows });
+  writeCache('works-v9', { rows });
   return updated;
 }
 
@@ -2237,7 +2337,7 @@ async function loadWorks() {
     works = await refreshWorks();
   } catch {
     // 仅在线表不可用时才读取缓存，损坏的缓存退回随站快照。
-    const cached = readCache('works-v7');
+    const cached = readCache('works-v9');
     try { works = normalizeWorks(cached?.rows ?? localRows); }
     catch { works = normalizeWorks(localRows); }
     console.warn('未更新成果清单，使用本地记录。');
@@ -2249,7 +2349,13 @@ async function loadWorks() {
 
 async function refreshEssays() {
   const text = await fetchSheet(achievementsSheet, 1, {sheet:'Essays'});
-  const updated = readEssayRows(text, ESSAYS);
+  const updated = readEssayRows(text, ESSAYS, lang);
+  if (lang === 'ko') {
+    for (const essay of updated) {
+      const title = ESSAYS.find(item => item.id === essay.id)?.title;
+      if (title?.koSheetOriginal && essay.title.ko === title.koSheetOriginal) essay.title.ko = title.ko;
+    }
+  }
   const external = ESSAYS.find(essay => essay.id === 'lithium-hydrogen');
   if (external && !updated.some(essay => essay.id === external.id)) updated.push(external);
   if (lang === 'tw') addTraditional(updated);
@@ -2282,6 +2388,7 @@ refreshMetrics().catch(() => console.warn('未更新社交与引用数据，保�
   metricsReady = true;
   showStats();
 });
+loadBiography();
 loadWorks();
 loadEssays();
 function resolveResumeLink() {

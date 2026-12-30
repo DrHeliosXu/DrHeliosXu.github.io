@@ -7,6 +7,24 @@ function readTable(text) {
   return result.table;
 }
 
+// 按稳定 ID 取整篇简介，不依赖工作表的列顺序或行号。
+export function readBiography(text, locale) {
+  const {cols, rows} = readTable(text);
+  const fields = cols.map(col => col.label.trim());
+  const id = fields.indexOf('ID');
+  const row = rows.find(({c}) => String(c?.[id]?.v ?? '').trim() === 'B001');
+  if (!row) throw new Error('Biography 缺少 B001');
+  const value = field => String(row.c[fields.indexOf(field)]?.v ?? '').trim();
+  const suffix = {zh:'CN', tw:'CN', ja:'JP', ko:'KR'}[locale] || locale.toUpperCase();
+  const field = 'Biography_' + suffix;
+  const biography = value(field);
+  if (biography) return biography;
+  const english = value('Biography_EN');
+  if (!english) throw new Error('Biography 缺少可用正文');
+  console.warn('B001 缺少 ' + field + '，默认使用 Biography_EN。');
+  return english;
+}
+
 // 表格尾部可能有空列；按日期倒序逐项查找最近的非空数值。
 export function parseSheetResponse(text, allowedKeys) {
   const [header, ...rows] = readTable(text).rows;
@@ -45,13 +63,13 @@ const essaySlugs = {
   E005: 'lithium-hydrogen'
 };
 const essayTypes = {
-  Journey: ['经历', 'Journey', 'Parcours'],
-  Philosophy: ['哲学', 'Philosophy', 'Philosophie'],
-  Strategy: ['战略', 'Strategy', 'Stratégie'],
-  Investment: ['投资', 'Investment', 'Investissement']
+  Journey: ['经历', 'Journey', 'Parcours', '歩み', '여정'],
+  Philosophy: ['哲学', 'Philosophy', 'Philosophie', '哲学', '철학'],
+  Strategy: ['战略', 'Strategy', 'Stratégie', '戦略', '전략'],
+  Investment: ['投资', 'Investment', 'Investissement', '投資', '투자']
 };
 
-export function readEssayRows(text, originals) {
+export function readEssayRows(text, originals, locale) {
   const {cols, rows} = readTable(text);
   const columns = new Map(cols.map((col, index) => [col.label.trim(), index]));
   const fields = ['ID', 'Type', 'Date', 'Title_CN', 'Title_EN', 'Title_FR', 'Content_CN', 'Content_EN', 'Content_FR'];
@@ -73,7 +91,7 @@ export function readEssayRows(text, originals) {
     const [, year, month, day] = dateParts;
     const id = Object.hasOwn(essaySlugs, key) ? essaySlugs[key] : key;
     const original = originals.find(essay => essay.id === id);
-    const localize = prefix => ({zh: value(prefix + '_CN'), en: value(prefix + '_EN'), fr: value(prefix + '_FR')});
+    const localize = prefix => ({zh: value(prefix + '_CN'), en: value(prefix + '_EN'), fr: value(prefix + '_FR'), ja: value(prefix + '_JP'), ko: value(prefix + '_KR')});
     const withFallback = translations => {
       const fallback = translations.en || translations.zh || translations.fr;
       return Object.fromEntries(Object.entries(translations).map(([locale, entry]) => [locale, entry || fallback]));
@@ -81,8 +99,11 @@ export function readEssayRows(text, originals) {
     const title = withFallback(localize('Title'));
     if (!title.en) continue;
     const type = value('Type');
-    const [zh, en, fr] = Object.hasOwn(essayTypes, type) ? essayTypes[type] : [type, type, type];
+    const [zh, en, fr, ja, ko] = Object.hasOwn(essayTypes, type) ? essayTypes[type] : [type, type, type, type, type];
     const contents = localize('Content');
+    if (['ja', 'ko'].includes(locale) && (!localize('Title')[locale] || !contents[locale] && contents.en)) {
+      console.warn('随笔 ' + key + ' 缺少 ' + (locale === 'ko' ? '韩语' : '日语') + '内容，默认使用英文。');
+    }
     const url = original?.url || Object.values(contents).find(entry => /^https?:\/\/[^\s]+$/i.test(entry));
     const body = url ? undefined : Object.fromEntries(Object.entries(withFallback(contents))
       .map(([locale, entry]) => [locale, entry.split(/\r?\n+/).map(line => line.trim()).filter(Boolean)]));
@@ -91,7 +112,7 @@ export function readEssayRows(text, originals) {
       const first = paragraphs[0];
       return [locale, first.length > 150 ? first.slice(0, 150) + '…' : first];
     })));
-    essays.set(id, {id, year, month, day, title, tag:type ? {zh,en,fr} : original?.tag || {zh,en,fr}, url, body, excerpt,
+    essays.set(id, {id, year, month, day, title, tag:type ? {zh,en,fr,ja,ko} : original?.tag || {zh,en,fr,ja,ko}, url, body, excerpt,
       svg:original?.svg, staticPage:Boolean(original?.body)});
   }
   if (!essays.size) throw new Error('随笔表没有可用条目');
@@ -105,6 +126,8 @@ export function sortEssays(essays) {
 
 export function workRemarkColumn(locale) {
   const language = locale.toLowerCase().split('-')[0];
+  if (language === 'ko') return 'Remarks_KR';
+  if (language === 'ja') return 'Remarks_JP';
   return 'Remarks_' + (['zh', 'tw', 'cn'].includes(language) ? 'CN' : language.toUpperCase());
 }
 
@@ -113,11 +136,11 @@ export async function readWorkRows(text, loadRange) {
   const names = cols.map(col => col.label.trim());
   const indices = fields.map(key => names.indexOf(key));
   if (indices.includes(-1)) throw new Error('成果表缺少列');
-  const optionalRemarks = names.map((key, index) => [key, index])
-    .filter(([key]) => key === 'Remarks' || localizedRemarkColumn.test(key));
+  const optionalFields = names.map((key, index) => [key, index])
+    .filter(([key]) => /^(Title|Author|Platform)_(JP|KR)$/.test(key) || key === 'Remarks' || localizedRemarkColumn.test(key));
   const records = rows.map(({ c }) => Object.fromEntries([
     ...fields.map((key, i) => [key, c[indices[i]]?.v ?? '']),
-    ...optionalRemarks.map(([key, index]) => [key, c[index]?.v ?? ''])
+    ...optionalFields.map(([key, index]) => [key, c[index]?.v ?? ''])
   ]));
   // 整列按数字读取时，Google 会把“2018-2019”一类区间变成空值。单独读取连续区间并按 ID 校验。
   for (let i = 0; i < records.length; i++) {
@@ -156,6 +179,8 @@ export function normalizeWorks(rows) {
         !(row.Title_CN || row.Title_EN)) throw new Error('成果条目不完整');
     const localize = key => ({
       zh: String(row[key + '_CN'] || row[key + '_EN'] || '').trim(),
+      ko: String(row[key + '_KR'] ?? '').trim() || String(row[key + '_EN'] || row[key + '_CN'] || '').trim(),
+      ja: String(row[key + '_JP'] ?? '').trim() || String(row[key + '_EN'] || row[key + '_CN'] || '').trim(),
       en: String(row[key + '_EN'] || row[key + '_CN'] || '').trim()
     });
     const link = String(row.Link ?? '').trim();
