@@ -1455,8 +1455,8 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 .section-lead {margin-bottom:var(--topic-gap);text-wrap:wrap;}
 .lead-short {display:none;}
 @media (max-width:1080px) {
-  #about .lead-full {display:none;}
-  #about .lead-short {display:inline;}
+  #about:lang(de) .lead-full {display:none;}
+  #about:lang(de) .lead-short {display:inline;}
   #teaGraph.brief:lang(de) .tea-river button span {margin-inline:2px;hyphens:auto;}
 }
 @media (min-width:761px) and (max-width:1100px) {
@@ -1467,7 +1467,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 @media (max-width:760px) {
   .lead-full {display:none;}
   .lead-short {display:inline;}
-  :lang(de):is(.section-lead,.field-title) {font-size:min(4.35vw,1.125rem);letter-spacing:-.012em;}
+  :lang(de):is(.section-lead,.field-title) {letter-spacing:-.012em;}
   #about :lang(de)[data-i18n="hong_role"] {font-size:min(3.75vw,.875rem);}
 }
 
@@ -1588,9 +1588,9 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
     display:block;position:relative;flex:none;margin-inline-start:auto;
     color:var(--prussian);width:6.25rem;
   }
-  .field-picker:not(:is(:lang(zh),:lang(ja),:lang(ko))) {width:7.25rem;}
-  #scale .field-picker:lang(en) {width:10.75rem;white-space:nowrap;}
-  #scale .field-picker:lang(fr) {width:12.5rem;white-space:nowrap;}
+  #scale .field-picker:is(:lang(en),:lang(fr),:lang(de)) {
+    width:clamp(8.5rem,39vw,10rem);white-space:nowrap;
+  }
   /* 视觉高度 30px，保留 44px 触控区域。 */
   .field-picker::before {
     content:"";position:absolute;inset:7px 0;
@@ -1663,9 +1663,6 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .section-block {--topic-size:1.125rem;}
   .section-block:is(:lang(en),:lang(fr),:lang(de)) {--topic-size:1.0625rem;}
   #scale .section-heading:not(:is(:lang(zh),:lang(ja),:lang(ko))) {font-size:1.55rem;}
-  #scale .field-picker:not(:is(:lang(zh),:lang(ja),:lang(ko))) {width:6.7rem;}
-  #scale .field-picker:lang(en) {width:10rem;}
-  #scale .field-picker:lang(fr) {width:11.5rem;}
   .field-picker summary {font-size:.8125rem;padding-left:.5rem;}
 }
 #teaQuestion:empty { display:none; }
@@ -3123,6 +3120,25 @@ body:has(.essay-modal[open]) { overflow: hidden; }
 @media(max-width:425px) {
   .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:.625rem;}
   .metric-part:is(:lang(en),:lang(fr),:lang(de)) {padding-inline:.1rem;}
+}
+/* 西文手机页统一缩放 rem 字号，保留原有触控区域和小字可读性。 */
+@media (max-width:760px) {
+  html:is(:lang(en),:lang(fr),:lang(de)) {font-size:93.75%;}
+  :is(:lang(en),:lang(fr),:lang(de)) .nav-mobile-inner {gap:6px;}
+  #scale:is(:lang(en),:lang(fr),:lang(de)) .section-header-row {column-gap:.45rem;}
+  #scaleHeading:is(:lang(en),:lang(fr),:lang(de)) {font-size:clamp(1.35rem,6.6vw,1.85rem);}
+  #fieldSelect:is(:lang(en),:lang(fr),:lang(de)) {font-size:.825rem;padding-inline:.5rem 1.5rem;}
+  #scale .field-picker:lang(de) {width:clamp(7.5rem,35vw,10rem);}
+  .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:max(10px,.65rem);}
+  html:is(:lang(en),:lang(fr),:lang(de)) :is(.section-lead,.field-title,.field-subject,.essay-row h3 button,.essay-row h3 a) {text-wrap:balance;}
+  html:is(:lang(en),:lang(fr),:lang(de)) :is(.hong-story p,.field-body,#emProse p) {
+    text-wrap:pretty;
+    hyphenate-limit-chars:8 3 3;
+  }
+  html:is(:lang(en),:lang(fr),:lang(de)) .field-body:not(:lang(de)) {hyphens:manual;}
+  html:is(:lang(en),:lang(fr),:lang(de)) #teaGraph.brief.compact-board .tea-river button span {margin-inline:1px;}
+  html:is(:lang(en),:lang(fr),:lang(de)) #teaGraph.brief.compact-board .tea-bank button span {hyphens:manual;}
+  #teaGraph.brief.compact-board:lang(fr) .tea-bank button span {padding-inline:0;letter-spacing:-.02em;}
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

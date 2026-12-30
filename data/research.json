@@ -8,11 +8,12 @@
   "FIELD_STORIES": [
     {
       "id": "beijing-villigen",
+      "mobileTab": {"en":"Materials","fr":"Matériaux"},
       "routeZh":"中瑞",
       "shortTitle":{"ja":"北京からチューリヒへ、電池材料を追って","ko":"베이징에서 취리히까지, 전지 소재 연구","zh":"从北京到苏黎世的电池材料研究","en":"Battery materials, from Beijing to Zurich","fr":"Les matériaux, de Pékin à Zurich","de":"Zellmaterialien zwischen Peking und Zürich"},
       "tab": {"ja":"電池材料","ko":"에너지 소재","zh":"能源材料","en":"Energy Materials","fr":"Matériaux pour l’énergie","de":"Materialien"},
       "title": {"ja":"材料から読み解く電池の力","ko":"소재에서 시작된 전지 연구","zh":"从光伏、锂电到燃料电池，我始终从材料出发提升电池效能","en":"Solar, lithium-ion and fuel cells: I start with materials to improve performance","fr":"Solaire, lithium-ion, piles à combustible : améliorer le rendement par les matériaux","de":"Was Materialien in Solar-, Lithium- und Brennstoffzellen leisten"},
-      "mobileLead": {"de":"Wie Materialien Zellen prägen"},
+      "mobileLead": {"en":"Better materials for more efficient cells","fr":"Des matériaux pour des cellules plus efficaces","de":"Wie Materialien Zellen prägen"},
       "role": {"ja":"研究手法","ko":"연구 방법","zh":"研究方法","en":"Research approach","fr":"Méthode de recherche","de":"Methode"},
       "connection": {"ja":"材料の構造から電池の性能を読み解く","ko":"소재 구조로 전지 성능 이해하기","zh":"从材料结构理解电池性能","en":"Relating material structure to cell performance","fr":"Relier la structure des matériaux aux performances des cellules","de":"Wie die Struktur die Leistung bestimmt"},
       "sides": [
@@ -62,6 +63,7 @@
     },
     {
       "id": "paris-tianjin",
+      "mobileTab": {"en":"Water","fr":"Eau"},
       "routeZh":"中法",
       "shortTitle":{"ja":"パリから天津へ、アオコ予測の授業","ko":"파리에서 톈진까지, 녹조 예측 수업","zh":"从巴黎到天津的蓝藻预警课","en":"A French water model in Tianjin","fr":"Un modèle français pour les eaux de Tianjin","de":"Frühwarnung vor Blaualgen in Paris und Tianjin"},
       "tab": {"ja":"水資源","ko":"수자원","zh":"水资源","en":"Water Management","fr":"Gestion de l’eau","de":"Wasser"},
@@ -114,6 +116,7 @@
     },
     {
       "id": "psi-toyota",
+      "mobileTab": {"de":"4D-Bilder"},
       "routeZh":"瑞日",
       "shortTitle":{"ja":"スイスの撮像技術をトヨタへ","ko":"스위스 영상 기술을 도요타로","zh":"把瑞士的成像技术带到丰田","en":"From Swiss imaging to diagnostics at Toyota","fr":"L’imagerie suisse chez Toyota","de":"Schweizer Bildgebung für Toyota"},
       "tab": {"ja":"四次元撮像","ko":"4차원 영상","zh":"四维成像","tw":"四維成像","en":"4D Imaging","fr":"Imagerie 4D","de":"4D-Bildgebung"},
@@ -3346,7 +3349,7 @@
             "fr": "En Chine, les poids lourds à hydrogène peuvent-ils rivaliser avec les modèles à batterie et diesel ?",
             "de": "Wann schlägt Wasserstoff in China Batterie und Diesel?"
           },
-          "mobileLead": {"de":"H₂, Strom oder Diesel für Chinas Lkw?"},
+          "mobileLead": {"en":"Can H₂ trucks beat battery and diesel in China?","fr":"Camions en Chine : hydrogène, batterie ou diesel ?","de":"H₂, Strom oder Diesel für Chinas Lkw?"},
           "initial": "lcoh",
           "columns": [
             {
@@ -3859,7 +3862,7 @@
           "ja": "SiCと半導体",
           "ko": "SiC와 반도체",
           "zh": "碳化硅与半导体",
-          "en": "SiC & Semiconductor",
+          "en": "SiC & Chips",
           "fr": "SiC et puissance",
           "de": "SiC & Chips"
         },

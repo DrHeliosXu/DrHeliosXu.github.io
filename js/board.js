@@ -74,8 +74,8 @@ export function connection([x,y],[u,v],obstacles,width,height) {
   return route;
 }
 
-export function briefGeometry(width) {
-  if (width < 670) {
+export function briefGeometry(width, mobileWestern = false) {
+  if (width < 670 || mobileWestern) {
     const river = Math.min(98,Math.max(74,width*.22));
     const depth = Math.max(5,Math.round((width-river)/46));
     const unit = (width-river)/(2*depth);
@@ -122,18 +122,28 @@ export function mountBoard(graph, state, edges, market, caseId) {
   const grid = svg.querySelector('g');
   const banks = [...graph.querySelectorAll('.tea-bank')].map(bank=>[...bank.querySelectorAll('button')]);
   const middle = [...graph.querySelectorAll('.tea-river button')];
+  // 仅在棋盘上提示复合词的断点，不改变原始标签或无障碍名称。
+  if (brief && graph.matches(':lang(de)')) {
+    for (const label of graph.querySelectorAll('.tea-bank button span')) {
+      if (label.textContent === 'Nettoersparnis') label.innerHTML = 'Netto&shy;ersparnis';
+    }
+  }
   let g, layout, dragging;
   state.layouts ??= {};
 
   function draw() {
     const width = graph.getBoundingClientRect().width;
     if (!width) return;
-    g = brief ? briefGeometry(width) : geometry(width,!!market);
+    const mobileWestern = brief && matchMedia('(max-width:760px)').matches && graph.matches(':lang(en),:lang(fr),:lang(de)');
+    g = brief ? briefGeometry(width,mobileWestern) : geometry(width,!!market);
+    g.tight = mobileWestern && width < 310;
     const key = g.vertical ? 'portrait'+g.across : g.depth;
     if (brief) {
       const compact = !!g.compact;
       graph.classList.toggle('compact-board',compact);
       const front = Math.round(g.depth*.57), back = Math.round(g.depth*.28);
+      // 窄屏西文棋盘向中线靠一格，为两侧长词多留一格宽度。
+      const lane = g.depth - (width < 400 && mobileWestern ? 1 : 2);
       const points = {mine:[back-1,4],loading:[front,2],life:[front,4],reuse:[front,6],
         risk:[front,2],route:[front,4],buyer:[back-1,4],aid:[front,6]};
       // 按关联的经济变量排序，减少两岸交叉线，不改变棋子自身的编号。
@@ -149,16 +159,16 @@ export function mountBoard(graph, state, edges, market, caseId) {
           const center = g.across/2;
           const rows = compact ? [center-2,center+2,center+4] : [2,4,6];
           bank.filter(btn=>!['mine','buyer'].includes(btn.dataset.node)).sort((a,b)=>rank(a)-rank(b)).forEach((btn,i)=>{
-            points[btn.dataset.node] = [compact ? g.depth-2 : front,rows[i]];
+            points[btn.dataset.node] = [compact ? lane : front,rows[i]];
           });
         }
         if (compact) {
-          points.mine = [g.depth-2,g.across/2];
-          points.buyer = [g.depth-2,g.across/2];
+          points.mine = [lane,g.across/2];
+          points.buyer = [lane,g.across/2];
         }
       }
       g.homes = [points.mine,points.buyer];
-      layout = state.layouts['grid'+key+':'+g.across+compact] ??= banks.map(bank=>bank.map(btn=>points[btn.dataset.node]));
+      layout = state.layouts['grid'+key+':'+g.across+compact+':'+lane] ??= banks.map(bank=>bank.map(btn=>points[btn.dataset.node]));
       middle.forEach((b,i)=>b.style.top = (i+1)*25+'%');
     } else if (market) {
       const saved = state.layouts[key] ??= {};
@@ -208,7 +218,7 @@ export function mountBoard(graph, state, edges, market, caseId) {
         button.style.top = y+'px';
         const label = button.querySelector('span');
         const home = brief && layout[side][i].every((v,j)=>v===g.homes[side][j]);
-        const gap = home && !g.compact ? g.unit+3 : button.querySelector('i').offsetWidth/2+(g.compact ? 6 : 8);
+        const gap = home && !g.compact ? g.unit+3 : button.querySelector('i').offsetWidth/2+(g.compact ? (g.tight ? 3 : 6) : 8);
         if (market || drive) circles.set(button.dataset.node,[x,y,button.querySelector('i').offsetWidth/2]);
         const left = g.vertical ? 0 : side ? g.width-g.depth*g.unit : 0;
         const right = g.vertical || side ? g.width : g.depth*g.unit;

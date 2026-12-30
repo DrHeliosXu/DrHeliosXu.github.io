@@ -131,7 +131,7 @@ for (const [lang,base] of Object.entries(routes)) {
       const paragraphs=local(e.body).map(p=>'<p>'+esc(p)+'</p>').join('\n');
       const html=`<!doctype html><html lang="${tags[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html{color-scheme:light dark}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
+<style>html{color-scheme:light dark}@media(max-width:760px){html:is(:lang(en),:lang(fr),:lang(de)){font-size:93.75%}}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
 </head><body><nav><a href="${base}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>
 <main><article><h1>${esc(title)}</h1><p>Dr. Hong Xu · ${e.year}</p>${paragraphs}</article></main>
 <footer>${links(slug)}</footer>${lang === 'ko' ? `<script type="module">

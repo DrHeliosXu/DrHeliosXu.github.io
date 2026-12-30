@@ -469,8 +469,8 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
 }
 #stage:lang(ko) .scene-summary {word-break:keep-all;}
 @media (max-width:760px) {
-  #stage:is(:lang(en),:lang(fr)):not([data-scene="4"]) #sceneTitle {font-size:min(5.2vw,1.58rem);}
-  #stage:lang(de) #sceneTitle {font-size:min(6.6vw,1.58rem);}
+  #stage:is(:lang(en),:lang(fr)) #sceneTitle {font-size:clamp(1.06rem,4.9vw,1.58rem);}
+  #stage:lang(de) #sceneTitle {font-size:min(6.2vw,1.58rem);}
   #stage:lang(de) :is(.scene-summary,#topic) {font-size:min(3.9vw,.94rem);}
   #dock:lang(de) button strong {font-size:min(3.1vw,12px);}
 }

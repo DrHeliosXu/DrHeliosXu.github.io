@@ -48,11 +48,11 @@
     })();
   </script>
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./style.css?v=nav4">
-  <link rel="stylesheet" href="./hero.css?v=hero2">
+  <link rel="stylesheet" href="./style.css?v=mobile2">
+  <link rel="stylesheet" href="./hero.css?v=mobile2">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=hero2">
-  <link rel="modulepreload" href="./js/main.js?v=nav4">
+  <link rel="modulepreload" href="./js/main.js?v=mobile2">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -250,8 +250,14 @@
             ...Array.from(document.querySelectorAll('.nav-desktop a'), link => link.cloneNode(true))
           );
           // 首帧和语言切换共用同一套宽度计算，避免窄屏法语短暂换行。
+          const compactLabels = {en:{nav_works:'Works'},fr:{nav_works:'Travaux'},de:{nav_atlas:'Atlas'}}[locale];
           function fitMobileNav() {
             if (!nav.clientWidth) return;
+            for (const [key, short] of Object.entries(compactLabels || {})) {
+              const node = nav.querySelector('[data-i18n="' + key + '"]');
+              const label = innerWidth <= 760 ? short : frame.strings[key];
+              if (node.textContent !== label) node.textContent = label;
+            }
             nav.style.removeProperty('font-size');
             const style = getComputedStyle(nav);
             const available = nav.clientWidth - 2 * parseFloat(style.paddingLeft)
@@ -668,6 +674,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=nav4"></script>
+  <script type="module" src="./js/main.js?v=mobile2"></script>
 </body>
 </html>

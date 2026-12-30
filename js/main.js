@@ -2,7 +2,7 @@ import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
 import { createHero } from './hero.js?v=hero2';
-import { mountBoard, playFlow } from './board.js?v=mobile153';
+import { mountBoard, playFlow } from './board.js?v=mobile154';
 import { position, renderLab } from './strategy.js?v=de1';
 import { marketColumns, mountDesk } from './market.js?v=de1';
 import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=de1';
@@ -318,7 +318,7 @@ function selectStory(index) {
   activeStory = index;
   const next = FIELD_STORIES[(index+1) % FIELD_STORIES.length];
   fieldPicker.open = false;
-  fieldSelect.textContent = fieldOptions.children[index].textContent;
+  fieldSelect.textContent = story.mobileTab?.[lang] ?? fieldOptions.children[index].textContent;
   Array.from(fieldOptions.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   for (const tab of fieldTabs.children) {
     const current = Number(tab.dataset.openStory)===index;
