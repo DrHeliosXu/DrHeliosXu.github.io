@@ -213,25 +213,25 @@
         [
           "Materials",
           "Carbon fibre scale",
-          "A Droplet of Water",
+          "Physics of a Drop of Water",
           "Does water cross carbon-fibre pores as liquid or vapour?"
         ],
         [
           "Devices",
           "Fuel cell stack scale",
-          "A Gram of Platinum",
+          "Electrochemistry of 1 g of Platinum",
           "Can a hydrogen truck go further with less platinum?"
         ],
         [
           "Energy systems",
           "Industrial scale",
-          "A Tank of Hydrogen",
+          "Economics of a Cylinder of H₂",
           "From green power to green hydrogen, where do costs arise?"
         ],
         [
           "Climate & energy transition",
           "Planetary scale",
-          "A Planet in Transition",
+          "A Planet’s Energy Transition",
           "After oil, which minerals will the world rely on?"
         ],
         [
@@ -242,10 +242,10 @@
         ]
       ],
       "chapters": [
-        "X-ray Physics",
-        "Electrochemistry",
-        "Techno-Economics",
-        "Political Economy",
+        "",
+        "",
+        "",
+        "",
         "Philosophy"
       ],
       "notes": [
@@ -253,6 +253,12 @@
         "The scale refers to the fuel cell stack. The membrane is coated on both sides with catalyst layers, illustrated here by platinum on carbon (Pt/C). The highlights indicate the coating, with no implied particle size. The gaps and layer thicknesses are exaggerated for readability. Seals and clamping hardware are simplified.",
         "The kilometre scale describes the site and surrounding generation assets. Distances are compressed. Wind and solar power supply both the electrolyser and the AI data center. The latter uses renewable electricity directly. The illustrative park is placed in northern Munich. The map follows OpenStreetMap roads, with simplified building envelopes and some estimated heights. It does not represent an actual facility.",
         "Earth is about 12,700 km across. Munich, Zürich, Paris, Beijing and Shanghai are positioned by latitude and longitude. The aircraft travel from Shanghai to Paris and from Zürich to Beijing. Drag the globe to change the view. NASA Blue Marble, GIBS and Black Marble provide surface, cloud and light textures. Clouds move with latitude-dependent winds. Precipitation falls toward Earth’s centre and lightning spreads within the cloud deck. Heights and weather evolution are exaggerated. No live weather or climate forecast is shown. Flight paths, travel times and scale changes are stylized."
+      ],
+      "mobileQuestions": [
+        "In the pores: liquid or vapour?",
+        "Less platinum, more range?",
+        "What drives the cost of green H₂?",
+        "After oil, which minerals will matter?"
       ]
     },
     "fr": {
@@ -271,25 +277,25 @@
         [
           "Matériaux",
           "Fibre de carbone",
-          "Une goutte d’eau",
-          "Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?"
+          "Physique d’une goutte d’eau",
+          "Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?"
         ],
         [
           "Pile",
           "Pile à combustible",
-          "Un gramme de platine",
+          "Électrochimie de 1 g de platine",
           "Un camion à hydrogène peut-il aller plus loin avec moins de platine ?"
         ],
         [
           "Systèmes énergétiques",
           "Échelle industrielle",
-          "Un réservoir d’hydrogène",
+          "Économie d’une bouteille d’H₂",
           "De l’électricité verte à l’hydrogène vert, d’où viennent les coûts ?"
         ],
         [
           "Climat et transition énergétique",
           "Échelle planétaire",
-          "Une planète en transition",
+          "Transition énergétique d’une planète",
           "Après le pétrole, de quels minéraux dépendrons-nous ?"
         ],
         [
@@ -300,10 +306,10 @@
         ]
       ],
       "chapters": [
-        "Physique des rayons X",
-        "Électrochimie",
-        "Analyse technico-économique",
-        "Économie politique",
+        "",
+        "",
+        "",
+        "",
         "Philosophie"
       ],
       "notes": [
@@ -333,7 +339,13 @@
         "Pause tour": "Pause",
         "Beijing": "Pékin",
         "Zurich": "Zurich"
-      }
+      },
+      "mobileQuestions": [
+        "Dans les pores : liquide ou vapeur ?",
+        "Moins de platine, plus d’autonomie ?",
+        "Que coûte l’hydrogène vert ?",
+        "Après le pétrole, quels minerais ?"
+      ]
     },
     "sources": [
       {
@@ -353,6 +365,86 @@
         "NASA · Night": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
         "NASA GIBS": "https://www.earthdata.nasa.gov/data/tools/gibs"
       }
-    ]
+    ],
+    "de": {
+      "link": "Zur Startseite",
+      "note": "Zur Darstellung",
+      "close": "Schließen",
+      "angles": "Tatsächliche Brechungswinkel",
+      "ruler": "Durch die Maßstäbe gleiten",
+      "marks": "Beschriftung",
+      "immerse": "Vollbild",
+      "exit": "Vollbild verlassen",
+      "prev": "Vorige Szene",
+      "next": "Nächste Szene",
+      "reset": "Zum Anfang",
+      "chapters": [
+        "",
+        "",
+        "",
+        "",
+        "Philosophie"
+      ],
+      "scenes": [
+        [
+          "Material",
+          "Kohlenstofffaser",
+          "Physik eines Wassertropfens",
+          "Wie fließt Wasser durch Poren?"
+        ],
+        [
+          "Bauteile",
+          "Brennstoffzellenstapel",
+          "Elektrochemie von 1 g Platin",
+          "Weiter mit weniger Platin?"
+        ],
+        [
+          "Energie",
+          "Industrie",
+          "Ökonomie einer Flasche H₂",
+          "Was kostet grüner Wasserstoff?"
+        ],
+        [
+          "Klima und Energie",
+          "Erde",
+          "Energiewende eines Planeten",
+          "Was kommt nach dem Öl?"
+        ],
+        [
+          "",
+          "",
+          "Die Welt im Tropfen",
+          "Am Anfang war ein Tropfen."
+        ]
+      ],
+      "notes": [
+        "Ein Klick auf den Tropfen wiederholt den Lichtimpuls. Ziehen Sie den Tropfen zur Seite oder nach oben und lassen Sie ihn los. Der Impuls ist von Synchrotronexperimenten inspiriert. Hier zerlegt ein Wassertropfen sichtbares weißes Licht in seine Spektralfarben.\n\nDie Strahlen werden an der Kugelkappe zweimal gebrochen. Treffen sie auf das Faservlies, enden sie dort. Zur besseren Sichtbarkeit sind die Winkelunterschiede bis zu 48-fach vergrößert, kleine stärker als große. Unten lässt sich die tatsächliche Streuung einstellen. Die kurzen Striche zeigen den Fortschritt. Der Maßstab bezieht sich auf den Faserdurchmesser (etwa 6–8 µm), nicht auf Tropfengröße oder Kontaktwinkel.\n\nIn meiner Dissertation verfolgte ich mit Synchrotron-Röntgentomografie, wie sich flüssiges Wasser in einer laufenden Brennstoffzelle räumlich und zeitlich verteilt.",
+        "Ein Brennstoffzellenstapel misst einige Dezimeter. Auf beiden Seiten der Protonenaustauschmembran liegt eine Katalysatorschicht, hier Platin auf Kohlenstoff (Pt/C). Die Lichtpunkte markieren die Schicht, nicht die Größe einzelner Platinpartikel. Abstände und Schichtdicken sind vergrößert, Dichtungen und Befestigungen vereinfacht. Die Einbaulage variiert je nach Fahrzeug.",
+        "Der Industriepark und die umliegenden Wind- und Solaranlagen erstrecken sich über mehrere Kilometer. Die Abstände zwischen Windrädern, Hallen, Tanks und Straßen sind verkürzt. Wind und Sonne liefern Strom für die Elektrolyse und direkt für das KI-Rechenzentrum. Der fiktive Standort nördlich von München dient der Orientierung beim Zoomen. Das Straßennetz stammt von OpenStreetMap. Gebäude sind vereinfacht, Höhen teils geschätzt.",
+        "Die Erde hat einen Durchmesser von rund 12.700 km. Der Zoom führt über München und das nördliche Alpenvorland. München, Zürich, Paris, Peking und Shanghai liegen an ihren geografischen Koordinaten. Zwei Flugzeuge fliegen von Shanghai nach Paris und von Zürich nach Peking. Ziehen Sie die Erde, um die Perspektive zu ändern.\n\nOberfläche und Wolken stammen aus NASA Blue Marble, regionale Aufnahmen aus NASA GIBS und Nachtlichter aus Black Marble. Wolken ziehen je nach Höhe und Breitenlage unterschiedlich schnell. Stürme in Äquatornähe und Schneefall in hohen Breiten ändern sich mit ihnen. Niederschlag fällt zum Erdmittelpunkt, Blitze verzweigen sich entlang der Wolken. Wolkenhöhe, Wetterdynamik, Flugbahnen, Geschwindigkeit und Zoom sind zur Veranschaulichung angepasst. Die Szene zeigt weder Livewetter noch eine Klimaprognose."
+      ],
+      "labels": {
+        "Water": "Wasser",
+        "Carbon fibre": "Kohlenstofffaser",
+        "Gas diffusion layer": "Gasdiffusionsschicht",
+        "Catalyst-coated membrane": "Katalysatorbeschichtete Membran",
+        "Platinum catalyst": "Platinkatalysator",
+        "Bipolar plate": "Bipolarplatte",
+        "Fuel cell stack": "Brennstoffzellenstapel",
+        "Hydrogen tanks": "Wasserstofftanks",
+        "Electrolysis": "Elektrolyse",
+        "AI Data Center": "KI-Rechenzentrum",
+        "GREEN POWER": "ÖKOSTROM",
+        "Truck refuelling": "Lkw-Betankung",
+        "Hydrogen hub": "Wasserstoffzentrum",
+        "CONCEPT SITE": "MODELLSTANDORT",
+        "Carbon paper to single cell": "Vom Kohlepapier zur Einzelzelle",
+        "Stack integration": "Montage des Stapels",
+        "Play tour": "Rundgang starten",
+        "Pause tour": "Rundgang anhalten",
+        "Beijing": "Peking",
+        "Zurich": "Zürich"
+      }
+    }
   }
 }

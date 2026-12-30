@@ -22,6 +22,7 @@ const copy = {
   zh:['联系我','世界之大，为何我们相遇','邮件','领英','微信','访客','距离','足迹'],
   tw:['聯繫我','世界之大，為何我們相遇','郵件','領英','微信','訪客','距離','足跡'],
   en:['Contact Me','Destiny Lights Our Way','Email','LinkedIn','WeChat','Visitor','Distance','Travels'],
+  de:['Kontakt','Schön, dass Sie hier sind','E-Mail','LinkedIn','WeChat','Gäste','Distanz','Reisen'],
   fr:['Contactez-moi','Le destin nous a réunis','E-mail','LinkedIn','WeChat','Visiteur','Distance','Voyages']
 };
 const signs = {
@@ -30,6 +31,7 @@ const signs = {
   zh:'摩羯 水瓶 双鱼 白羊 金牛 双子 巨蟹 狮子 处女 天秤 天蝎 射手',
   tw:'摩羯 水瓶 雙魚 白羊 金牛 雙子 巨蟹 獅子 處女 天秤 天蠍 射手',
   en:'Capricorn Aquarius Pisces Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius',
+  de:'Steinbock Wassermann Fische Widder Stier Zwillinge Krebs Löwe Jungfrau Waage Skorpion Schütze',
   fr:'Capricorne Verseau Poissons Bélier Taureau Gémeaux Cancer Lion Vierge Balance Scorpion Sagittaire'
 };
 const home = {city:'Frankfurt',code:'DE',coords:[50.11,8.71],zone:'Europe/Berlin'};
@@ -52,6 +54,10 @@ function calendar(date) {
   if (lang === 'en' || lang === 'fr') {
     const season = data.terms[lang==='en'?1:2][index];
     return [season, signName].filter(Boolean).join(' - ');
+  }
+  if (lang === 'de') {
+    const terms = 'Kleine Kälte|Große Kälte|Frühlingsanfang|Regenwasser|Erwachen der Insekten|Frühlingsäquinoktium|Klar und hell|Kornregen|Sommeranfang|Kleine Fülle|Ährenbildung|Sommersonnenwende|Kleine Hitze|Große Hitze|Herbstanfang|Ende der Hitze|Weißer Tau|Herbstäquinoktium|Kalter Tau|Erster Frost|Winteranfang|Kleiner Schnee|Großer Schnee|Wintersonnenwende';
+    return [terms.split('|')[index], signName].filter(Boolean).join(' · ');
   }
   if (lang === 'ko') {
     const terms = '소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지';
@@ -137,7 +143,7 @@ async function weather(place) {
     if (entry.current && Date.now()-entry.at < 3600000) return paint(entry.current,true);
     sky?.replaceChildren();
     if (isMap) { temp.textContent = ''; return; }
-    temp.textContent = {ko:'[날씨 정보 없음]',ja:'[天気情報なし]',zh:'[天气暂不可用]',tw:'[天氣暫不可用]',en:'[Weather unavailable]',fr:'[Météo indisponible]'}[lang];
+    temp.textContent = {ko:'[날씨 정보 없음]',ja:'[天気情報なし]',zh:'[天气暂不可用]',tw:'[天氣暫不可用]',en:'[Weather unavailable]',de:'[Keine Wetterdaten]',fr:'[Météo indisponible]'}[lang];
   }
 }
 
@@ -160,8 +166,8 @@ function render(i, source) {
   let timeZone = source.zone || zones[source.code];
   try { new Intl.DateTimeFormat('en',{timeZone}); }
   catch { timeZone = zones[source.code] || 'UTC'; }
-  const hour = lang==='en'||lang==='fr' ? '2-digit' : 'numeric';
-  const place = {...source,zone:timeZone,row,date:new Intl.DateTimeFormat('sv-SE',{timeZone}),time:new Intl.DateTimeFormat(lang==='ko'?'ko-KR':lang==='ja'?'ja-JP':'en-US',{timeZone,hour,minute:'2-digit',second:'2-digit',hour12:lang!=='ja'})};
+  const hour = lang==='en'||lang==='fr'||lang==='de' ? '2-digit' : 'numeric';
+  const place = {...source,zone:timeZone,row,date:new Intl.DateTimeFormat('sv-SE',{timeZone}),time:new Intl.DateTimeFormat(lang==='ko'?'ko-KR':lang==='ja'?'ja-JP':lang==='de'?'de-DE':'en-US',{timeZone,hour,minute:'2-digit',second:'2-digit',hour12:lang!=='ja'&&lang!=='de'})};
   places[i] = place;
   row.querySelector('.flag-ico').innerHTML = i === 0 ? flag('EU') : source.code ? flag(source.code) : '';
   row.querySelector('h3 span:last-child').textContent = copy[lang][i];

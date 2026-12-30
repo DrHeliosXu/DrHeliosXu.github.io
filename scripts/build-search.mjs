@@ -27,12 +27,13 @@ const dictionary = data('tongwen');
 const works = data('works.default').filter(w=>w.Type==='Academic_Article').reverse();
 const template = read('index.html');
 const traditional = s => s.replace(/[\u3400-\u9fff]/g,c=>dictionary[c]||c).replaceAll('之余','之餘');
-const tags = {en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr',ja:'ja',ko:'ko'};
+const tags = {de:'de',en:'en',zh:'zh-Hans',tw:'zh-Hant',fr:'fr',ja:'ja',ko:'ko'};
 const languages = orderedLanguages(LANG_META).filter(([key]) => Object.hasOwn(routes,key));
 const descriptions = {
   ko:'취리히 연방공대에서 박사 학위를 받은 쉬홍의 연구와 발자취. 에너지 소재부터 수소 산업과 핵심 광물, 중국과 유럽의 에너지 정책까지.',
   ja:'チューリヒ工科大学で博士号を取得した徐泓の研究と歩み。エネルギー材料から水素産業、重要鉱物、欧州と中国のエネルギー政策まで。',
   en:'Dr. Hong Xu, ETH Zurich PhD, connects energy materials research with hydrogen strategy, critical minerals and energy policy in China and Europe.',
+  de:'Hong Xu verbindet Materialforschung, Industriestrategie und Energiepolitik in China und Europa. Promoviert an der ETH Zürich.',
   fr:'Docteur de l’ETH Zurich, Hong Xu relie la recherche sur les matériaux aux stratégies industrielles et aux politiques de l’énergie en Chine et en Europe.',
   zh:'徐泓博士，苏黎世联邦理工新能源博士，研究涵盖新能源材料、关键矿产、氢能产业战略、技术经济分析与中欧能源政策。',
   tw:'徐泓博士，蘇黎世聯邦理工新能源博士，研究涵蓋新能源材料、關鍵礦產、氫能產業戰略、技術經濟分析與中歐能源政策。'
@@ -82,7 +83,7 @@ fs.writeFileSync('_site/index.html', `<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Dr. Hong Xu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="module">
-  import {routes, aliases, preferredLocale, defaultLocale} from '/js/language-order.mjs?v=3';
+  import {routes, aliases, preferredLocale, defaultLocale} from '/js/language-order.mjs?v=4';
   const url = new URL(location.href);
   const requested = (url.searchParams.get('lang') || '').toLowerCase();
   let lang = Object.hasOwn(aliases, requested) ? aliases[requested] : preferredLocale(navigator);
@@ -168,7 +169,7 @@ for (const [lang,base] of Object.entries(routes)) {
   fill('fieldStories',FIELD_STORIES.filter(s=>!s.hidden).map(s=>'<article><h3>'+esc(local(s.title))+'</h3>'+s.sides.map(x=>'<p>'+esc(local(x.body))+'</p>').join('')+'</article>').join(''));
   fill('atlasReading',CV_STAGES.flatMap(s=>[s.academia,s.industry]).map(c=>'<p>'+esc(local(c.org))+' · '+esc(local(c.role))+'</p>').join(''));
   fill('worksList','<noscript>'+works.map(w=>{
-    const title=esc(lang==='zh'?w.Title_CN || w.Title_EN:lang==='tw'?traditional(w.Title_CN || w.Title_EN):lang==='ko'?(w.Title_KR || w.Title_EN):lang==='ja'?(w.Title_JP || w.Title_EN):w.Title_EN);
+    const title=esc(lang==='zh'?w.Title_CN || w.Title_EN:lang==='tw'?traditional(w.Title_CN || w.Title_EN):lang==='de'?(w.Title_DE || w.Title_EN):lang==='ko'?(w.Title_KR || w.Title_EN):lang==='ja'?(w.Title_JP || w.Title_EN):w.Title_EN);
     return '<p>'+esc(w.Year)+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
   }).join('')+'</noscript>');
   const scene=local(data('hero').HERO).scenes[0];

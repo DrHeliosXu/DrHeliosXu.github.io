@@ -33,6 +33,7 @@ export function normalizeWorks(rows) {
         !(row.Title_CN || row.Title_EN)) throw new Error('成果条目不完整');
     const localize = key => ({
       zh: String(row[key + '_CN'] || row[key + '_EN'] || '').trim(),
+      de: String(row[key + '_DE'] ?? '').trim() || String(row[key + '_EN'] || row[key + '_CN'] || '').trim(),
       ko: String(row[key + '_KR'] ?? '').trim() || String(row[key + '_EN'] || row[key + '_CN'] || '').trim(),
       ja: String(row[key + '_JP'] ?? '').trim() || String(row[key + '_EN'] || row[key + '_CN'] || '').trim(),
       en: String(row[key + '_EN'] || row[key + '_CN'] || '').trim()

@@ -52,7 +52,7 @@ for (const row of works) {
 }
 const validated = normalizeWorks(works);
 if (validated.length !== works.length) throw new Error('成果编号重复');
-for (const suffix of ['CN','FR','JP','KR']) {
+for (const suffix of ['CN','FR','JP','KR','DE']) {
   const missing = works.filter(row => row.Remarks_EN && !String(row['Remarks_' + suffix] || '').trim());
   if (missing.length) console.warn('缺少 Remarks_' + suffix + '，使用英文：', missing.map(row => row.ID));
 }

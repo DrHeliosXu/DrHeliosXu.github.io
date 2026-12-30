@@ -1,6 +1,6 @@
 // 菜单和静态页共用顺序。只排列已有语言，不为尚未发布的版本生成入口。
-export const routes = {en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
-export const aliases = {en:'en', fr:'fr', jp:'ja', ja:'ja', kr:'ko', ko:'ko', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
+export const routes = {de:'/de/', en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
+export const aliases = {de:'de', en:'en', fr:'fr', jp:'ja', ja:'ja', kr:'ko', ko:'ko', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
 const unLanguages = ['zh', 'en', 'fr', 'es', 'ru', 'ar'];
 // 顺序用于无匹配浏览器语言的访客。未上线的语言不会生成菜单项或跳转目标。
 const regional = {

@@ -15,7 +15,7 @@ export function marketColumns(item, active) {
 
 export function mountDesk(desk,item,state,lang,graph,board,render) {
   const m = item.market;
-  const number = value => value.toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:2});
+  const number = value => value.toLocaleString(lang==='de'?'de-DE':lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:2});
   desk.innerHTML = `
     <div class="bench">
       <strong>${m.bench[lang]}</strong>

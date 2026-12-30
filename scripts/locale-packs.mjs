@@ -22,7 +22,7 @@ function select(value, lang, traditional) {
 
 function localPlaces(footer, regions, lang) {
   const index = {zh:0,tw:1,fr:2}[lang];
-  const names = lang === 'ja' ? footer.citiesJA : lang === 'ko' ? footer.citiesKO :
+  const names = lang === 'de' ? footer.citiesDE : lang === 'ja' ? footer.citiesJA : lang === 'ko' ? footer.citiesKO :
     Object.fromEntries(Object.entries(footer.cities).map(([city, labels]) => [city, labels[index]]));
   const places = {};
   for (const [code, {city, coords, zone, labels}] of Object.entries(regions)) {

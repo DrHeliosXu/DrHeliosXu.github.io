@@ -247,7 +247,7 @@ html:not([data-theme=dark]) .site-header.is-light {
   filter: none;
 }
 
-html:is(:lang(en),:lang(fr)) :is(.brand-zh,[data-i18n="hero_name_alt"],#about [data-i18n="hong_other"]) {display:none;}
+html:is(:lang(en),:lang(fr),:lang(de)) :is(.brand-zh,[data-i18n="hero_name_alt"],#about [data-i18n="hong_other"]) {display:none;}
 .brand-label {
   opacity:0;
   pointer-events:none;
@@ -582,31 +582,31 @@ html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
 html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
 .hong-story p {font:400 1rem/1.82 var(--font-sans);text-wrap:pretty;}
 .hong-story p+p {margin-top:.5rem;}
-.hong-story:is(:lang(en),:lang(fr)) p {font-size:.92rem;line-height:1.55;}
-.hong-story:is(:lang(en),:lang(fr)) p+p {margin-top:.75rem;}
+.hong-story:is(:lang(en),:lang(fr),:lang(de)) p {font-size:.92rem;line-height:1.55;}
+.hong-story:is(:lang(en),:lang(fr),:lang(de)) p+p {margin-top:.75rem;}
 /* 双栏首行扣除上半行距，保留其余行的阅读节奏。 */
 @media(min-width:761px) {
   .hong-story:is(:lang(zh),:lang(ja),:lang(ko)) p {text-align:justify;text-align-last:left;}
   .hong-story:is(:lang(zh),:lang(ja),:lang(ko)) p:first-child {margin-top:calc(.45em - .5lh);}
 }
 @media(min-width:900px) {
-  .hong-story:is(:lang(en),:lang(fr)) p {text-align:justify;text-align-last:left;hyphens:auto;}
-  .hong-story:is(:lang(en),:lang(fr)) p:first-child {margin-top:calc(.36em - .5lh);}
+  .hong-story:is(:lang(en),:lang(fr),:lang(de)) p {text-align:justify;text-align-last:left;hyphens:auto;}
+  .hong-story:is(:lang(en),:lang(fr),:lang(de)) p:first-child {margin-top:calc(.36em - .5lh);}
 }
 @media(min-width:761px) {
-  .hong-profile:is(:lang(en),:lang(fr)) {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,3rem);}
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,3rem);}
 }
 @media(min-width:761px) and (max-width:1079px) {
-  .hong-profile:is(:lang(en),:lang(fr)) {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);}
-  .hong-profile:is(:lang(en),:lang(fr)) .hong-story p {font-size:.875rem;line-height:1.5;}
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);}
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) .hong-story p {font-size:.875rem;line-height:1.5;}
 }
 @media(min-width:761px) and (max-width:899px) {
-  .hong-profile:is(:lang(en),:lang(fr)) {grid-template-columns:minmax(0,1fr);row-gap:1.25rem;}
-  .hong-profile:is(:lang(en),:lang(fr)) .hong-story {order:0;}
-  .hong-profile:is(:lang(en),:lang(fr)) figure > img {
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) {grid-template-columns:minmax(0,1fr);row-gap:1.25rem;}
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) .hong-story {order:0;}
+  .hong-profile:is(:lang(en),:lang(fr),:lang(de)) figure > img {
     flex:none;height:auto;min-height:0;aspect-ratio:16/9;object-position:center;
   }
-  #about #hongName:is(:lang(en),:lang(fr)) {font-size:1.55rem;flex:none;}
+  #about #hongName:is(:lang(en),:lang(fr),:lang(de)) {font-size:1.55rem;flex:none;}
 }
 #about .section-header-row {align-items:center;margin-bottom:var(--topic-gap);}
 #about #hongLogos {width:auto;gap:22px;margin:0 0 0 auto;height:auto;}
@@ -629,7 +629,7 @@ html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
   #about .section-header-row {position:relative;margin-bottom:1.2rem;--eth-width:48px;}
   #about .element-title-group {width:100%;}
   #hongName {padding-right:calc(var(--eth-width) + 8px);white-space:nowrap;}
-  #hongName:is(:lang(en),:lang(fr)) {font-size:1.28rem;}
+  #hongName:is(:lang(en),:lang(fr),:lang(de)) {font-size:1.28rem;}
   #about #hongLogos {position:absolute;right:0;top:0;width:var(--eth-width);height:26px;margin:0;}
   /* 在原图 ETH 与 Zurich 的间隙裁切，保留原始比例。 */
   #hongLogos a.org-logo-item {max-width:100%;aspect-ratio:214/83!important;overflow:hidden;}
@@ -639,7 +639,7 @@ html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
 @media(max-width:950px){
   .hong-profile figcaption {font-size:.75rem;padding:2rem .7rem .5rem;gap:.4rem;}
   .hong-story p {font-size:.94rem;line-height:1.7;}
-  .hong-story:is(:lang(en),:lang(fr)) p {line-height:1.55;}
+  .hong-story:is(:lang(en),:lang(fr),:lang(de)) p {line-height:1.55;}
 }
 @media(max-width:760px){
   .hong-profile {grid-template-columns:1fr;row-gap:1.3rem;}
@@ -663,7 +663,7 @@ html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
 @media(max-width:320px){
   #about .section-header-row {--eth-width:38px;}
   #about #hongName {font-size:1.22rem;}
-  #about #hongName:is(:lang(en),:lang(fr)) {font-size:1.05rem;}
+  #about #hongName:is(:lang(en),:lang(fr),:lang(de)) {font-size:1.05rem;}
 }
 @media(min-width:321px) and (max-width:349px){
   #about #hongName {font-size:1.18rem;}
@@ -960,7 +960,7 @@ html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
   .scale-story figcaption {margin-top:.75rem;}
 }
 @media(min-width:1080px) and (max-width:1239px) {
-  .research-tabs:is(:lang(en),:lang(fr)) {width:100%;border-bottom:1px solid var(--hairline-strong);}
+  .research-tabs:is(:lang(en),:lang(fr),:lang(de)) {width:100%;border-bottom:1px solid var(--hairline-strong);}
 }
 @media (max-width:1079px) {
   .section-block {--topic-size:1.63rem;}
@@ -975,7 +975,7 @@ html[data-locale] #biography:not([data-ready]) {visibility:hidden;}
 }
 @media (max-width:760px) {
   .section-block {--topic-size:1.25rem;--topic-gap:.85rem;}
-  .section-block:is(:lang(en),:lang(fr)) {--topic-size:1.125rem;}
+  .section-block:is(:lang(en),:lang(fr),:lang(de)) {--topic-size:1.125rem;}
   .section-block:lang(ko) {--topic-size:min(4.5vw, 1.25rem);}
   :is(#about,#publications,#game):lang(ko) .section-lead {font-size:min(4.1vw, 1.25rem);letter-spacing:-.035em;}
   .section-block:lang(ja) {--topic-size:clamp(1rem, 5.12vw, 1.25rem);}
@@ -1453,6 +1453,23 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 }
 :is(#atlas,#publications,#essays) .section-header-row {margin-bottom:var(--topic-gap);}
 .section-lead {margin-bottom:var(--topic-gap);text-wrap:wrap;}
+.lead-short {display:none;}
+@media (max-width:1080px) {
+  #about .lead-full {display:none;}
+  #about .lead-short {display:inline;}
+  #teaGraph.brief:lang(de) .tea-river button span {margin-inline:2px;hyphens:auto;}
+}
+@media (min-width:761px) and (max-width:1100px) {
+  #teaCases:lang(de) .case-full {display:none;}
+  #teaCases:lang(de) .case-short {display:inline;}
+  #caseLabel:lang(de) {flex-shrink:0;}
+}
+@media (max-width:760px) {
+  .lead-full {display:none;}
+  .lead-short {display:inline;}
+  :lang(de):is(.section-lead,.field-title) {font-size:min(4.35vw,1.125rem);letter-spacing:-.012em;}
+  #about :lang(de)[data-i18n="hong_role"] {font-size:min(3.75vw,.875rem);}
+}
 
 /* 跨国手记：稳定的选篇区与独立的双页阅读区。 */
 #scale .section-header-row {flex-wrap:wrap;}
@@ -1644,7 +1661,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 }
 @media(max-width:355px) {
   .section-block {--topic-size:1.125rem;}
-  .section-block:is(:lang(en),:lang(fr)) {--topic-size:1.0625rem;}
+  .section-block:is(:lang(en),:lang(fr),:lang(de)) {--topic-size:1.0625rem;}
   #scale .section-heading:not(:is(:lang(zh),:lang(ja),:lang(ko))) {font-size:1.55rem;}
   #scale .field-picker:not(:is(:lang(zh),:lang(ja),:lang(ko))) {width:6.7rem;}
   #scale .field-picker:lang(en) {width:10rem;}
@@ -1828,11 +1845,11 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 }
 #teaCases .case-short {display:none;}
 @media(min-width:761px) {
-  .case-picker:is(:lang(en),:lang(fr)) {
+  .case-picker:is(:lang(en),:lang(fr),:lang(de)) {
     gap:clamp(.65rem, calc(4vw - 1.25rem), 1.55rem);
     justify-content:flex-end;
   }
-  .case-picker:is(:lang(en),:lang(fr)) :is(#fieldTabs,#teaCases) {
+  .case-picker:is(:lang(en),:lang(fr),:lang(de)) :is(#fieldTabs,#teaCases) {
     flex:0 1 auto;width:auto;margin-inline:0;gap:inherit;justify-content:flex-start;
   }
 }
@@ -2196,7 +2213,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 }
 
 @media(min-width:1025px) and (max-width:1100px) {
-  .metrics-strip:is(:lang(en),:lang(fr)) .metric-part {padding-inline:0;}
+  .metrics-strip:is(:lang(en),:lang(fr),:lang(de)) .metric-part {padding-inline:0;}
 }
 .metric-cell {
   display: flex;
@@ -2369,11 +2386,11 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 #worksDomainFilters { margin-left:auto; justify-content: flex-end; }
 #worksDomainMenu { display:none; }
 @media(min-width:761px) {
-  .works-filters:is(:lang(en),:lang(fr)) {container-type:inline-size;}
-  .works-filters:is(:lang(en),:lang(fr)) .wf-pill {padding-inline:.34rem;}
+  .works-filters:is(:lang(en),:lang(fr),:lang(de)) {container-type:inline-size;}
+  .works-filters:is(:lang(en),:lang(fr),:lang(de)) .wf-pill {padding-inline:.34rem;}
   @container (max-width: 1080px) {
-    .works-filters:is(:lang(en),:lang(fr)) #worksDomainFilters {display:none;}
-    .works-filters:is(:lang(en),:lang(fr)) #worksDomainMenu {display:block;}
+    .works-filters:is(:lang(en),:lang(fr),:lang(de)) #worksDomainFilters {display:none;}
+    .works-filters:is(:lang(en),:lang(fr),:lang(de)) #worksDomainMenu {display:block;}
   }
 }
 @media (max-width:760px) {
@@ -2882,8 +2899,8 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
 .ft-link { display:flex; align-items:baseline; gap:.4rem; }
 .ft-key { flex:0 0 3.5em; color:var(--key); }
 :is(:lang(ko),:lang(ja)) .ft-key {flex-basis:5em;}
-:is(:lang(en),:lang(fr)) .ft-key { flex-basis:5em; }
-:is(:lang(en),:lang(fr)) #weatherGuest .ft-key { flex-basis:6.5em; }
+:is(:lang(en),:lang(fr),:lang(de)) .ft-key { flex-basis:5em; }
+:is(:lang(en),:lang(fr),:lang(de)) #weatherGuest .ft-key { flex-basis:6.5em; }
 .ft-link a { color:var(--link); position:relative; min-width:0; }
 .ft-link a[href^="https"] { padding-right:1.25em; }
 .ft-link a[href^="https"]::after { content:"↗"; position:absolute; right:0; bottom:0; opacity:0; transition:opacity .2s; }
@@ -3034,7 +3051,7 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .w-venue { font-size:.75rem; line-height:1.35; }
   .work-row:not(:is(:lang(zh),:lang(ja),:lang(ko))) .w-title {font-size:.78125rem;}
   .work-row:not(:is(:lang(zh),:lang(ja),:lang(ko))) .w-venue {font-size:.71875rem;}
-  .work-row:is(:lang(en),:lang(fr)):not(.expanded) .w-title {
+  .work-row:is(:lang(en),:lang(fr),:lang(de)):not(.expanded) .w-title {
     display:-webkit-box;
     -webkit-box-orient:vertical;
     -webkit-line-clamp:2;
@@ -3084,7 +3101,6 @@ body:has(.essay-modal[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .site-header { --nav-box:22px; }
   .header-actions #langBtn { padding-inline:6px; gap:5px; font-size:12px; }
-  #langBtn .flag-ico { width:15px; height:10px; }
   #langBtn .lang-chevron { width:10px; height:10px; }
   .header-actions #themeBtn span { width:13px; height:13px; }
   .header-actions .lang-btn::before { inset-block:-11px; }
@@ -3105,8 +3121,8 @@ body:has(.essay-modal[open]) { overflow: hidden; }
   .metric-lbl { font-size: .68rem; }
 }
 @media(max-width:425px) {
-  .metric-lbl:is(:lang(en),:lang(fr)) {font-size:.625rem;}
-  .metric-part:is(:lang(en),:lang(fr)) {padding-inline:.1rem;}
+  .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:.625rem;}
+  .metric-part:is(:lang(en),:lang(fr),:lang(de)) {padding-inline:.1rem;}
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -3150,14 +3166,16 @@ body:has(.essay-modal[open]) { overflow: hidden; }
 #hanjaBtn[hidden],#chineseScriptBtn[hidden] {display:none;}
 #hanjaBtn,#chineseScriptBtn {
   width:var(--nav-box); padding:0; justify-content:center;
-  font:600 .875rem/1 "PingFang TC","Microsoft JhengHei","Noto Sans CJK KR","Noto Sans TC",sans-serif;
+  font-family:inherit; line-height:1.25;
 }
-#hanjaBtn[aria-pressed=true] {font-family:var(--font-sans);}
+#langCurrentFlag {height:var(--nav-size);width:calc(1.5 * var(--nav-size));}
 @media(min-width:1025px) {
   #siteSearchBtn svg {width:16px;height:16px;}
 }
 #langCurrentLabel,#langBtn .lang-chevron {display:none;}
-.header-actions #langBtn {padding:0;width:calc(var(--nav-box) + 6px);justify-content:center;}
+/* 韩文字面略偏上，仅校正字心，不移动按钮的点击区域。 */
+#hanjaBtn[aria-pressed=true] {padding-top:2px;}
+.header-actions #langBtn {padding:0;width:var(--nav-box);justify-content:center;border:0;}
 html:has(#siteSearch[open]) {overflow:hidden;}
 #siteSearch {
   --glass:var(--search-glass);

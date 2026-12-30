@@ -62,10 +62,10 @@ const essaySlugs = {
   E005: 'lithium-hydrogen'
 };
 const essayTypes = {
-  Journey: ['经历', 'Journey', 'Parcours', '歩み', '여정'],
-  Philosophy: ['哲学', 'Philosophy', 'Philosophie', '哲学', '철학'],
-  Strategy: ['战略', 'Strategy', 'Stratégie', '戦略', '전략'],
-  Investment: ['投资', 'Investment', 'Investissement', '投資', '투자']
+  Journey: ['经历', 'Journey', 'Parcours', '歩み', '여정', 'Werdegang'],
+  Philosophy: ['哲学', 'Philosophy', 'Philosophie', '哲学', '철학', 'Philosophie'],
+  Strategy: ['战略', 'Strategy', 'Stratégie', '戦略', '전략', 'Strategie'],
+  Investment: ['投资', 'Investment', 'Investissement', '投資', '투자', 'Investitionen']
 };
 
 export function readEssayRows(text, originals) {
@@ -91,7 +91,7 @@ export function readEssayRows(text, originals) {
     const [, year, month, day] = dateParts;
     const id = Object.hasOwn(essaySlugs, key) ? essaySlugs[key] : key;
     const original = originals.find(essay => essay.id === id);
-    const localize = prefix => ({zh: value(prefix + '_CN'), en: value(prefix + '_EN'), fr: value(prefix + '_FR'), ja: value(prefix + '_JP'), ko: value(prefix + '_KR')});
+    const localize = prefix => ({zh: value(prefix + '_CN'), en: value(prefix + '_EN'), fr: value(prefix + '_FR'), ja: value(prefix + '_JP'), ko: value(prefix + '_KR'), de: value(prefix + '_DE')});
     const withFallback = translations => {
       const fallback = translations.en || translations.zh || translations.fr;
       return Object.fromEntries(Object.entries(translations).map(([locale, entry]) => [locale, entry || fallback]));
@@ -100,9 +100,9 @@ export function readEssayRows(text, originals) {
     const title = withFallback(titles);
     if (!title.en || essays.has(id)) throw new Error(key + ' 缺少标题或编号重复');
     const type = value('Type');
-    const [zh, en, fr, ja, ko] = Object.hasOwn(essayTypes, type) ? essayTypes[type] : [type, type, type, type, type];
+    const [zh, en, fr, ja, ko, de] = Object.hasOwn(essayTypes, type) ? essayTypes[type] : [type, type, type, type, type, type];
     const contents = localize('Content');
-    for (const locale of ['zh','fr','ja','ko']) {
+    for (const locale of ['zh','fr','ja','ko','de']) {
       if (!titles[locale] || (!contents[locale] && contents.en && !original?.url)) {
         console.warn('随笔 ' + key + ' 缺少 ' + locale + ' 翻译，使用回退内容。');
       }
@@ -112,11 +112,12 @@ export function readEssayRows(text, originals) {
     const body = url ? undefined : Object.fromEntries(Object.entries(withFallback(contents))
       .map(([locale, entry]) => [locale, entry.split(/\r?\n+/).map(line => line.trim()).filter(Boolean)]));
     if (!url && !body.en.length) throw new Error(key + ' 缺少随笔正文');
-    const excerpt = original?.excerpt || (body && Object.fromEntries(Object.entries(body).map(([locale, paragraphs]) => {
+    const excerpt = body ? Object.fromEntries(Object.entries(body).map(([locale, paragraphs]) => {
+      if (original?.excerpt?.[locale] && locale !== 'de') return [locale, original.excerpt[locale]];
       const first = paragraphs[0];
       return [locale, first.length > 150 ? first.slice(0, 150) + '…' : first];
-    })));
-    essays.set(id, {id, year, month, day, title, tag:type ? {zh,en,fr,ja,ko} : original?.tag || {zh,en,fr,ja,ko}, url, body, excerpt,
+    })) : original?.excerpt;
+    essays.set(id, {id, year, month, day, title, tag:type ? {zh,en,fr,ja,ko,de} : original?.tag || {zh,en,fr,ja,ko,de}, url, body, excerpt,
       svg:original?.svg});
   }
   if (!essays.size) throw new Error('随笔表没有可用条目');
@@ -129,7 +130,7 @@ export async function readWorkRows(text, loadRange) {
   const indices = fields.map(key => names.indexOf(key));
   if (indices.includes(-1)) throw new Error('成果表缺少列');
   const optionalFields = names.map((key, index) => [key, index])
-    .filter(([key]) => /^(Title|Author|Platform)_(JP|KR)$/.test(key) || key === 'Remarks' || /^Remarks_(CN|EN|FR|JP|KR)$/.test(key));
+    .filter(([key]) => /^(Title|Author|Platform)_(JP|KR|DE)$/.test(key) || key === 'Remarks' || /^Remarks_(CN|EN|FR|JP|KR|DE)$/.test(key));
   const records = rows.map(({ c }) => Object.fromEntries([
     ...fields.map((key, i) => [key, c[indices[i]]?.v ?? '']),
     ...optionalFields.map(([key, index]) => [key, c[index]?.v ?? ''])

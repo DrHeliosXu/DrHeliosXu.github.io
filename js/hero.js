@@ -95,9 +95,14 @@ export function createHero(data, readHeading = value => value) {
     button.title=value;
     button.setAttribute('aria-label',value);
   }
+  const narrowHero = matchMedia('(max-width:760px)');
+  narrowHero.addEventListener('change', () => {
+    if (text?.mobileQuestions?.[current]) paint(current);
+  });
   function paint(index) {
     current=index;
-    const [,measure,heading,summary]=text.scenes[index];
+    const [,measure,heading,fullSummary]=text.scenes[index];
+    const summary = narrowHero.matches && text.mobileQuestions?.[index] || fullSummary;
     stage.dataset.scene=index;
     byId('topic').textContent=text.chapters?.[index]||'';
     byId('power').textContent=powers[index]||'';
@@ -135,6 +140,7 @@ export function createHero(data, readHeading = value => value) {
       zh:['接触角','亲水','中性','疏水'],
       tw:['接觸角','親水','中性','疏水'],
       en:['Contact angle','Hydrophilic','Neutral','Hydrophobic'],
+      de:['Kontaktwinkel','Hydrophil','Neutral','Hydrophob'],
       fr:['Angle de contact','Hydrophile','Neutre','Hydrophobe']
     }[lang];
     const state=angle.valueAsNumber<90?wet:angle.valueAsNumber>90?dry:neutral;
@@ -253,7 +259,7 @@ export function createHero(data, readHeading = value => value) {
   }
   // 仅在首屏可见时初始化和绘制，避免阅读正文时持续使用 GPU。
   window.HUD={paint,pin,both,immersive,fallback,trackPosition,angleLabel,bindWheel:bindTour,visible:()=>visible&&!failed,
-    active:()=>current,show:()=>true,en:()=>lang==='en'||lang==='fr',ruler:()=>text.ruler};
+    active:()=>current,show:()=>true,en:()=>lang==='en'||lang==='fr'||lang==='de',ruler:()=>text.ruler};
   const observer=new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     if(!visible || failed)return;
@@ -281,7 +287,7 @@ export function createHero(data, readHeading = value => value) {
       if(i===3){
         const label=text.scenes[i][0];
         const phrase=document.createElement('span');
-        phrase.textContent=lang === 'en' ? 'Energy transition' : lang === 'fr' ? 'Transition énergétique' : lang === 'ja' ? '気候変動' : lang === 'ko' ? readHeading('기후 변화') : label.slice(3);
+        phrase.textContent=lang === 'de' ? 'Klima' : lang === 'en' ? 'Energy transition' : lang === 'fr' ? 'Transition énergétique' : lang === 'ja' ? '気候変動' : lang === 'ko' ? readHeading('기후 변화') : label.slice(3);
         const prefix=document.createElement('span');
         prefix.className='climate-prefix';
         phrase.className='climate-short';

@@ -1,18 +1,22 @@
 import workFiles from './work-images.js';
-import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=3';
+import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=hanja1';
+import { createHero } from './hero.js?v=hero2';
 import { mountBoard, playFlow } from './board.js?v=mobile153';
-import { position, renderLab } from './strategy.js?v=drive149';
-import { marketColumns, mountDesk } from './market.js?v=tea118';
-import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=locale1';
+import { position, renderLab } from './strategy.js?v=de1';
+import { marketColumns, mountDesk } from './market.js?v=de1';
+import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=de1';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
-import { distanceLabel } from './distance.js?v=ko1';
-import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=local2';
+import { distanceLabel } from './distance.js?v=de1';
+import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=de1';
 
 async function readData(name) {
-  const res = await fetch(new URL('../data/' + name + '.json', import.meta.url), {cache:'no-cache'});
+  const url = new URL('../data/' + name + '.json', import.meta.url);
+  // 主动刷新时使用独立地址，避免复用浏览器预加载的旧语言包。
+  const refresh = document.documentElement.dataset.refresh;
+  if (refresh) url.searchParams.set('_refresh', refresh);
+  const res = await fetch(url, {cache:refresh ? 'reload' : 'no-cache'});
   if (!res.ok) throw new Error('无法载入：' + name);
   return res.json();
 }
@@ -172,6 +176,19 @@ function headingText(value) {
   return value.replace(/[\s.!?。！？；;：:，,、…]+$/u, '');
 }
 
+// 手机短句和完整副标题来自同一语言包，按可用宽度切换。
+function setLead(node, full, short) {
+  node.textContent = full;
+  if (!short) return;
+  const variants = [full, short].map((text, index) => {
+    const span = document.createElement('span');
+    span.className = index ? 'lead-short' : 'lead-full';
+    span.textContent = text;
+    return span;
+  });
+  node.replaceChildren(...variants);
+}
+
 function storySeal(sides) {
   const next = (activeStory + 1) % FIELD_STORIES.length;
   const label = escapeHtml(STRINGS[lang].next_story + FIELD_STORIES[next].tab[lang]);
@@ -310,7 +327,7 @@ function selectStory(index) {
   }
   fieldStories.setAttribute('aria-labelledby','fieldTab-'+story.id);
   fieldStories.innerHTML = `<article class="reading-proof" id="fieldPanel-${story.id}" aria-labelledby="proofHeading">
-    <header class="proof-head"><h3 id="proofHeading" class="field-title">${escapeHtml(readHeading(headingText(story.title[lang])))}</h3>
+    <header class="proof-head"><h3 id="proofHeading" class="field-title"></h3>
     </header>
     <div class="proof-spread">
       ${storySide(story.sides[0],0)}
@@ -320,6 +337,7 @@ function selectStory(index) {
     ${renderResearchLinks(story.links)}
     <button class="folio-end" type="button">${escapeHtml(STRINGS[lang].next_story + (next.shortTab?.[lang] ?? next.tab[lang]))} <span aria-hidden="true">→</span></button>
   </article>`;
+  setLead(document.getElementById('proofHeading'), readHeading(headingText(story.title[lang])), story.mobileLead?.[lang]);
 }
 
 
@@ -359,6 +377,7 @@ const greetingLabels = {
   ko:['도시 인사말 듣기','도시 인사말 음소거'],
   ja:['街の挨拶を再生','街の挨拶をミュート'],
   zh:['开启城市问候','静音城市问候'],tw:['開啟城市問候','靜音城市問候'],
+  de:['Stadtgrüße aktivieren','Stadtgrüße stummschalten'],
   en:['Enable city greetings','Mute city greetings'],fr:['Activer les salutations','Couper les salutations']
 };
 
@@ -437,6 +456,7 @@ const atlasLabels = {
   zh:['单城视图','全部履历','国际治理','查看左侧城市','查看右侧城市','至今'],
   tw:['單城視圖','全部履歷','國際治理','查看左側城市','查看右側城市','至今'],
   en:['By city','Full CV','Global governance','Previous cities','Next cities','Present'],
+  de:['Nach Stadt','Alle Stationen','Weltpolitik','Vorige Städte','Weitere Städte','heute'],
   fr:['Par ville','Parcours complet','Gouvernance mondiale','Villes précédentes','Villes suivantes','présent']
 };
 const tracks = ['academia','industry','governance'];
@@ -614,6 +634,8 @@ function atlasEvent([card,...followUps]) {
 
 function cityProfile(city) {
   const cards = cityCards(city.id);
+  // 苏黎世的城市卡片先列学位，再列研究经历；完整履历仍按年份排序。
+  if (city.id === 'zurich') cards.sort((a, b) => Number(!!b.education) - Number(!!a.education));
   return `<div class="atlas-profile${cards.length === 1 ? ' spacious' : ''}" data-location="${city.id}">
     <img class="atlas-skyline" src="./assets/skylines/${city.id}.webp?v=wide1" alt="" loading="lazy" decoding="async">
     ${stationBoard(city)}
@@ -808,12 +830,12 @@ function selectCase(index) {
   graph.classList.toggle('brief',brief);
   const title = document.getElementById('teaHeadline');
   title.hidden = !brief;
-  title.textContent = readHeading(item.headline?.[lang] || '');
+  setLead(title, readHeading(item.headline?.[lang] || ''), item.mobileLead?.[lang]);
   document.querySelectorAll('#teaCases button').forEach((btn,i) => btn.setAttribute('aria-pressed',String(i===index)));
   const state = position(item);
   const market = item.market;
   const headings = [...(market || TEA).headings[lang]];
-  if (brief) headings[2] = {ko:'시장과 정책',ja:'市場と政策',zh:'市场与政策',tw:'市場與政策',en:'Markets & policy',fr:'Marchés et politiques'}[lang];
+  if (brief) headings[2] = {ko:'시장과 정책',ja:'市場と政策',zh:'市场与政策',tw:'市場與政策',en:'Markets & policy',de:'Markt und Politik',fr:'Marchés et politiques'}[lang];
   const columns = market ? marketColumns(item,state.active) : item.columns;
   const desk = document.getElementById('marketDesk');
   desk.hidden = !market;
@@ -885,7 +907,7 @@ function selectCase(index) {
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'board-reset';
-    reset.title = {ko:'판 초기화',ja:'盤面をリセット',zh:'重置棋盘',tw:'重置棋盤',en:'Reset board',fr:'Réinitialiser le plateau'}[lang];
+    reset.title = {ko:'판 초기화',ja:'盤面をリセット',zh:'重置棋盘',tw:'重置棋盤',en:'Reset board',de:'Neu starten',fr:'Réinitialiser le plateau'}[lang];
     reset.setAttribute('aria-label',reset.title);
     reset.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 8"/><path d="M3 3v5h5"/></svg>';
     reset.onclick = () => {
@@ -961,6 +983,7 @@ function renderWorksMetrics() {
   const dict = STRINGS[lang];
   const shortLabels = {
     en: {Academic_Article:'Articles', Patent:'Patents', Academic_Conference:'Conferences', Institutional_Visit:'Visits', Review_Service:'Reviews', Equity_Research_Report:'Reports', Technical_Report:'Collaboration'},
+    de: {Academic_Article:'Artikel', Patent:'Patente', Academic_Conference:'Tagungen', Institutional_Visit:'Besuche', Equity_Research_Report:'Studien', Technical_Report:'Projekte'},
     fr: {Academic_Article:'Articles', Patent:'Brevets', Academic_Conference:'Conférences', Institutional_Visit:'Visites', Equity_Research_Report:'Rapports', Technical_Report:'Coopération'}
   }[lang];
   function stat(value, label, key, tag = 'span', attrs = '') {
@@ -1278,7 +1301,7 @@ function syncTraditionalFlag() {
 
 const browserLanguage = preferredLocale(navigator);
 const moreLabels = {
-  zh:'更多语言', tw:'更多語言', en:'More languages', fr:'Autres langues', ja:'ほかの言語', ko:'다른 언어'
+  zh:'更多语言', tw:'更多語言', en:'More languages', de:'Weitere Sprachen', fr:'Autres langues', ja:'ほかの言語', ko:'다른 언어'
 };
 function filterLanguages(expanded = false) {
   const menu = document.getElementById('langMenu');
@@ -1375,6 +1398,7 @@ let footprints, footprintPlaces, visitors, pinned = '';
 // 仅在页脚的窄栏使用简称，完整名称由浏览器按当前语言提供。
 const footerRegions = {
   en: {BA:'Bosnia H.', AE:'UAE', HK:'Hong Kong', MO:'Macao', DO:'Dominican Rep.', CF:'Central Afr. Rep.', CD:'DR Congo', GQ:'Eq. Guinea', TT:'Trinidad & T.', AG:'Antigua & B.', PG:'PNG', VC:'St. Vincent & G.', KN:'St. Kitts & N.', ST:'São Tomé & P.', PS:'Palestine'},
+  de: {BA:'Bosnien-H.', AE:'VAE', HK:'Hongkong', CD:'DR Kongo', GB:'Großbritannien', US:'USA'},
   fr: {BA:'Bosnie-H.', AE:'Émirats arabes', HK:'Hong Kong', MO:'Macao', DO:'Rép. dominicaine', CF:'Centrafrique', CD:'RD Congo', GQ:'Guinée équat.', TT:'Trinité-et-T.', AG:'Antigua-et-B.', PG:'Papouasie-N.-G.', VC:'St-Vincent-et-G.', KN:'St-Christophe-et-N.', ST:'São Tomé-et-P.', PS:'Palestine'},
   zh: {BA:'波黑', AE:'阿联酋', HK:'中国香港', MO:'中国澳门', TW:'中国台湾', CF:'中非', CD:'刚果（金）'},
   tw: {BA:'波赫', AE:'阿聯酋', HK:'中國香港', MO:'中國澳門', TW:'中國臺灣', CF:'中非', CD:'剛果（金）'}
@@ -1392,7 +1416,7 @@ function updateGuestDetails() {
   const own = country && code === visitorRegion;
   const count = country ? visitors?.counts[code] ?? 0 : visitors?.total;
   const chinese = lang === 'zh' || lang === 'tw';
-  const total = lang === 'ko' ? count+'명' : lang === 'ja' ? count+'人' : chinese ? '共'+count+'位' : count+' '+(lang === 'fr' ? 'visiteur' : 'visitor')+(count === 1 ? '' : 's');
+  const total = lang === 'ko' ? count+'명' : lang === 'ja' ? count+'人' : lang === 'de' ? count + (count === 1 ? ' Gast' : ' Gäste') : chinese ? '共'+count+'位' : count+' '+(lang === 'fr' ? 'visiteur' : 'visitor')+(count === 1 ? '' : 's');
   const ordinal = lang === 'ko' ? count+'번째' : lang === 'ja' ? count+'人目' : chinese ? '第'+count+'位' : 'N°'+count;
   const origin = document.getElementById('guestOrigin');
   origin.textContent = (footerRegion(origin,code,country) || STRINGS[lang].guest_earth)
@@ -1407,15 +1431,15 @@ function showFootprint(code) {
   if (!name || !footprints || region === 'XX') { el.removeAttribute('title'); el.textContent = '—'; return; }
   const year = footprints[region];
   const place = footerRegion(el,region,name);
-  if (region === 'CN') el.textContent = {ko:'중국 본토 (고향)',ja:'中国大陸（故郷）',zh:'中国大陆 (故乡)',tw:'中國大陸 (故鄉)',en:'Mainland China (home)',fr:'Chine continentale (pays natal)'}[lang];
+  if (region === 'CN') el.textContent = {ko:'중국 본토 (고향)',ja:'中国大陸（故郷）',zh:'中国大陆 (故乡)',tw:'中國大陸 (故鄉)',en:'Mainland China (home)',de:'Festlandchina (Heimat)',fr:'Chine continentale (pays natal)'}[lang];
   else if (year !== undefined) {
-    const prefix = year ? {ko:'첫 방문: ',ja:'初訪問：',zh:'首访',tw:'首訪',en:'First visit: ',fr:'Première visite : '}
-      : {ko:'방문: ',ja:'訪問：',zh:'到访',tw:'到訪',en:'Visited: ',fr:'Visite : '};
+    const prefix = year ? {ko:'첫 방문: ',ja:'初訪問：',zh:'首访',tw:'首訪',en:'First visit: ',de:'Erster Besuch: ',fr:'Première visite : '}
+      : {ko:'방문: ',ja:'訪問：',zh:'到访',tw:'到訪',en:'Visited: ',de:'Besucht: ',fr:'Visite : '};
     el.textContent = prefix[lang]+place+(year ? ' ('+year+')' : '');
   } else {
     const city = footprintPlaces?.capitals[region];
     const destination = footprintPlaces?.cities[city] || city || name;
-    el.textContent = {ko:'가고 싶은 곳: '+destination,ja:destination+'を訪ねたい',zh:'期待去'+destination+'旅行',tw:'期待去'+destination+'旅行',en:'Hope to visit '+destination,fr:'Destination rêvée : '+destination}[lang];
+    el.textContent = {ko:'가고 싶은 곳: '+destination,ja:destination+'を訪ねたい',zh:'期待去'+destination+'旅行',tw:'期待去'+destination+'旅行',en:'Hope to visit '+destination,de:'Reiseziel: '+destination,fr:'Destination rêvée : '+destination}[lang];
   }
 }
 
@@ -1556,7 +1580,8 @@ function applyLanguage() {
   document.querySelector('#about figure img').alt=dict.hong_alt;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const k = el.getAttribute('data-i18n');
-    if (dict[k]) el.textContent = el.matches('.section-sub,.section-lead') ? headingText(dict[k]) : dict[k];
+    if (el.matches('.section-lead') && dict[k]) setLead(el, headingText(dict[k]), dict.mobileLeads?.[k]);
+    else if (dict[k]) el.textContent = el.matches('.section-sub') ? headingText(dict[k]) : dict[k];
     if (el.matches('.hero-anchor-link, [data-i18n="ft_top"]')) {
       const arrow = el.textContent.match(/[↓→↑]/);
       if (arrow) {
@@ -1653,6 +1678,8 @@ const searchLabels = {
     count:n=>n ? n+' 筆結果' : '沒有找到相關內容'},
   en:{label:'Search this site', close:'Close', clear:'Clear search', index:'Sections', home:'Home',
     count:n=>n ? n+(n===1?' result':' results') : 'No results found'},
+  de:{label:'Website durchsuchen', close:'Schließen', clear:'Suche löschen', index:'Abschnitte', home:'Startseite',
+    count:n=>n ? n+' Treffer' : 'Keine Treffer'},
   fr:{label:'Rechercher sur le site', close:'Fermer', clear:'Effacer la recherche', index:'Rubriques', home:'Accueil',
     count:n=>n ? n+(n===1?' résultat':' résultats') : 'Aucun résultat'}
 };
@@ -1887,12 +1914,6 @@ let booted = false;
 function boot() {
   if (booted) return;
   booted = true;
-  document.querySelector('#siteHeader .brand').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-    if (location.href !== event.currentTarget.href) return;
-    event.preventDefault();
-    window.scrollTo({top:0, behavior:'instant'});
-  });
   applyLanguage();
   // 只刷新标题，不重建交互组件，以保留当前案例参数和阅读位置。
   if (koreanReading) {
@@ -2228,7 +2249,7 @@ new ResizeObserver(layoutImpact).observe(strip);
 function showStats() {
   const metric = el => Math.max(0, Number(stats[el.dataset.platform + '_followers']) || 0);
   const leader = [...strip.children].reduce((a,b) => metric(a) >= metric(b) ? a : b);
-  const suffix = {ko:' 팔로워',ja:' フォロワー',zh:' 粉丝', tw:' 粉絲', en:' followers', fr:' abonnés'}[lang];
+  const suffix = {ko:' 팔로워',ja:' フォロワー',zh:' 粉丝', tw:' 粉絲', en:' followers', de:' Follower', fr:' abonnés'}[lang];
   for (const el of strip.children) {
     const name = el.dataset.platform;
     const logo = el.querySelector('img');
@@ -2237,7 +2258,7 @@ function showStats() {
     platformBands.get(el).style.flex = el.style.flex = count + ' 1 0%';
     const label = el.querySelector('b');
     label.hidden = false;
-    label.textContent = count.toLocaleString('en-US') + (el === leader ? suffix : '');
+    label.textContent = count.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + (el === leader ? suffix : '');
     el.title = logo.alt + ' ' + label.textContent;
     el.setAttribute('aria-label', el.title);
     el.dataset.labelWidth = label.offsetWidth + Number(logo.getAttribute("width")) + 12;

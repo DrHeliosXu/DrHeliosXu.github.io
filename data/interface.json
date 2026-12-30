@@ -5,126 +5,144 @@
       "ko": "중국",
       "zh": "中国",
       "en": "China",
-      "fr": "Chine"
+      "fr": "Chine",
+      "de": "China"
     },
     "GB": {
       "ja": "英国",
       "ko": "영국",
       "zh": "英国",
       "en": "United Kingdom",
-      "fr": "Royaume-Uni"
+      "fr": "Royaume-Uni",
+      "de": "Großbritannien"
     },
     "FR": {
       "ja": "フランス",
       "ko": "프랑스",
       "zh": "法国",
       "en": "France",
-      "fr": "France"
+      "fr": "France",
+      "de": "Frankreich"
     },
     "DE": {
       "ja": "ドイツ",
       "ko": "독일",
       "zh": "德国",
       "en": "Germany",
-      "fr": "Allemagne"
+      "fr": "Allemagne",
+      "de": "Deutschland"
     },
     "CH": {
       "ja": "スイス",
       "ko": "스위스",
       "zh": "瑞士",
       "en": "Switzerland",
-      "fr": "Suisse"
+      "fr": "Suisse",
+      "de": "Schweiz"
     },
     "US": {
       "ja": "米国",
       "ko": "미국",
       "zh": "美国",
       "en": "United States",
-      "fr": "États-Unis"
+      "fr": "États-Unis",
+      "de": "USA"
     },
     "IT": {
       "ja": "イタリア",
       "ko": "이탈리아",
       "zh": "意大利",
       "en": "Italy",
-      "fr": "Italie"
+      "fr": "Italie",
+      "de": "Italien"
     },
     "JP": {
       "ja": "日本",
       "ko": "일본",
       "zh": "日本",
       "en": "Japan",
-      "fr": "Japon"
+      "fr": "Japon",
+      "de": "Japan"
     },
     "BE": {
       "ja": "ベルギー",
       "ko": "벨기에",
       "zh": "比利时",
       "en": "Belgium",
-      "fr": "Belgique"
+      "fr": "Belgique",
+      "de": "Belgien"
     },
     "NL": {
       "ja": "オランダ",
       "ko": "네덜란드",
       "zh": "荷兰",
       "en": "Netherlands",
-      "fr": "Pays-Bas"
+      "fr": "Pays-Bas",
+      "de": "Niederlande"
     },
     "EU": {
       "ja": "EU・欧州",
       "ko": "유럽연합 / 유럽",
       "zh": "欧盟 / 欧洲",
       "en": "Europe / EU",
-      "fr": "Europe / UE"
+      "fr": "Europe / UE",
+      "de": "EU"
     },
     "UN": {
       "ja": "国連",
       "ko": "유엔",
       "zh": "联合国",
       "en": "United Nations",
-      "fr": "Nations Unies"
+      "fr": "Nations Unies",
+      "de": "UN"
     },
     "HK": {
       "ja": "香港",
       "ko": "홍콩",
       "zh": "中国香港",
       "en": "Hong Kong",
-      "fr": "Hong Kong"
+      "fr": "Hong Kong",
+      "de": "Hongkong"
     },
     "AT": {
       "ja": "オーストリア",
       "ko": "오스트리아",
       "zh": "奥地利",
       "en": "Austria",
-      "fr": "Autriche"
+      "fr": "Autriche",
+      "de": "Österreich"
     },
     "UK": {
       "ja": "英国",
       "ko": "영국",
       "zh": "英国",
       "en": "United Kingdom",
-      "fr": "Royaume-Uni"
+      "fr": "Royaume-Uni",
+      "de": "Vereinigtes Königreich"
     },
     "RO": {
       "ja": "ルーマニア",
       "ko": "루마니아",
       "zh": "罗马尼亚",
       "en": "Romania",
-      "fr": "Roumanie"
+      "fr": "Roumanie",
+      "de": "Rumänien"
     },
     "TR": {
       "ja": "トルコ",
       "ko": "튀르키예",
       "zh": "土耳其",
       "en": "Türkiye",
-      "fr": "Turquie"
+      "fr": "Turquie",
+      "de": "Türkei"
     },
     "IN": {
       "ja": "インド",
       "ko": "인도",
       "zh": "印度",
       "en": "India",
-      "fr": "Inde"
+      "fr": "Inde",
+      "de": "Indien"
     }
   },
   "LANG_META": {
@@ -153,6 +171,11 @@
       "label": "日本語",
       "code": "JA",
       "flag": "JP"
+    },
+    "de": {
+      "label": "Deutsch",
+      "code": "DE",
+      "flag": "DE"
     }
   },
   "STRINGS": {
@@ -939,6 +962,168 @@
       "clock_frankfurt": "Francfort",
       "clock_beijing": "Pékin",
       "clock_tokyo": "Tokyo"
+    },
+    "de": {
+      "nav_about": "Profil",
+      "hong_name": "Hong",
+      "hong_degree": "Dr.",
+      "hong_other": "徐泓",
+      "hong_role": "Energie · Materialien · Strategie",
+      "hong_photo": "Paul Scherrer Institut · Swiss Light Source",
+      "hong_place": "Schweiz, 2018",
+      "hong_short": "Paul Scherrer Institut",
+      "hong_alt": "Hong Xu am Versuchsstand für Brennstoffzellen an der Swiss Light Source",
+      "hong_intro": "Brücken zwischen Material und Politik, Technik und Wirtschaft, China und Europa",
+      "mobileLeads": {
+        "hong_intro": "Brücken zwischen China und Europa",
+        "atlas_lead": "Mein Weg durch die Energiewende",
+        "works_lead": "Neue Blicke auf die Energiewende",
+        "essays_lead": "Gedanken aus Labor und Alltag"
+      },
+      "biography": "Dr. Xu Hongs Forschung erstreckt sich von neuen Energiematerialien bis hin zu techno-ökonomischen Analysen und Energiepolitik. Während seiner Promotion an der [ETH Zürich](https://ethz.ch/en.html) entwickelte er gemeinsam mit [Toyota](https://global.toyota/en/) an der [Swiss Light Source (SLS)](https://www.psi.ch/en/sls) eine Röntgenbildgebungstechnologie für Brennstoffzellen und leitete deren Transfer nach Japan. Zudem führte er mit der [École des Ponts ParisTech](https://ecoledesponts.fr/en) ein chinesisch-französisches Ausbildungsprogramm im Bereich Wasserressourcenmanagement durch.\n\nXu Hong wechselte von der Brennstoffzellen-Forschung und -Entwicklung bei [Freudenberg](https://www.freudenberg.com/en) in die Industriestrategie und wirkte an der Ausarbeitung der Wasserstoff-Marktstrategie von [Heraeus](https://www.heraeus.com/en/) in China mit. Aufbauend auf seiner Erfahrung in den Bereichen Aktienanalyse, Risikokapital und Unternehmensführung bewertet er die industriellen Perspektiven von Technologien durch die Verknüpfung von Leistung, Kosten, Marktnachfrage und Wettbewerbsumfeld.\n\nWährend seines Forschungsaufenthalts am [Oxford Institute for Energy Studies](https://www.oxfordenergy.org/) verglich er die Wasserstoffstrategien Chinas und der EU. Er leitete die Sitzung zur Energiewende und technologischen Innovation in China auf der [UN-Klimakonferenz in Bonn](https://unfccc.int/) und fungiert derzeit als Co-Leiter für Zahlung und Preisgestaltung beim Laden von Elektrofahrzeugen bei der [UNECE](https://unece.org/) sowie als Fachgutachter für den Siebten Sachstandsbericht des [IPCC](https://www.ipcc.ch/).",
+      "hong_cv": "Lebenslauf",
+      "hong_contact": "Kontakt",
+      "nav_scale": "Maßstäbe",
+      "nav_atlas": "Stationen",
+      "nav_game": "Strategie",
+      "nav_resume": "Vita",
+      "nav_works": "Beiträge",
+      "nav_essays": "Essays",
+      "hero_kicker": "Energieforscher · Ingenieur · Stratege",
+      "brand_prefix": "徐泓 · ",
+      "brand_name": "Hong Xu",
+      "hero_title": "Hong Xu",
+      "hero_name_alt": "徐泓",
+      "hero_degree": "Dr. sc. ETH Zürich",
+      "hero_sub": "Während meiner Promotion verfolgte ich mit Röntgenstrahlen an der Swiss Light Source den Weg des Wassers durch die Poren einer Brennstoffzelle. Heute beschäftige ich mich in Frankfurt mit der Serienfertigung von Edelmetallkatalysatoren und dem Einsatz von Wasserstoff im Verkehr in China und Europa.",
+      "hero_cta1": "Forschung entdecken ↓",
+      "hero_cta2": "Publikationen →",
+      "hero_quote": "„Endliche Spiele spielt man, um zu gewinnen. Unendliche, um weiterzuspielen.“",
+      "sec_scale_title": "Maßstäbe",
+      "sec_scale_sub": "Forschung über Grenzen hinweg",
+      "next_story": "Nächste Notiz: ",
+      "next_story_short": "Weiter",
+      "field_all": "Alle Notizen ({count})",
+      "field_next": "Weiter:",
+      "field_first": "Zum Anfang:",
+      "key_hint": "Blättern mit ← / →",
+      "s0_lbl": "Synchrotronbildgebung",
+      "s1_lbl": "Zelldiagnostik",
+      "s2_lbl": "Vom Labor zur Industrie",
+      "s3_lbl": "Wasserstoffpolitik",
+      "s4_lbl": "Technologietransfer",
+      "scale_works": "Ausgewählte Beiträge →",
+      "sd_inst_title": "Partner",
+      "sec_atlas_title": "Stationen",
+      "sec_atlas_sub": "Forschung und Beruf",
+      "atlas_lead": "Wie die Energiewende meinen Weg prägte",
+      "atlas_education": "Ausbildung",
+      "atlas_research": "Forschung",
+      "essays_lead": "Gedanken zwischen Labor und Alltag",
+      "atlas_work": "Beiträge",
+      "resident_badge": "Wohnort",
+      "sec_game_title": "Strategie",
+      "sec_game_sub": "Technik & Markt",
+      "sec_resume_title": "Vita",
+      "sec_resume_sub": "Studium und Beruf",
+      "track_academia": "Wissenschaft",
+      "track_industry": "Industrie",
+      "bridge_title": "Wissenschaft und Industrie",
+      "cv_focus_lbl": "Schwerpunkte",
+      "cv_act_lbl": "Weitere Tätigkeiten und Engagement",
+      "sec_works_title": "Beiträge",
+      "sec_works_sub": "Forschung und Praxis",
+      "works_lead": "Die Energiewende aus vielen Blickwinkeln",
+      "filter_scale": "Maßstab:",
+      "filter_domain": "Fachgebiet:",
+      "filter_all": "Alle",
+      "latest_by_type": "Neueste Beiträge je Kategorie",
+      "view_all_works": "Alle Beiträge",
+      "col_year": "Jahr",
+      "col_scale": "Maßstab",
+      "col_type": "Art",
+      "preview": "Bild vergrößern",
+      "close_image": "Bild schließen",
+      "col_title": "Titel und Quelle",
+      "col_region": "Region",
+      "works_empty": "Keine Beiträge für diese Auswahl.",
+      "sec_essays_title": "Essays",
+      "sec_essays_sub": "Persönliche Texte",
+      "ft_kicker": "Kontakt",
+      "ft_copy": "E-Mail kopieren",
+      "ft_impact": "Reichweite",
+      "holidays": {
+        "newYear": "Frohes neues Jahr!",
+        "epiphany": "Frohen Dreikönigstag!",
+        "valentine": "Alles Liebe zum Valentinstag!",
+        "women": "Alles Gute zum Frauentag!",
+        "labour": "Schönen Tag der Arbeit!",
+        "youth": "Schönen Tag der Jugend!",
+        "children": "Frohen Kindertag!",
+        "music": "Viel Freude beim Musikfest!",
+        "france": "Schönen französischen Nationalfeiertag!",
+        "swiss": "Schönen Schweizer Nationalfeiertag!",
+        "teachers": "Alles Gute zum Weltlehrertag!",
+        "china": "Schönen chinesischen Nationalfeiertag!",
+        "germany": "Schönen Tag der Deutschen Einheit!",
+        "nicholas": "Frohen Nikolaustag!",
+        "eve": "Schönen Heiligabend!",
+        "christmas": "Frohe Weihnachten!",
+        "yearEnd": "Guten Rutsch!",
+        "spring": "Frohes Frühlingsfest!",
+        "lantern": "Frohes Laternenfest!",
+        "dragon": "Schönes Drachenbootfest!",
+        "qixi": "Alles Liebe zum Qixi-Fest!",
+        "moon": "Schönes Mondfest!",
+        "doubleNine": "Schönes Doppelneunfest!",
+        "laba": "Frohes Laba-Fest!",
+        "reunion": "Schönen chinesischen Silvesterabend!",
+        "easter": "Frohe Ostern!",
+        "ascension": "Schönen Himmelfahrtstag!",
+        "pentecost": "Frohe Pfingsten!"
+      },
+      "guest_number": "Willkommen! Gast Nr. {n} · {country}",
+      "guest_earth": "Erde",
+      "ft_welcome_region": "Herzlich willkommen! · {country}",
+      "ft_welcome": "Willkommen auf meiner Website!",
+      "weather_city": "Frankfurt",
+      "ft_local": "Ortszeit",
+      "ft_visitors": "Gäste aus 74 Ländern ↗",
+      "to_dark": "Dunkelmodus",
+      "to_light": "Hellmodus",
+      "ft_spin": "Logo drehen",
+      "ft_copied": "h.xu@tum.de kopiert",
+      "ft_dir": "Übersicht",
+      "ft_platforms": "Netzwerke",
+      "ft_quote": "„Endliche Spiele spielt man, um zu gewinnen. Unendliche, um weiterzuspielen.“",
+      "ft_top": "↑ Nach oben",
+      "read_essay": "Weiterlesen →",
+      "author_lbl": "Autor:",
+      "link_lbl": "Quelle ↗",
+      "hero_caption": "Swiss Light Source · Paul Scherrer Institut",
+      "filter_reset": "Filter löschen",
+      "works_search": "Suchbegriff",
+      "mentees": "Betreute Studierende",
+      "page_nav": "Beiträge durchblättern",
+      "page_prev": "Zurück",
+      "page_next": "Weiter",
+      "ft_failed": "Bitte die E-Mail-Adresse manuell kopieren.",
+      "filter_type": "Art:",
+      "page_title": "Dr. Hong Xu | Energie, Schlüsselmaterialien und Industriestrategie",
+      "followers": "Follower",
+      "citations": "Zitationen",
+      "patent_citations": "Patentzitate",
+      "zhihu": "Zhihu",
+      "xiaohongshu": "Xiaohongshu",
+      "wechat": "WeChat",
+      "downloads": "Downloads",
+      "wechat_channels": "WeChat Channels",
+      "clock_vancouver": "Vancouver",
+      "clock_ny": "New York",
+      "clock_london": "London",
+      "clock_frankfurt": "Frankfurt",
+      "clock_beijing": "Peking",
+      "clock_tokyo": "Tokio"
     }
   }
 }

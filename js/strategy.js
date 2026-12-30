@@ -14,7 +14,7 @@ export function position(item) {
 export function renderLab(item, lang, tea, onSelect, onBalance) {
   const panel = document.getElementById('teaLab');
   const state = position(item);
-  const number = (v, digits = 0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+  const number = (v, digits = 0) => v.toLocaleString(lang==='de'?'de-DE':lang === 'fr' ? 'fr-FR' : 'en-US', {
     minimumFractionDigits: digits, maximumFractionDigits: digits
   });
   const ui = key => tea.ui[key][lang];

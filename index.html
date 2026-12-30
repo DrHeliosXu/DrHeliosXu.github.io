@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Hong Xu | Energy and Materials Strategist</title>
   <script>
-    const homeLanguageRoutes = {en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
+    const homeLanguageRoutes = {de:'/de/', en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
     // 构建后的语言页以路径为准，保留旧分享参数的简繁含义。
     (() => {
       const url = new URL(location.href);
+      // Logo 触发一次全新导航，首屏绘制前恢复可分享的干净地址。
+      if (url.searchParams.has('_refresh')) {
+        url.searchParams.delete('_refresh');
+        history.replaceState(null, '', url);
+        document.documentElement.dataset.refresh = Date.now();
+      }
       const requested = (url.searchParams.get('lang') || '').toLowerCase();
-      const legacy = {en:'en', fr:'fr', jp:'ja', ja:'ja', kr:'ko', ko:'ko', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
-      const tags = {en:'en', fr:'fr', ja:'ja', ko:'ko', zh:'zh-Hans', tw:'zh-Hant'};
+      const legacy = {de:'de', en:'en', fr:'fr', jp:'ja', ja:'ja', kr:'ko', ko:'ko', cn:'zh', zh:'zh', tw:'tw', 'zh-hans':'zh', 'zh-hant':'tw'};
+      const tags = {de:'de', en:'en', fr:'fr', ja:'ja', ko:'ko', zh:'zh-Hans', tw:'zh-Hant'};
       const fixed = document.documentElement.dataset.page;
       const locale = Object.hasOwn(legacy, requested) ? legacy[requested] : fixed || 'en';
       url.pathname = homeLanguageRoutes[locale];
@@ -42,11 +48,11 @@
     })();
   </script>
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./style.css?v=locale1">
-  <link rel="stylesheet" href="./hero.css?v=ko1">
+  <link rel="stylesheet" href="./style.css?v=nav4">
+  <link rel="stylesheet" href="./hero.css?v=hero2">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="modulepreload" href="./js/hero.js?v=hanja1">
-  <link rel="modulepreload" href="./js/main.js?v=local2">
+  <link rel="modulepreload" href="./js/hero.js?v=hero2">
+  <link rel="modulepreload" href="./js/main.js?v=nav4">
   <script>
     // 直达正文的读者不提前下载首屏场景。
     if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
@@ -123,7 +129,7 @@
           <div class="scene-art">
             <div id="starfield"></div>
             <img id="scenePoster" alt="">
-            <canvas id="view" aria-label="A Droplet of Water"></canvas>
+            <canvas id="view" aria-label="Physics of a Drop of Water"></canvas>
             <svg id="annotations" viewBox="575 0 1064 828" fill="none" aria-hidden="true"></svg>
             <span id="phase"></span>
             <span id="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></span>
@@ -132,7 +138,7 @@
         </div>
         <div class="copy">
           <div class="scene-value"><span>10<sup id="power">−6</sup> <small>m</small></span><span id="measure"></span></div>
-          <div class="scene-heading"><h2 id="sceneTitle">A Droplet of Water</h2></div>
+          <div class="scene-heading"><h2 id="sceneTitle">Physics of a Drop of Water</h2></div>
           <p class="scene-summary"><strong id="topic"></strong><span id="sceneText"></span></p>
         </div>
         <div class="scene-actions">
@@ -156,7 +162,7 @@
           </div>
         </div>
       </div>
-      <script id="firstFrame" type="application/json">{"en":{"strings":{"nav_about":"About","nav_scale":"Scale","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essays","hero_title":"Hong Xu","hero_name_alt":"徐泓","hero_degree":"Dr. sc. ETH Zürich","page_title":"Dr. Hong Xu | Energy and Materials Strategist","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"Carbon fibre scale","sceneTitle":"A Droplet of Water","sceneText":"Does water cross carbon-fibre pores as liquid or vapour?","topic":"X-ray Physics","link":"Enter site","note":"Figure notes","reset":"Start over","scales":["Materials","Devices","Energy systems","Climate & energy transition"],"flag":"gb","label":"English"},"fr":{"strings":{"nav_about":"Profil","nav_scale":"Échelles","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essais","hero_title":"Hong Xu","hero_name_alt":"徐泓","hero_degree":"Dr. sc. EPF Zurich","page_title":"Dr Hong Xu | Stratège en énergie et matériaux","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"Fibre de carbone","sceneTitle":"Une goutte d’eau","sceneText":"Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?","topic":"Physique des rayons X","link":"Accéder au site","note":"Lire la figure","reset":"Recommencer","scales":["Matériaux","Pile","Systèmes énergétiques","Climat et transition énergétique"],"flag":"fr","label":"Français"},"zh":{"strings":{"nav_about":"关于","nav_scale":"纵深","nav_atlas":"经纬","nav_game":"棋局","nav_works":"成果","nav_essays":"随笔","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"苏黎世联邦理工 · 新能源博士","page_title":"徐泓博士｜新能源、关键材料与产业战略","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"碳纤维尺度","sceneTitle":"一滴水的物理学","sceneText":"水穿过碳纤维微孔时，是液体还是蒸气？","topic":"","link":"进入主页","note":"图示说明","reset":"回到起点","scales":["微观材料","关键器件","能源系统","气候与能源转型"],"flag":"cn","label":"简体中文"},"tw":{"strings":{"nav_about":"關於","nav_scale":"縱深","nav_atlas":"經緯","nav_game":"棋局","nav_works":"成果","nav_essays":"隨筆","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"蘇黎世聯邦理工 · 新能源博士","page_title":"徐泓博士｜新能源、關鍵材料與產業戰略","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"碳纖維尺度","sceneTitle":"一滴水的物理學","sceneText":"水穿過碳纖維微孔時，是液體還是蒸氣？","topic":"","link":"進入主頁","note":"圖示說明","reset":"回到起點","scales":["微觀材料","關鍵器件","能源系統","氣候與能源轉型"],"flag":"cn","label":"繁體中文"},"ja":{"strings":{"nav_about":"紹介","nav_scale":"縦深","nav_atlas":"経緯","nav_game":"棋局","nav_works":"成果","nav_essays":"随筆","hero_title":"徐泓","hero_name_alt":"ジョ・オウ","hero_degree":"チューリヒ工科大学 博士","page_title":"徐泓｜エネルギー・重要材料・産業戦略","brand_name":"「ジョ・オウ」","brand_prefix":"徐泓"},"measure":"炭素繊維","sceneTitle":"水一滴の物理学","sceneText":"炭素繊維の隙間を通るのは、水か、蒸気か。","topic":"","link":"ホームへ","note":"図の解説","reset":"最初に戻る","scales":["材料","デバイス","システム","気候とエネルギー転換"],"flag":"jp","label":"日本語"},"ko":{"strings":{"nav_about":"소개","nav_scale":"탐구","nav_atlas":"궤적","nav_game":"포석","nav_works":"성과","nav_essays":"수필","hero_title":"徐泓","hero_name_alt":"쉬홍","hero_degree":"취리히 연방공대 · 신에너지 박사","page_title":"쉬홍 박사｜신에너지·핵심 소재·산업 전략","brand_name":"쉬홍","brand_prefix":"徐泓 · "},"measure":"탄소섬유","sceneTitle":"물 한 방울의 물리학","sceneText":"탄소섬유 사이를 지나는 물은 액체일까, 수증기일까?","topic":"","link":"홈으로","note":"그림 설명","reset":"처음으로","scales":["미세 소재","핵심 부품","에너지망","기후와 에너지 전환"],"flag":"kr","label":"한국어"}}</script>
+      <script id="firstFrame" type="application/json">{"en":{"strings":{"nav_about":"About","nav_scale":"Scale","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essays","hero_title":"Hong Xu","hero_name_alt":"徐泓","hero_degree":"Dr. sc. ETH Zürich","page_title":"Dr. Hong Xu | Energy and Materials Strategist","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"Carbon fibre scale","sceneTitle":"Physics of a Drop of Water","sceneText":"Does water cross carbon-fibre pores as liquid or vapour?","topic":"","link":"Enter site","note":"Figure notes","reset":"Start over","scales":["Materials","Devices","Energy systems","Climate & energy transition"],"flag":"gb","label":"English","mobileQuestion":"In the pores: liquid or vapour?"},"fr":{"strings":{"nav_about":"Profil","nav_scale":"Échelles","nav_atlas":"Atlas","nav_game":"Gambit","nav_works":"Contributions","nav_essays":"Essais","hero_title":"Hong Xu","hero_name_alt":"徐泓","hero_degree":"Dr. sc. EPF Zurich","page_title":"Dr Hong Xu | Stratège en énergie et matériaux","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"Fibre de carbone","sceneTitle":"Physique d’une goutte d’eau","sceneText":"Dans les pores des fibres de carbone, l’eau passe-t-elle à l’état liquide ou gazeux ?","topic":"","link":"Accéder au site","note":"Lire la figure","reset":"Recommencer","scales":["Matériaux","Pile","Systèmes énergétiques","Climat et transition énergétique"],"flag":"fr","label":"Français","mobileQuestion":"Dans les pores : liquide ou vapeur ?"},"zh":{"strings":{"nav_about":"关于","nav_scale":"纵深","nav_atlas":"经纬","nav_game":"棋局","nav_works":"成果","nav_essays":"随笔","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"苏黎世联邦理工 · 新能源博士","page_title":"徐泓博士｜新能源、关键材料与产业战略","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"碳纤维尺度","sceneTitle":"一滴水的物理学","sceneText":"水穿过碳纤维微孔时，是液体还是蒸气？","topic":"","link":"进入主页","note":"图示说明","reset":"回到起点","scales":["微观材料","关键器件","能源系统","气候与能源转型"],"flag":"cn","label":"简体中文"},"tw":{"strings":{"nav_about":"關於","nav_scale":"縱深","nav_atlas":"經緯","nav_game":"棋局","nav_works":"成果","nav_essays":"隨筆","hero_title":"徐泓","hero_name_alt":"Dr. Hong Xu","hero_degree":"蘇黎世聯邦理工 · 新能源博士","page_title":"徐泓博士｜新能源、關鍵材料與產業戰略","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"碳纖維尺度","sceneTitle":"一滴水的物理學","sceneText":"水穿過碳纖維微孔時，是液體還是蒸氣？","topic":"","link":"進入主頁","note":"圖示說明","reset":"回到起點","scales":["微觀材料","關鍵器件","能源系統","氣候與能源轉型"],"flag":"cn","label":"繁體中文"},"ja":{"strings":{"nav_about":"紹介","nav_scale":"縦深","nav_atlas":"経緯","nav_game":"棋局","nav_works":"成果","nav_essays":"随筆","hero_title":"徐泓","hero_name_alt":"ジョ・オウ","hero_degree":"チューリヒ工科大学 博士","page_title":"徐泓｜エネルギー・重要材料・産業戦略","brand_name":"「ジョ・オウ」","brand_prefix":"徐泓"},"measure":"炭素繊維","sceneTitle":"水一滴の物理学","sceneText":"炭素繊維の隙間を通るのは、水か、蒸気か。","topic":"","link":"ホームへ","note":"図の解説","reset":"最初に戻る","scales":["材料","デバイス","システム","気候とエネルギー転換"],"flag":"jp","label":"日本語"},"ko":{"strings":{"nav_about":"소개","nav_scale":"탐구","nav_atlas":"궤적","nav_game":"포석","nav_works":"성과","nav_essays":"수필","hero_title":"徐泓","hero_name_alt":"쉬홍","hero_degree":"취리히 연방공대 · 신에너지 박사","page_title":"쉬홍 박사｜신에너지·핵심 소재·산업 전략","brand_name":"쉬홍","brand_prefix":"徐泓 · "},"measure":"탄소섬유","sceneTitle":"물 한 방울의 물리학","sceneText":"탄소섬유 사이를 지나는 물은 액체일까, 수증기일까?","topic":"","link":"홈으로","note":"그림 설명","reset":"처음으로","scales":["미세 소재","핵심 부품","에너지망","기후와 에너지 전환"],"flag":"kr","label":"한국어"},"de":{"strings":{"nav_about":"Profil","nav_scale":"Maßstäbe","nav_atlas":"Stationen","nav_game":"Strategie","nav_works":"Beiträge","nav_essays":"Essays","hero_title":"Hong Xu","hero_name_alt":"徐泓","hero_degree":"Dr. sc. ETH Zürich","page_title":"Dr. Hong Xu | Energie, Schlüsselmaterialien und Industriestrategie","brand_name":"Hong Xu","brand_prefix":"徐泓 · "},"measure":"Kohlenstofffaser","sceneTitle":"Physik eines Wassertropfens","sceneText":"Wie fließt Wasser durch Poren?","topic":"","link":"Zur Startseite","note":"Zur Darstellung","reset":"Zum Anfang","scales":["Material","Bauteile","Energie","Klima und Energie"],"flag":"de","label":"Deutsch"}}</script>
       <script>
         // 首屏与动态标题共用同一份词表。只处理指定位置，不改写正文或表格。
         const koreanReading = (() => {
@@ -208,6 +214,12 @@
           const el = id => document.getElementById(id);
           const frame = JSON.parse(el('firstFrame').textContent)[document.documentElement.dataset.locale];
           const locale = document.documentElement.dataset.locale;
+          // 不依赖数据或动画初始化，即使内容加载失败也可以点击重试。
+          el('siteHeader').querySelector('.brand').addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+            event.preventDefault();
+            location.replace(homeLanguageRoutes[locale] + '?_refresh=' + Date.now());
+          });
           if (locale === 'zh' || locale === 'tw') {
             frame.label = '中文';
             const button = el('chineseScriptBtn');
@@ -258,6 +270,8 @@
           el('langCurrentFlag').append(flag);
           el('langCurrentLabel').textContent = frame.label;
           el('langBtn').setAttribute('aria-label', frame.label);
+          if (frame.mobileQuestion && matchMedia('(max-width:760px)').matches) frame.sceneText = frame.mobileQuestion;
+          el('view').setAttribute('aria-label', frame.sceneTitle);
           for (const id of ['measure','sceneTitle','topic','sceneText']) el(id).textContent = frame[id];
           el('sceneLink').firstElementChild.textContent = frame.link;
           el('figureNotes').textContent = frame.note;
@@ -265,7 +279,7 @@
             const label = frame.scales[i];
             if (i === 3) {
               const end = document.createElement('span');
-              end.textContent = document.documentElement.dataset.locale === 'en' ? 'Energy transition' : document.documentElement.dataset.locale === 'fr' ? 'Transition énergétique' : document.documentElement.dataset.locale === 'ja' ? '気候変動' : document.documentElement.dataset.locale === 'ko' ? koreanReading.read('기후 변화') : label.slice(3);
+              end.textContent = locale === 'de' ? 'Klima' : document.documentElement.dataset.locale === 'en' ? 'Energy transition' : document.documentElement.dataset.locale === 'fr' ? 'Transition énergétique' : document.documentElement.dataset.locale === 'ja' ? '気候変動' : document.documentElement.dataset.locale === 'ko' ? koreanReading.read('기후 변화') : label.slice(3);
               const prefix = document.createElement('span');
               prefix.className = 'climate-prefix';
               end.className = 'climate-short';
@@ -654,6 +668,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=local2"></script>
+  <script type="module" src="./js/main.js?v=nav4"></script>
 </body>
 </html>

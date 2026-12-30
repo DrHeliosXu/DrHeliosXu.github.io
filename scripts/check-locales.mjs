@@ -24,6 +24,14 @@ test('新增随笔能回退英文，拒绝无效日期、重复编号和空简�
   const [essay] = parse(row);
   assert.equal(essay.month,'10');
   assert.deepEqual(essay.body.fr,['Text']);
+  assert.deepEqual(essay.body.de,['Text']);
+  const [german] = readEssayRows(response(
+    ['ID','Type','Date','Title_EN','Content_EN','Title_DE','Content_DE'],
+    [[...row, 'Titel', 'Ein neuer Text']]
+  ),[]);
+  assert.equal(german.title.de, 'Titel');
+  assert.deepEqual(german.body.de, ['Ein neuer Text']);
+  assert.equal(german.tag.de, 'Werdegang');
   assert.throws(()=>parse(row,row),/重复/);
   assert.throws(()=>parse(['E008','Journey','2026.13','Title','Text']),/日期/);
   assert.throws(()=>readBiography(response(['ID','Biography_EN'],[['B001','']]),'en'),/正文/);
@@ -34,6 +42,9 @@ test('浏览器优先、简繁合并、地区匹配和英文回退', () => {
   assert.equal(browser, 'zh');
   assert.equal(preferredLocale({language:'zh-Hant-HK'}), 'tw');
   assert.equal(preferredLocale({language:'xx', languages:['xx','ja-JP']}), 'ja');
+  assert.equal(preferredLocale({language:'de-CH'}), 'de');
+  assert.equal(defaultLocale('AT'), 'de');
+  assert.equal(defaultLocale('DE'), 'de');
   assert.equal(defaultLocale('HK'), 'tw');
   assert.equal(defaultLocale('JP'), 'ja');
   assert.equal(defaultLocale(''), 'en');
@@ -50,6 +61,19 @@ for (const [lang, route] of Object.entries(routes)) {
     const html = readFileSync('_site' + route + 'index.html','utf8');
     const frame = JSON.parse(html.match(/id="firstFrame" type="application\/json">(.+?)<\/script>/)[1]);
     assert.deepEqual(Object.keys(frame), [lang]);
+    if (['en','fr','de'].includes(lang)) {
+      const hero = load('hero').HERO[lang];
+      assert.equal(frame[lang].sceneTitle, hero.scenes[0][2]);
+      assert.equal(frame[lang].sceneText, hero.scenes[0][3]);
+      assert.equal(frame[lang].mobileQuestion, hero.mobileQuestions?.[0]);
+      assert.equal(frame[lang].topic, '');
+      assert.ok(hero.scenes.slice(0,4).every((_, i) => !hero.chapters?.[i]));
+      assert.deepEqual(frame[lang].scales, hero.scenes.slice(0,4).map(scene => scene[0]));
+    }
+    if (lang === 'de') {
+      assert.equal(load('places').cities.Munich, 'München');
+      assert.ok(load('works').some(row => row.Title_DE && row.Remarks_DE));
+    }
     const paths = [...html.matchAll(/as="fetch" href="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(paths,['hero','content'].map(name=>'/data/locales'+route+name+'.json'));
     const content = load('content');
