@@ -1,29 +1,61 @@
-# Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 即使表格数据未变化也重新部署
+        type: boolean
+        default: false
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# 比较和发布串行执行，避免覆盖正在部署的快照。
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      changed: ${{ steps.sheets.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            data
+            js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 检查表格及线上版本
+        id: sheets
+        run: node scripts/sync-sheets.mjs "$RUNNER_TEMP/snapshot.json" ${{ (github.event_name == 'push' || inputs.force) && '--force' || '--compare' }}
+      - name: 传递已校验的快照
+        if: steps.sheets.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheet-snapshot
+          path: ${{ runner.temp }}/snapshot.json
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,6 +63,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: sheet-snapshot
+          path: ${{ runner.temp }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare publish directory
@@ -45,6 +86,9 @@ jobs:
             --exclude='archive/' \
             --exclude='Old_page_for_data_extraction/' \
             --exclude='scripts/' \
+            --exclude='/data/works.default.json' \
+            --exclude='/data/essays.json' \
+            --exclude='/data/interface.json' \
             --exclude='untitled folder/' \
             --exclude='gpt_translate_html.py' \
             --exclude='package.json' \
@@ -56,7 +100,7 @@ jobs:
             --exclude='*.xls' \
             --exclude='*.csv'
       - name: Build multilingual search pages
-        run: node scripts/build-search.mjs
+        run: node scripts/build-search.mjs "$RUNNER_TEMP/snapshot.json"
       - name: Check language routing and localized data
         run: node --test scripts/check-locales.mjs
       - name: Upload artifact

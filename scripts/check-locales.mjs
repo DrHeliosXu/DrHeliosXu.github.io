@@ -3,6 +3,31 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {routes, preferredLocale, defaultLocale, suggestedLanguages} from '../js/language-order.mjs';
+import {readEssayRows, readBiography} from './sheet-parser.mjs';
+
+test('网页不再请求 Google Sheets，指标来自本地文件', () => {
+  for (const path of ['index.html','js/main.js','js/metrics.js']) {
+    assert.doesNotMatch(readFileSync('_site/'+path,'utf8'), /docs\.google\.com\/spreadsheets|gviz\/tq|sheets\.googleapis/);
+  }
+  const metrics = JSON.parse(readFileSync('_site/data/metrics.default.json','utf8'));
+  assert.ok(Number.isFinite(metrics.values.google_scholar_citation));
+});
+
+test('新增随笔能回退英文，拒绝无效日期、重复编号和空简介', () => {
+  const response = (columns, records) => {
+    const cols = columns.map(label=>({label}));
+    const rows = records.map(row=>({c:row.map(v=>({v}))}));
+    return '/*O_o*/\ngoogle.visualization.Query.setResponse('+JSON.stringify({status:'ok',table:{cols,rows}})+');';
+  };
+  const parse = (...rows) => readEssayRows(response(['ID','Type','Date','Title_EN','Content_EN'],rows),[]);
+  const row = ['E007','Journey',2026.1,'Title','Text'];
+  const [essay] = parse(row);
+  assert.equal(essay.month,'10');
+  assert.deepEqual(essay.body.fr,['Text']);
+  assert.throws(()=>parse(row,row),/重复/);
+  assert.throws(()=>parse(['E008','Journey','2026.13','Title','Text']),/日期/);
+  assert.throws(()=>readBiography(response(['ID','Biography_EN'],[['B001','']]),'en'),/正文/);
+});
 
 test('浏览器优先、简繁合并、地区匹配和英文回退', () => {
   const browser = preferredLocale({language:'zh-CN', languages:['zh-CN','fr']});
@@ -33,6 +58,9 @@ for (const [lang, route] of Object.entries(routes)) {
     assert.ok(Object.keys(routes).every(k=>content.LANG_META[k]));
     assert.ok(content.STRINGS[lang].biography && load('places').cities);
     assert.ok(content.ESSAYS.every(item => item.title[lang] && (item.url || item.body[lang])));
+    for (const essay of content.ESSAYS.filter(e => !e.url)) {
+      assert.ok(readFileSync('_site'+route+'essays/'+essay.id+'/index.html','utf8').includes('<article>'));
+    }
     assert.ok(load('works').length > 0);
     for (const story of content.FIELD_STORIES) {
       assert.deepEqual(Object.keys(story.title), [lang]);

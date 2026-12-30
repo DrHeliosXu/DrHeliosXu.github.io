@@ -1,5 +1,6 @@
 // GitHub Pages 发布时生成多语言页面；不改写源模板或归档。
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import { aliases, menuLanguages, orderedLanguages, routes } from '../js/language-order.mjs';
@@ -7,7 +8,17 @@ import { buildLocalePacks } from './locale-packs.mjs';
 import { biographyHtml } from '../js/biography.mjs';
 const site = 'https://dr.h-xu.com';
 const read = file => fs.readFileSync(file,'utf8');
-const data = name => JSON.parse(read('data/'+name+'.json'));
+const snapshotText = process.argv[2] ? read(process.argv[2]) : null;
+const snapshot = snapshotText && JSON.parse(snapshotText);
+function data(name) {
+  if (snapshot && name === 'essays') return {ESSAYS:snapshot.essays};
+  if (snapshot && name === 'works.default') return snapshot.works;
+  const result = JSON.parse(read('data/'+name+'.json'));
+  if (snapshot && name === 'interface') {
+    for (const [lang, text] of Object.entries(snapshot.biography)) result.STRINGS[lang].biography = text;
+  }
+  return result;
+}
 const {STRINGS,LANG_META} = data('interface');
 const {ESSAYS} = data('essays');
 const {FIELD_STORIES,TEA} = data('research');
@@ -87,6 +98,15 @@ fs.writeFileSync('_site/index.html', `<!doctype html>
 </script>
 <noscript>${languages.map(([k,meta])=>'<a href="'+routes[k]+'">'+esc(meta.label)+'</a>').join(' · ')}</noscript></html>`);
 buildLocalePacks(data, traditional);
+if (snapshot) {
+  const digest = createHash('sha256').update(snapshotText).digest('hex');
+  fs.writeFileSync('_site/data/sheets-version.json', JSON.stringify({
+    digest, works:snapshot.works.length, essays:snapshot.essays.length
+  }));
+  fs.writeFileSync('_site/data/metrics.default.json', JSON.stringify({values:snapshot.metrics}));
+} else {
+  fs.copyFileSync('data/metrics.default.json','_site/data/metrics.default.json');
+}
 publishRedirect('/zh-hant/', routes.tw);
 
 // 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
@@ -143,13 +163,13 @@ for (const [lang,base] of Object.entries(routes)) {
   };
   fill('langMenu',links('',menuLanguages(LANG_META,lang === 'tw' ? 'tw' : 'zh')));
   fill('biography',biographyHtml(lang === 'tw' ? STRINGS.zh.biography : dict.biography, lang === 'tw' ? traditional : undefined));
-  // 静态链接只供禁用脚本的访客使用，避免在线列表就绪前显示旧标题。
+  // 静态页面和动态列表使用同一份已验证快照。
   fill('essayGrid','<noscript>'+essays+'</noscript>');
   fill('fieldStories',FIELD_STORIES.filter(s=>!s.hidden).map(s=>'<article><h3>'+esc(local(s.title))+'</h3>'+s.sides.map(x=>'<p>'+esc(local(x.body))+'</p>').join('')+'</article>').join(''));
   fill('atlasReading',CV_STAGES.flatMap(s=>[s.academia,s.industry]).map(c=>'<p>'+esc(local(c.org))+' · '+esc(local(c.role))+'</p>').join(''));
   fill('worksList','<noscript>'+works.map(w=>{
-    const title=esc(lang==='zh'?w.Title_CN:lang==='tw'?traditional(w.Title_CN):lang==='ko'?(w.Title_KR || w.Title_EN):lang==='ja'?(w.Title_JP || w.Title_EN):w.Title_EN);
-    return '<p>'+w.Year+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
+    const title=esc(lang==='zh'?w.Title_CN || w.Title_EN:lang==='tw'?traditional(w.Title_CN || w.Title_EN):lang==='ko'?(w.Title_KR || w.Title_EN):lang==='ja'?(w.Title_JP || w.Title_EN):w.Title_EN);
+    return '<p>'+esc(w.Year)+' · '+(/^https?:/.test(w.Link)?'<a href="'+esc(w.Link)+'">'+title+'</a>':title)+'</p>';
   }).join('')+'</noscript>');
   const scene=local(data('hero').HERO).scenes[0];
   html=html.replace(/(<h2 id="sceneTitle">)[^<]*/,(_,start)=>start+esc(scene[2]))

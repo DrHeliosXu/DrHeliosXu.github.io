@@ -9,8 +9,7 @@ import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, set
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
 import { distanceLabel } from './distance.js?v=ko1';
-import { parseSheetResponse, mergeMetrics, readWorkRows, normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, readEssayRows, sortEssays, readBiography, sheetSelection } from './metrics.js?v=locale1';
-import { biographyHtml } from './biography.mjs';
+import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=local2';
 
 async function readData(name) {
   const res = await fetch(new URL('../data/' + name + '.json', import.meta.url), {cache:'no-cache'});
@@ -55,12 +54,12 @@ async function startHero() {
   return HERO;
 }
 
-const [HERO, body, defaults] = await Promise.all([
-  startHero(), readLocal('content'), readData('metrics.default')
+const [HERO, body, defaults, rows] = await Promise.all([
+  startHero(), readLocal('content'), readData('metrics.default'), readLocal('works')
 ]);
 const content = {HERO, ...body};
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
-let essays = [];
+const essays = ESSAYS;
 const FIELD_STORIES = content.FIELD_STORIES.filter(story => !story.hidden);
 const noteParams = new URLSearchParams(location.search);
 const requestedNote = noteParams.get('note') || (noteParams.get('layout')==='field-proof' ? 'paris-tianjin' : null);
@@ -73,10 +72,8 @@ function writeCache(key, value) {
   try { localStorage.setItem('pb:' + key, JSON.stringify(value)); } catch { /* 隐私模式下仍可阅读 */ }
 }
 
-const cachedMetrics = readCache('metrics-v2');
-let stats = mergeMetrics(defaults, cachedMetrics).values;
-let works = [];
-let metricsReady = false;
+const stats = defaults.values;
+const works = normalizeWorks(rows);
 
 let activeCityId = 'frankfurt';
 let worksPage = 1;
@@ -980,7 +977,7 @@ function renderWorksMetrics() {
       const scholar = 'https://scholar.google.com/citations?user=UNchM2kAAAAJ';
       return `<div class="metric-pair paper-metrics">
         ${stat(counts.get(type), label, null, 'button', 'type="button" data-mtype="Academic_Article" aria-controls="worksList"')}
-        ${stat(metricsReady ? stats[citationKey] : '…', dict.citations, citationKey, 'a', `href="${escapeHtml(scholar)}" target="_blank" rel="noopener" title="Google Scholar"`)}
+        ${stat(stats[citationKey], dict.citations, citationKey, 'a', `href="${escapeHtml(scholar)}" target="_blank" rel="noopener" title="Google Scholar"`)}
       </div>`;
     }
     const primary = stat(counts.get(type), label);
@@ -1214,7 +1211,7 @@ function renderEssays() {
   const cardCount = firstExternal === -1 ? 3 : Math.min(3, firstExternal);
   const articleTitle = e => {
     const title = escapeHtml(e.title[lang]);
-    return e.staticPage === false ? title : `<a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${title}</a>`;
+    return `<a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${title}</a>`;
   };
   grid.innerHTML = sorted.slice(0, cardCount).map((e) => `
     <article class="essay-card" data-eid="${e.id}" tabindex="0" role="button">
@@ -1234,7 +1231,6 @@ function renderEssays() {
     const read = `<span class="essay-arrow" aria-hidden="true">→</span>`;
     const action = (label, attrs = "") => e.url
       ? `<a ${attrs} href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-      : e.staticPage === false ? `<button type="button" ${attrs} data-eid="${e.id}">${label}</button>`
       : `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>`;
     const title = escapeHtml(e.title[lang]);
     return `<article class="essay-row"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
@@ -1579,6 +1575,9 @@ function applyLanguage() {
 
   renderAtlas();
   renderStrategy();
+  renderReading(document.getElementById('biography'));
+  renderWorksSection();
+  renderEssays();
   showStats();
 }
 
@@ -2206,30 +2205,6 @@ function boot() {
   setInterval(tick, 1000);
 }
 
-// 两张公开表各自更新。失败时保留随站快照或上一次成功读取的记录。
-const achievementsSheet = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
-
-async function fetchSheet(id, headers, {sheet, range, query, signal} = {}) {
-  const params = new URLSearchParams({tqx: 'out:json', headers: String(headers)});
-  if (sheet) params.set('sheet', sheet);
-  else params.set('gid', '0');
-  if (range) params.set('range', range);
-  if (query) params.set('tq', query);
-  const endpoint = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?${params}`;
-  const response = await fetch(endpoint, {
-    signal: signal || AbortSignal.timeout(10000), cache: 'no-store', referrerPolicy: 'no-referrer'
-  });
-  if (!response.ok) throw new Error('无法读取数据表：' + response.status);
-  return response.text();
-}
-
-async function localizedSheet(sheet) {
-  const signal = AbortSignal.timeout(10000);
-  const header = await fetchSheet(achievementsSheet, 1, {sheet, query:'limit 0', signal});
-  const query = sheetSelection(header, sheet, lang);
-  return fetchSheet(achievementsSheet, 1, {sheet, query, signal});
-}
-
 const strip = document.querySelector('.impact-strip');
 // 色带只负责背景，链接的点击范围仍限定在粉丝条内。
 const bands = document.querySelector('.impact-bands');
@@ -2273,125 +2248,7 @@ function showStats() {
   });
 }
 
-async function refreshMetrics() {
-  const text = await fetchSheet('15HoaxjDa5oIq3G6ByowCnjFPiDgqrUcYKpz4P5MoBJI', 0);
-  const incoming = parseSheetResponse(text, Object.keys(defaults.values));
-  const snapshot = mergeMetrics(defaults, cachedMetrics, incoming);
-  stats = snapshot.values;
-  writeCache('metrics-v2', snapshot);
-}
-
-async function loadBiography() {
-  const story = document.getElementById('biography');
-  story.setAttribute('aria-busy', 'true');
-  const key = 'biography-v1-' + lang;
-  let text;
-  try {
-    const sheet = await localizedSheet('Biography');
-    text = readBiography(sheet, lang);
-    writeCache(key, text);
-  } catch (error) {
-    const cached = readCache(key);
-    text = typeof cached === 'string' && cached.trim() ? cached : STRINGS[lang].biography;
-    console.warn('未更新个人简介，使用本地记录。', error);
-  }
-  // 仅润色已审过的韩语原稿，表格有新版本时优先采用新稿。
-  if (lang === 'ko' && text === STRINGS.ko.biographySheetOriginal) text = STRINGS.ko.biography;
-  const convert = lang === 'tw' ? value => workText({zh:value}) : undefined;
-  story.innerHTML = biographyHtml(text, convert);
-  renderReading(story);
-  story.dataset.ready = 'true';
-  story.removeAttribute('aria-busy');
-  refreshOpenSearch();
-}
-
-async function refreshWorks() {
-  const sheet = 'Statistics';
-  const text = await localizedSheet(sheet);
-  const rows = await readWorkRows(text, range => fetchSheet(achievementsSheet, 0, {sheet, range}));
-  const updated = normalizeWorks(rows);
-  if (lang === 'ja' || lang === 'ko') {
-    const suffix = lang === 'ko' ? '_KR' : '_JP';
-    for (const key of ['Title', 'Author', 'Platform']) {
-      const missing = rows.filter(row => row[key + '_EN'] && !String(row[key + suffix] ?? '').trim());
-      if (missing.length) console.warn('成果缺少 ' + key + suffix + '，默认使用英文：', missing.map(row => row.ID));
-    }
-  }
-  const column = workRemarkColumn(lang);
-  if (!Object.hasOwn(rows[0], column)) {
-    console.warn(`成果备注缺少 ${column} 列，默认使用英文备注（Remarks_EN）。`);
-  } else if (column !== 'Remarks_EN') {
-    const missing = updated.filter(work => !work.remarks[column] && work.remarks.Remarks_EN);
-    if (missing.length) {
-      console.warn(`成果备注有 ${missing.length} 条缺少 ${column}，已使用英文备注：`,
-        missing.map(work => work.id).join(', '));
-    }
-  }
-  writeCache('works-v10-' + lang, { rows });
-  return updated;
-}
-
-async function loadWorks() {
-  const frame = document.querySelector('.works-frame');
-  frame.setAttribute('aria-busy', 'true');
-  try {
-    works = await refreshWorks();
-  } catch {
-    // 仅在线表不可用时才读取缓存，损坏的缓存退回随站快照。
-    const cached = readCache('works-v10-' + lang) || readCache('works-v9');
-    try { works = normalizeWorks(cached?.rows); }
-    catch { works = normalizeWorks(await readLocal('works')); }
-    console.warn('未更新成果清单，使用本地记录。');
-  }
-  renderWorksSection();
-  frame.removeAttribute('aria-busy');
-  refreshOpenSearch();
-}
-
-async function refreshEssays() {
-  const text = await localizedSheet('Essays');
-  const updated = readEssayRows(text, ESSAYS, lang);
-  if (lang === 'ko') {
-    for (const essay of updated) {
-      const title = ESSAYS.find(item => item.id === essay.id)?.title;
-      if (title?.koSheetOriginal && essay.title.ko === title.koSheetOriginal) essay.title.ko = title.ko;
-    }
-  }
-  const external = ESSAYS.find(essay => essay.id === 'lithium-hydrogen');
-  if (external && !updated.some(essay => essay.id === external.id)) updated.push(external);
-  if (lang === 'tw') addTraditional(updated);
-  return updated;
-}
-
-async function loadEssays() {
-  const grid = document.getElementById('essayGrid');
-  grid.setAttribute('aria-busy', 'true');
-  try {
-    essays = await refreshEssays();
-  } catch {
-    console.warn('未更新随笔清单，使用本地记录。');
-    essays = ESSAYS;
-  }
-  renderEssays();
-  grid.removeAttribute('aria-busy');
-  refreshOpenSearch();
-}
-
-function refreshOpenSearch() {
-  if (searchDialog.open) {
-    searchItems = searchIndex();
-    showMatches();
-  }
-}
-
 boot();
-refreshMetrics().catch(() => console.warn('未更新社交与引用数据，保留本地值。')).finally(() => {
-  metricsReady = true;
-  showStats();
-});
-loadBiography();
-loadWorks();
-loadEssays();
 function resolveResumeLink() {
   if (location.hash !== '#resume') return;
   history.replaceState(history.state, '', location.pathname + location.search + '#atlas');
