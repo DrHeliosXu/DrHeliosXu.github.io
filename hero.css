@@ -126,24 +126,45 @@
   position:absolute; left:53%; top:52%; transform:translate(-50%,-50%);
   width:min(113cqw,150cqh); aspect-ratio:1064/828;
 }
-#view,#fiberPreview,#annotations,#starfield,#scenePoster { position:absolute; inset:0; width:100%;height:100%;display:block; }
+#view,#fiberWindow,#annotations,#starfield,#scenePoster { position:absolute; inset:0; width:100%;height:100%;display:block; }
 #starfield { opacity:0; mask-image:radial-gradient(ellipse,var(--mask-faint) 12%,var(--mask-dense) 51%,transparent 72%); }
-#view,#fiberPreview,#scenePoster { mask-image:linear-gradient(to right,transparent,var(--mask-opaque) 13%,var(--mask-opaque) 89%,transparent),linear-gradient(transparent,var(--mask-opaque) 14%,var(--mask-opaque) 78%,transparent 96%); -webkit-mask-composite:source-in; mask-composite:intersect; }
-#stage :is(#view,#fiberPreview,#scenePoster) {
+#view,#fiberWindow,#scenePoster { mask-image:linear-gradient(to right,transparent,var(--mask-opaque) 13%,var(--mask-opaque) 89%,transparent),linear-gradient(transparent,var(--mask-opaque) 14%,var(--mask-opaque) 78%,transparent 96%); -webkit-mask-composite:source-in; mask-composite:intersect; }
+#stage :is(#view,#fiberWindow,#scenePoster) {
   mask-image:linear-gradient(to right,transparent,var(--mask-opaque) 8%,var(--mask-opaque) 92%,transparent),
     linear-gradient(var(--mask-opaque) 70%,var(--mask-dense) 79%,transparent 93%);
 }
 /* 取景向左延伸，文字背后的纤维保持低对比度。 */
 @media(min-width:821px) and (aspect-ratio > 4/5) {
-  #heroSection:not(.immersive) #stage :is(#view,#fiberPreview) {
+  #heroSection:not(.immersive) #stage :is(#view,#fiberWindow) {
     width:200%; left:-75%;top:-25vh;height:calc(100% + 25vh);
     mask-image:linear-gradient(to right,transparent,var(--mask-faint) 10%,var(--mask-faint) 27%,var(--mask-soft) 34%,var(--mask-dense) 43%,var(--mask-opaque) 54%,var(--mask-opaque) 82%,transparent),
       linear-gradient(var(--mask-opaque) 70%,var(--mask-half) 81%,var(--mask-faint) 91%,transparent 99%);
   }
 }
-#fiberPreview {pointer-events:none;transition:opacity .25s ease;}
+#fiberWindow {overflow:hidden;pointer-events:none;}
+/* 首帧上下各占一个相机画幅高度。桌面投影中心在图片宽度的 62.5% 处。 */
+#fiberPreview {
+  position:absolute;max-width:none;width:auto;height:calc(200% - 50vh);
+  left:62.5%;top:calc(50% + 12.5vh);transform:translate(-62.5%,-50%);
+}
+@media(max-width:820px),(max-aspect-ratio:4/5) {
+  #fiberPreview {
+    height:calc(2 * min(100cqw + 2 * var(--gutter),110cqw,165cqh) * 828 / 1064);
+    left:50%;top:calc(50% + 15vh);transform:translate(-50%,-50%);
+  }
+}
 #fiberPreview:not([src]),#stage.still #fiberPreview {display:none;}
-#stage[data-ready] #fiberPreview {opacity:0;}
+#stage[data-ready] #fiberWindow {opacity:0;}
+@media(prefers-reduced-motion:no-preference) {
+  /* 在隔离层内叠加互补透明度，交接中点不会变暗。 */
+  .scene-art {isolation:isolate;}
+  #stage[data-ready]:has(#fiberPreview[src]) #view {animation:fiber-blend .4s;}
+  #stage:has(#fiberPreview[src]):not(.still) :is(#fiberWindow,#view) {transition:opacity .4s ease-in-out;}
+  #stage:not([data-ready]):has(#fiberPreview[src]) #view {opacity:0;}
+}
+@keyframes fiber-blend {
+  from,to {mix-blend-mode:plus-lighter;}
+}
 #scenePoster { object-fit:contain; pointer-events:none; }
 #stage:not(.still) #scenePoster {visibility:hidden;}
 #stage[data-ready] #scenePoster, #stage:not([data-ready]) :is(#view,#annotations,#marks,#play,#immerse,#ruler,#travel,#credit,#phase), #annotations[hidden] { visibility:hidden; }
@@ -282,7 +303,7 @@ body:has(#heroSection.immersive),body:has(#modal[open]) { overflow-y:hidden; }
   #stage .copy {margin:0;}
   .scene-art { width:min(calc(100cqw + 2 * var(--gutter)),110cqw,165cqh);top:49%;left:50%; }
   /* 在身份与尺度两行背后收尾，左右两端不做遮罩。 */
-  #heroSection:not(.immersive) #stage :is(#view,#fiberPreview) {
+  #heroSection:not(.immersive) #stage :is(#view,#fiberWindow) {
     width:calc(100cqw + 2 * var(--gutter)); height:calc(100cqh + 132px + 30vh);
     left:50%; top:calc(50% - 15vh); transform:translate(-50%,-50%);
     mask-image:linear-gradient(var(--mask-opaque) 65%,var(--mask-half) 80%,var(--mask-faint) 91%,transparent);

@@ -35,7 +35,7 @@
         preview.fetchPriority = 'high';
         preview.id = 'fiberPreload';
         preview.href = matchMedia('(min-width:821px) and (aspect-ratio > 4/5)').matches
-          ? './assets/fiber-desktop.webp' : './assets/fiber-mobile.webp';
+          ? './assets/fiber-desktop.webp?v=2' : './assets/fiber-mobile.webp?v=2';
         document.head.append(preview);
       }
       if (locale === 'zh' || locale === 'tw') {
@@ -60,10 +60,10 @@
   </script>
   <link rel="icon" href="./assets/logo.png">
   <link rel="stylesheet" href="./style.css?v=counts1">
-  <link rel="stylesheet" href="./hero.css?v=fiber1">
+  <link rel="stylesheet" href="./hero.css?v=fiber2">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="modulepreload" href="./js/hero.js?v=fiber1">
-  <link rel="modulepreload" href="./js/main.js?v=fiber1">
+  <link rel="modulepreload" href="./js/hero.js?v=fiber2">
+  <link rel="modulepreload" href="./js/main.js?v=skyline1">
   <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
   <link rel="preload" as="fetch" href="./data/content.json" crossorigin>
 
@@ -130,7 +130,7 @@
         <div class="scene-space">
           <div class="scene-art">
             <div id="starfield"></div>
-            <img id="fiberPreview" alt="" fetchpriority="high">
+            <div id="fiberWindow"><img id="fiberPreview" alt="" fetchpriority="high"></div>
             <script>
               const fiberPreload = document.getElementById('fiberPreload');
               if (fiberPreload) document.getElementById('fiberPreview').src = fiberPreload.href;
@@ -681,6 +681,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=fiber1"></script>
+  <script type="module" src="./js/main.js?v=skyline1"></script>
 </body>
 </html>

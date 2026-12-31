@@ -266,7 +266,7 @@ export function createHero(data, readHeading = value => value) {
     if(!started){
       started=true;
       const preview = byId('fiberPreview');
-      const loadEngine = () => import('./hero-engine.js?v=seo1').catch(fallback);
+      const loadEngine = () => import('./hero-engine.js?v=fiber2').catch(fallback);
       if (preview?.src && !preview.complete) {
         // 慢网或图片异常时也能启动交互场景。
         Promise.race([preview.decode(), new Promise(resolve=>setTimeout(resolve,1000))])

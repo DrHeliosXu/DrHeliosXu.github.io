@@ -1,7 +1,7 @@
 import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=fiber1';
+import { createHero } from './hero.js?v=fiber2';
 import { mountBoard, playFlow } from './board.js?v=mobile154';
 import { position, renderLab } from './strategy.js?v=de1';
 import { marketColumns, mountDesk } from './market.js?v=de1';
@@ -637,7 +637,6 @@ function cityProfile(city) {
   // 苏黎世的城市卡片先列学位，再列研究经历；完整履历仍按年份排序。
   if (city.id === 'zurich') cards.sort((a, b) => Number(!!b.education) - Number(!!a.education));
   return `<div class="atlas-profile${cards.length === 1 ? ' spacious' : ''}" data-location="${city.id}">
-    <img class="atlas-skyline" src="./assets/skylines/${city.id}.webp?v=wide1" alt="" loading="lazy" decoding="async">
     ${stationBoard(city)}
     <ol class="atlas-groups">${atlasInstitutions(cards).map(atlasEvent).join('')}</ol>
   </div>`;
@@ -670,17 +669,90 @@ function fullCareer() {
 }
 
 // 新图解码后再交叠淡化，快速切换时不让过期的图片重新出现。
-async function fadeSkyline(previous, next) {
-  next.before(previous);
-  previous.classList.add('outgoing');
-  next.style.opacity = '0';
-  try { await next.decode(); }
-  catch { previous.remove(); return; }
-  if (!next.isConnected) return;
-  next.style.removeProperty('opacity');
-  next.animate([{opacity:0},{}],{duration:360,easing:'ease-in-out'});
-  const fade = previous.animate([{}, {opacity:0}],{duration:360,easing:'ease-in-out',fill:'forwards'});
-  fade.onfinish = ()=>previous.remove();
+const skylineMobile = matchMedia('(max-width:760px)');
+const skylines = new Map();
+let atlasVisible = false, skylineVersion = 0, idlePending = false;
+
+function skyline(id, priority = 'low') {
+  const width = skylineMobile.matches ? 768 : 1200;
+  const src = `./assets/skylines/${width}/${id}.webp`;
+  if (!skylines.has(src)) {
+    const image = new Image();
+    image.alt = '';
+    image.className = 'atlas-skyline';
+    image.decoding = 'async';
+    image.fetchPriority = priority;
+    image.src = src;
+    skylines.set(src, image.decode().then(() => image, () => null));
+  }
+  return skylines.get(src);
+}
+
+function canWarmSkylines() {
+  return atlasVisible && atlasView === 'city' && !highlightedTrack &&
+    !document.hidden && !navigator.connection?.saveData;
+}
+
+// 相邻城市先行，其他城市仅在空闲时逐张加载，离开经纬后停止排队。
+function warmSkylines() {
+  if (!canWarmSkylines()) return;
+  const index = CITIES.findIndex(city => city.id === activeCityId);
+  const neighbors = [CITIES[index-1], CITIES[index+1]].filter(Boolean);
+  Promise.all(neighbors.map(city => skyline(city.id))).then(warmNext);
+}
+
+function warmNext() {
+  if (idlePending || !canWarmSkylines()) return;
+  idlePending = true;
+  const run = () => {
+    idlePending = false;
+    if (!canWarmSkylines()) return;
+    const width = skylineMobile.matches ? 768 : 1200;
+    const next = CITIES.find(city => !skylines.has(`./assets/skylines/${width}/${city.id}.webp`));
+    if (next) skyline(next.id).then(warmNext);
+  };
+  if (window.requestIdleCallback) requestIdleCallback(run);
+  else setTimeout(run, 400);
+}
+
+// 不用车站标牌的提前加载距离，避免首页首屏请求天际线。
+new IntersectionObserver(([entry]) => {
+  atlasVisible = entry.isIntersecting;
+  if (atlasVisible && atlasView === 'city' && !highlightedTrack) showCity(false);
+}).observe(atlas);
+skylineMobile.addEventListener('change', () => {
+  if (atlasVisible && atlasView === 'city' && !highlightedTrack) showCity(false);
+});
+
+async function showCity(animate) {
+  const version = ++skylineVersion;
+  const city = CITIES.find(c => c.id === activeCityId);
+  const pending = atlasVisible ? skyline(city.id, 'auto') : null;
+  warmSkylines();
+  // 等目标图片解码完成再同时换图文。超时先显示文字，断网也能浏览履历。
+  const initial = pending && !atlasReading.querySelector('.atlas-profile');
+  const image = pending && !initial ? await Promise.race([
+    pending, new Promise(resolve => setTimeout(resolve, 350))
+  ]) : null;
+  if (version !== skylineVersion) return;
+  const previous = atlasReading.querySelector('.atlas-skyline:not(.outgoing)');
+  atlasReading.innerHTML = cityProfile(city);
+  const profile = atlasReading.firstElementChild;
+  if (image) profile.prepend(image);
+  else if (pending) pending.then(late => {
+    if (late && version === skylineVersion) profile.prepend(late);
+  });
+  if (!animate || scrollMode() !== 'smooth') return;
+  const timing = {duration:180, easing:'ease-out'};
+  if (image && previous && previous !== image) {
+    const outgoing = previous.cloneNode();
+    outgoing.classList.add('outgoing');
+    profile.prepend(outgoing);
+    outgoing.animate([{}, {opacity:0}], timing).onfinish = () => outgoing.remove();
+  }
+  for (const el of profile.querySelectorAll('.atlas-station,.atlas-groups,.atlas-skyline:not(.outgoing)')) {
+    el.animate([{opacity:0},{}], timing);
+  }
 }
 
 function updateCurriculum(animate = false, view = 'city', track = null) {
@@ -702,23 +774,20 @@ function updateCurriculum(animate = false, view = 'city', track = null) {
   const activeGreeting = cityTrack.querySelector('[data-greeting]:not([hidden])');
   if (!activeGreeting || greetingPlayer.src !== greetingUrl(activeGreeting.dataset.greeting)) stopGreeting();
   syncGreeting();
+  ++skylineVersion;
   if (track) {
     atlasReading.replaceChildren();
     syncCities(animate);
     return;
   }
-  const previous = atlasReading.querySelector('.atlas-skyline.outgoing') || atlasReading.querySelector('.atlas-skyline');
-  atlasReading.innerHTML = view==='all' ? fullCareer() : cityProfile(CITIES.find(c=>c.id===activeCityId));
-  if (view==='city') syncCities(animate && !returning);
+  if (view==='city') {
+    syncCities(animate && !returning);
+    showCity(animate);
+    return;
+  }
+  atlasReading.innerHTML = fullCareer();
   if (animate && scrollMode()==='smooth') {
-    const next = atlasReading.querySelector('.atlas-skyline');
-    if (previous && next && previous.src !== next.src) {
-      previous.getAnimations().forEach(animation=>animation.cancel());
-      fadeSkyline(previous,next);
-    }
-    for (const el of atlasReading.querySelectorAll('.atlas-station,.atlas-groups,.atlas-all')) {
-      el.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});
-    }
+    atlasReading.firstElementChild.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});
   }
 }
 
