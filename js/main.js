@@ -2,9 +2,7 @@ import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
 import { createHero } from './hero.js?v=fiber2';
-import { mountBoard, playFlow } from './board.js?v=mobile154';
-import { position, renderLab } from './strategy.js?v=de1';
-import { marketColumns, mountDesk } from './market.js?v=de1';
+let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
 import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=de1';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
@@ -58,8 +56,8 @@ async function startHero() {
   return HERO;
 }
 
-const [HERO, body, defaults, rows] = await Promise.all([
-  startHero(), readLocal('content'), readData('metrics.default'), readLocal('works')
+const [HERO, body, defaults] = await Promise.all([
+  startHero(), readLocal('content'), readData('metrics.default')
 ]);
 const content = {HERO, ...body};
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
@@ -77,7 +75,46 @@ function writeCache(key, value) {
 }
 
 const stats = defaults.values;
-const works = normalizeWorks(rows);
+let works = [];
+
+// 根据实际阅读位置触发一次；直接跳转、搜索和滚动共用进行中的请求。
+function whenNear(element, margin, load) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    load();
+  }, {rootMargin:margin + 'px 0px'});
+  observer.observe(element);
+}
+
+let strategyRequest, worksRequest;
+function loadStrategy() {
+  return strategyRequest ??= Promise.all([
+    import('./board.js?v=mobile154'), import('./strategy.js?v=de1'), import('./market.js?v=de1')
+  ]).then(([board, strategy, market]) => {
+    ({mountBoard, playFlow} = board);
+    ({position, renderLab} = strategy);
+    ({marketColumns, mountDesk} = market);
+    renderStrategy();
+  }).catch(error => {
+    strategyRequest = null;
+    console.error(error);
+  });
+}
+
+function loadWorks() {
+  return worksRequest ??= readLocal('works').then(rows => {
+    works = normalizeWorks(rows);
+    renderWorksSection();
+    if (searchDialog.open) {
+      searchItems = searchIndex();
+      showMatches();
+    }
+  }).catch(error => {
+    worksRequest = null;
+    console.error(error);
+  });
+}
 
 let activeCityId = 'frankfurt';
 let worksPage = 1;
@@ -215,7 +252,9 @@ async function nextStory(seal) {
   if (animate) {
     // 预先解码下一篇的图版和旗帜，慢连接下限制等待时间。
     const images = FIELD_STORIES[index].sides.flatMap(side=>[
-      './assets/'+side.thumb, './images/wflags_svg/'+side.country.toLowerCase()+'.svg'
+      ...[side,side.companionImage].filter(Boolean).map(image =>
+        storyPreview(image, matchMedia('(max-width:760px)').matches ? 360 : 720)),
+      './images/wflags_svg/'+side.country.toLowerCase()+'.svg'
     ]).map(src=>{
       const img = new Image();
       img.src = src;
@@ -270,18 +309,21 @@ async function nextStory(seal) {
   }
 }
 
+function storyPreview(image, width) {
+  const thumb = image.thumb.split('?')[0];
+  if (thumb.endsWith('.svg')) return './assets/' + image.thumb;
+  const name = thumb.split('/').pop().replace(/\.[^.]+$/, '');
+  return './assets/scale/preview/' + name + '-' + width + '.webp';
+}
+
 function storyImage(image) {
   const caption = escapeHtml(image.caption[lang]);
   // 用原图坐标记录取景框；只裁缩略图，放大始终读取原图。
   const [sw,sh,x,y,w,h] = image.print;
-  const thumb = image.thumb.split('?')[0];
-  const name = thumb.split('/').pop().replace(/\.[^.]+$/, '');
-  const responsive = !thumb.endsWith('.svg');
-  const preview = width => './assets/scale/preview/' + escapeHtml(name) + '-' + width + '.webp';
-  const src = responsive ? preview(720) : './assets/' + escapeHtml(image.thumb);
-  const mobile = responsive ? `<source media="(max-width:760px)" srcset="${preview(360)}">` : '';
+  const src = escapeHtml(storyPreview(image,720));
+  const mobile = `<source media="(max-width:760px)" data-srcset="${escapeHtml(storyPreview(image,360))}">`;
   return `<button type="button" class="field-image" style="--ratio:${w/h}" data-original="./assets/${escapeHtml(image.original)}" aria-haspopup="dialog">
-    <picture class="folio-print">${mobile}<img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" src="${src}" alt="${caption}" loading="lazy" decoding="async"></picture>
+    <picture class="folio-print">${mobile}<img style="width:${100*sw/w}%;height:${100*sh/h}%;left:${-100*x/w}%;top:${-100*y/h}%" data-src="${src}" alt="${caption}" loading="lazy" decoding="async"></picture>
   </button>`;
 }
 
@@ -298,6 +340,11 @@ function storySide(side, i) {
   </section>`;
 }
 
+function revealImages(root) {
+  for (const source of root.querySelectorAll('[data-srcset]')) source.srcset = source.dataset.srcset;
+  for (const img of root.querySelectorAll('img[data-src]')) img.src = img.dataset.src;
+}
+let storiesNear = false;
 function renderFieldStories() {
   fieldOptions.innerHTML = FIELD_STORIES.map(s =>
     `<button type="button" aria-controls="fieldStories">${escapeHtml(s.shortTab?.[lang] ?? s.tab[lang])}</button>`
@@ -337,6 +384,7 @@ function selectStory(index) {
     ${renderResearchLinks(story.links)}
     <button class="folio-end" type="button">${escapeHtml(STRINGS[lang].next_story + (next.shortTab?.[lang] ?? next.tab[lang]))} <span aria-hidden="true">→</span></button>
   </article>`;
+  if (storiesNear) revealImages(fieldStories);
   setLead(document.getElementById('proofHeading'), readHeading(headingText(story.title[lang])), story.mobileLead?.[lang]);
 }
 
@@ -382,11 +430,7 @@ const greetingLabels = {
 };
 
 const atlas = document.getElementById('atlas');
-new IntersectionObserver(([entry], observer) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  atlas.classList.add('atlas-near');
-}, {rootMargin:'1200px 0px'}).observe(atlas);
+whenNear(atlas, 320, () => atlas.classList.add('atlas-near'));
 const atlasModes = atlas.querySelectorAll('.atlas-modes button');
 const atlasReading = document.getElementById('atlasReading');
 const atlasLegend = document.getElementById('atlasLegend');
@@ -894,6 +938,7 @@ let drawRoutes;
 
 function selectCase(index) {
   caseIndex = index;
+  if (!mountBoard) return loadStrategy();
   const item = TEA.cases[index].brief || TEA.cases[index];
   const brief = !!item.headline;
   graph.classList.toggle('brief',brief);
@@ -1189,8 +1234,13 @@ function renderWorkPhotos(slot, work) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.fetchPriority = 'low';
+    const picture = document.createElement('picture');
+    const mobile = document.createElement('source');
+    mobile.media = '(max-width:760px)';
+    mobile.srcset = './assets/works/mobile/' + id + '.webp';
+    picture.append(mobile, image);
     image.src = './assets/works/preview/' + id + '.webp';
-    button.append(image);
+    button.append(picture);
   }
   slot.replaceChildren(button);
 }
@@ -1693,9 +1743,15 @@ function applyLanguage() {
   renderFieldStories();
 
   renderAtlas();
-  renderStrategy();
+  const about = document.querySelector('#about figure');
+  whenNear(about, 180, () => revealImages(about));
+  whenNear(fieldStories, 360, () => {
+    storiesNear = true;
+    revealImages(fieldStories);
+  });
+  whenNear(document.getElementById('game'), 720, loadStrategy);
+  whenNear(document.getElementById('publications'), 740, loadWorks);
   renderReading(document.getElementById('biography'));
-  renderWorksSection();
   renderEssays();
   showStats();
 }
@@ -1901,6 +1957,7 @@ function showMatches() {
     }
     button.onclick = ()=>{
       searchDialog.close();
+      prepareTarget(item.section);
       location.hash = item.section;
       document.getElementById(item.section).scrollIntoView({block:'start',behavior:'instant'});
       item.action?.();
@@ -1914,6 +1971,7 @@ function fitSearch() {
   searchDialog.style.setProperty('--search-height', (window.visualViewport?.height || innerHeight)+'px');
 }
 searchButton.onclick = ()=>{
+  loadWorks();
   searchItems = searchIndex();
   query.value = '';
   showMatches();
@@ -1955,6 +2013,14 @@ const mobileNav = document.querySelector('.nav-mobile-inner');
 const navLinks = [...desktopLinks, ...mobileNav.children];
 let navTarget, navTimer, currentSection;
 
+// 跳到下半页时先准备会改变目标位置的上游板块，避免后插入的内容推移锚点。
+function prepareTarget(id) {
+  if (id === 'game') return loadStrategy();
+  if (['publications','essays','contact'].includes(id)) {
+    return Promise.all([loadStrategy(), loadWorks()]);
+  }
+}
+
 function markSection(id) {
   if (currentSection === id) return;
   currentSection = id;
@@ -1983,6 +2049,7 @@ for (const link of navLinks) {
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
     navTarget = link.hash.slice(1);
+    prepareTarget(navTarget);
     markSection(navTarget);
     releaseNavTarget();
   });
@@ -2171,6 +2238,7 @@ function boot() {
     } else if (target.matches('[data-case]')) {
       selectCase(Number(target.dataset.case));
     } else if (target.matches('[data-record]')) {
+      prepareTarget('publications');
       resetWorkFilters();
       worksSearch.value = target.dataset.record;
       updateWorkFilters();
@@ -2216,11 +2284,13 @@ function boot() {
   let region = '';
   let province = '';
   let previous = '';
-  readData('footprints').then(records => {
+  const footerNear = new Promise(resolve => whenNear(document.getElementById('contact'), 600, resolve));
+  const snapshotReady = readData('visitors.default');
+  footerNear.then(() => readData('footprints')).then(records => {
     footprints = records;
     updateGuestDetails();
   }).catch(()=>{ /* 旅行资料缺失时不推断是否到访。 */ });
-  readData('visitors.default').then(async snapshot => {
+  snapshotReady.then(async snapshot => {
     // 仅接受完整且不回退的累计统计，避免单页数据覆盖历史记录。
     function accept(update) {
       const counts = update?.counts;
@@ -2236,6 +2306,7 @@ function boot() {
       total: Object.values(snapshot.counts).reduce((sum, count) => sum + count, 0)
     };
     previous = '';
+    await footerNear;
     const dots = await readData('visitor-dots');
     setupVisitorMap(dots, visitors);
     let checking = false;
@@ -2259,14 +2330,23 @@ function boot() {
     setInterval(refreshVisitors, 60000);
     document.addEventListener('visibilitychange', refreshVisitors);
   }).catch(() => { /* 统计不可用时保留普通欢迎语 */ });
-  Promise.all([readLocal('places'),readData('visitors.default')])
+  // 农历库使用传统脚本的全局对象，加载失败时仍能显示公历。
+  function loadCalendar() {
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = new URL('./chinese_lunar_calendar.min.js', import.meta.url);
+      script.onload = script.onerror = resolve;
+      document.head.append(script);
+    });
+  }
+  footerNear.then(() => Promise.all([readLocal('places'),snapshotReady,loadCalendar()]))
     .then(([info, snapshot]) => {
       initPlaces(info, snapshot.capitalZones, flagImage);
       footprintPlaces = info;
       updateGuestDetails();
       previous = '';
       localizeVisitorMap?.();
-    });
+    }).catch(console.error);
   visitorPromise.then(({country = '', province:area = '', coords, city, zone}) => {
     region = visitorRegion = country;
     province = area;
@@ -2371,4 +2451,18 @@ function resolveResumeLink() {
 }
 window.addEventListener('hashchange', resolveResumeLink);
 if (location.hash === '#resume') resolveResumeLink();
-else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+else if (location.hash) {
+  const id = location.hash.slice(1);
+  const input = new AbortController();
+  for (const event of ['pointerdown','wheel','keydown','touchstart']) {
+    window.addEventListener(event, () => input.abort(), {passive:true,signal:input.signal});
+  }
+  await prepareTarget(id);
+  // 等棋盘按实际宽度排版、字体生效，再测量锚点。
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await document.fonts.ready;
+  if (location.hash === '#' + id && !input.signal.aborted) {
+    document.getElementById(id)?.scrollIntoView({behavior:'instant'});
+  }
+  input.abort();
+}
