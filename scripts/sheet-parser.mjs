@@ -130,7 +130,7 @@ export async function readWorkRows(text, loadRange) {
   const indices = fields.map(key => names.indexOf(key));
   if (indices.includes(-1)) throw new Error('成果表缺少列');
   const optionalFields = names.map((key, index) => [key, index])
-    .filter(([key]) => /^(Title|Author|Platform)_(JP|KR|DE)$/.test(key) || key === 'Remarks' || /^Remarks_(CN|EN|FR|JP|KR|DE)$/.test(key));
+    .filter(([key]) => key === 'Citations' || /^(Title|Author|Platform)_(JP|KR|DE)$/.test(key) || key === 'Remarks' || /^Remarks_(CN|EN|FR|JP|KR|DE)$/.test(key));
   const records = rows.map(({ c }) => Object.fromEntries([
     ...fields.map((key, i) => [key, c[indices[i]]?.v ?? '']),
     ...optionalFields.map(([key, index]) => [key, c[index]?.v ?? ''])

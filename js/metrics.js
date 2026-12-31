@@ -39,7 +39,10 @@ export function normalizeWorks(rows) {
       en: String(row[key + '_EN'] || row[key + '_CN'] || '').trim()
     });
     const link = String(row.Link ?? '').trim();
+    // 空白表示未统计；明确填入的零次引用仍要显示。
+    const count = String(row.Citations ?? '').trim();
     const record = {
+      citations: ['Academic_Article', 'Patent'].includes(type) && /^\d+$/.test(count) && Number.isSafeInteger(Number(count)) ? Number(count) : null,
       id, type, year, title: localize('Title'), authors: localize('Author'), platform: localize('Platform'),
       remarks: Object.fromEntries(Object.entries(row)
         .filter(([key]) => key === 'Remarks' || localizedRemarkColumn.test(key))

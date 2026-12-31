@@ -9,7 +9,7 @@ import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, set
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
 import { distanceLabel } from './distance.js?v=de1';
-import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=de1';
+import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=counts1';
 
 async function readData(name) {
   const url = new URL('../data/' + name + '.json', import.meta.url);
@@ -1075,6 +1075,26 @@ function workText(field) {
   return field[lang] || field.en;
 }
 
+function workVenue(w) {
+  const dict = STRINGS[lang];
+  const venue = escapeHtml(workText(w.platform));
+  const indicators = [];
+  function indicator(label, value, path) {
+    const description = escapeHtml(label === dict.downloads ? value + ' ' + label : label + ': ' + value);
+    indicators.push(`<span class="work-count" role="img" title="${description}" aria-label="${description}">
+      <svg viewBox="0 0 16 16" aria-hidden="true">${path}</svg>${value}</span>`);
+  }
+  if (w.citations != null) {
+    indicator(w.type === 'Patent' ? dict.patent_citations : dict.citations, w.citations,
+      '<path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8" d="M2 3.5h4.5V8Q6.5 11 3 12.5M6.5 8H2V3.5m7.5 0H14V8q0 3-3.5 4.5M14 8H9.5V3.5"/>');
+  }
+  if (w.id === 'A015' && Number.isFinite(stats.phd_thesis_downloads)) {
+    indicator(dict.downloads, stats.phd_thesis_downloads,
+      '<path fill="none" stroke="currentColor" stroke-width="1.7" d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/>');
+  }
+  return `<div class="w-venue"><span class="venue-name">${venue}</span>${indicators.join('')}</div>`;
+}
+
 function workRemarks(remarks) {
   const localized = remarks[workRemarkColumn(lang)];
   if (localized) return lang === 'tw' ? workText({zh: localized}) : localized;
@@ -1153,8 +1173,8 @@ function renderWorks(animate = false) {
         <div class="w-type">${escapeHtml((TYPE_LABELS[w.type] && TYPE_LABELS[w.type][lang]) || w.type)}</div>
         <div class="work-thumb">${workPlaceholder(w.type)}</div>
         <div class="w-main">
-          <h3 class="w-title" id="work-title-${i}">${escapeHtml(workText(w.title))}${w.id === 'A015' ? `<span class="thesis-downloads"> · <span data-stat="phd_thesis_downloads">${stats.phd_thesis_downloads}</span> ${STRINGS[lang].downloads}</span>` : ''}</h3>
-          <div class="w-venue">${escapeHtml(workText(w.platform))}</div>
+          <h3 class="w-title" id="work-title-${i}">${escapeHtml(workText(w.title))}</h3>
+          ${workVenue(w)}
         </div>
         <div class="w-region">${renderFlagBadges(w.regions)}</div>
         <button type="button" class="work-toggle w-plus" aria-labelledby="work-title-${i}" aria-controls="ws-${i}" aria-expanded="false">+</button>
@@ -1292,11 +1312,16 @@ function renderEssays() {
 }
 
 
-function syncTraditionalFlag() {
-  const code = ['HK', 'MO'].includes(visitorRegion) ? visitorRegion : 'CN';
-  const option = document.querySelector('#langMenu [data-lang="tw"] .flag-ico');
-  if (option) option.innerHTML = flagImage(code);
-  if (lang === 'tw') document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
+function syncRegionalFlags() {
+  const flags = {
+    tw: ['HK', 'MO'].includes(visitorRegion) ? visitorRegion : 'CN',
+    en: visitorRegion === 'US' ? 'US' : 'GB'
+  };
+  for (const [locale, code] of Object.entries(flags)) {
+    const option = document.querySelector('#langMenu [data-lang="' + locale + '"] .flag-ico');
+    if (option) option.innerHTML = flagImage(code);
+    if (lang === locale) document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
+  }
 }
 
 const browserLanguage = preferredLocale(navigator);
@@ -1351,7 +1376,7 @@ function renderLangMenu() {
     first?.focus({preventScroll:true});
   });
   filterLanguages();
-  syncTraditionalFlag();
+  syncRegionalFlags();
   document.querySelectorAll('.lang-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-lang');
@@ -2177,7 +2202,7 @@ function boot() {
     region = visitorRegion = country;
     province = area;
     visitorLocation = coords;
-    syncTraditionalFlag();
+    syncRegionalFlags();
     if (!document.getElementById('langWrap').classList.contains('open')) filterLanguages();
     setVisitor({city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation});
     localizeVisitorMap?.();

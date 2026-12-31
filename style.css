@@ -2537,9 +2537,19 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   line-height: 1.45;
 }
 
-.thesis-downloads { white-space:nowrap; font-size:inherit; color:var(--prussian); }
+.w-main,.venue-name {min-width:0;}
+.work-count {
+  display:inline-flex;align-items:center;gap:.28em;flex:none;
+  white-space:nowrap;font-style:normal;font-weight:400;font-variant-numeric:tabular-nums;
+  color:var(--prussian);
+}
+.work-count::before {content:"·";color:var(--ink-muted);margin-inline:.42em .14em;}
+.venue-name:empty + .work-count::before {display:none;}
+.work-count svg {width:1em;height:1em;}
 
 .w-venue {
+  display:flex;
+  align-items:baseline;
   font-family: var(--font-sans);
   font-style: italic;
   font-size: 0.82rem;
@@ -3055,11 +3065,12 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
     overflow:hidden;
   }
   .work-row:is(:lang(zh),:lang(ja),:lang(ko)):not(.expanded) .w-title,
-  .work-row:not(.expanded) .w-venue {
+  .work-row:not(.expanded) .venue-name {
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
   }
+  .w-venue:has(.work-count) .venue-name {flex:1;}
   .ws-inner {
     margin: 0 .95rem .6rem;
   }
