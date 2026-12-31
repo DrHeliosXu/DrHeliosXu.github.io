@@ -27,6 +27,17 @@
       }
       document.documentElement.dataset.locale = locale;
       document.documentElement.lang = tags[locale];
+      // 直达正文时不抢占带宽；首页先下载与画布取景一致的纤维首帧。
+      if (!location.hash || location.hash === '#top') {
+        const preview = document.createElement('link');
+        preview.rel = 'preload';
+        preview.as = 'image';
+        preview.fetchPriority = 'high';
+        preview.id = 'fiberPreload';
+        preview.href = matchMedia('(min-width:821px) and (aspect-ratio > 4/5)').matches
+          ? './assets/fiber-desktop.webp' : './assets/fiber-mobile.webp';
+        document.head.append(preview);
+      }
       if (locale === 'zh' || locale === 'tw') {
         const font = document.createElement('link');
         font.rel = 'preload';
@@ -49,19 +60,10 @@
   </script>
   <link rel="icon" href="./assets/logo.png">
   <link rel="stylesheet" href="./style.css?v=counts1">
-  <link rel="stylesheet" href="./hero.css?v=mobile2">
+  <link rel="stylesheet" href="./hero.css?v=fiber1">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="modulepreload" href="./js/hero.js?v=hero2">
-  <link rel="modulepreload" href="./js/main.js?v=counts1">
-  <script>
-    // 直达正文的读者不提前下载首屏场景。
-    if ((!location.hash || location.hash === '#top') && !navigator.connection?.saveData) {
-      const engine = document.createElement('link');
-      engine.rel = 'modulepreload';
-      engine.href = './js/hero-engine.js?v=seo1';
-      document.head.append(engine);
-    }
-  </script>
+  <link rel="modulepreload" href="./js/hero.js?v=fiber1">
+  <link rel="modulepreload" href="./js/main.js?v=fiber1">
   <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
   <link rel="preload" as="fetch" href="./data/content.json" crossorigin>
 
@@ -128,6 +130,11 @@
         <div class="scene-space">
           <div class="scene-art">
             <div id="starfield"></div>
+            <img id="fiberPreview" alt="" fetchpriority="high">
+            <script>
+              const fiberPreload = document.getElementById('fiberPreload');
+              if (fiberPreload) document.getElementById('fiberPreview').src = fiberPreload.href;
+            </script>
             <img id="scenePoster" alt="">
             <canvas id="view" aria-label="Physics of a Drop of Water"></canvas>
             <svg id="annotations" viewBox="575 0 1064 828" fill="none" aria-hidden="true"></svg>
@@ -674,6 +681,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./js/chinese_lunar_calendar.min.js"></script>
-  <script type="module" src="./js/main.js?v=counts1"></script>
+  <script type="module" src="./js/main.js?v=fiber1"></script>
 </body>
 </html>

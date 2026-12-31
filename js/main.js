@@ -1,7 +1,7 @@
 import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=hero2';
+import { createHero } from './hero.js?v=fiber1';
 import { mountBoard, playFlow } from './board.js?v=mobile154';
 import { position, renderLab } from './strategy.js?v=de1';
 import { marketColumns, mountDesk } from './market.js?v=de1';

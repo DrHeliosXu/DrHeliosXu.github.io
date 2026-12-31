@@ -265,7 +265,13 @@ export function createHero(data, readHeading = value => value) {
     if(!visible || failed)return;
     if(!started){
       started=true;
-      import('./hero-engine.js?v=seo1').catch(fallback);
+      const preview = byId('fiberPreview');
+      const loadEngine = () => import('./hero-engine.js?v=seo1').catch(fallback);
+      if (preview?.src && !preview.complete) {
+        // 慢网或图片异常时也能启动交互场景。
+        Promise.race([preview.decode(), new Promise(resolve=>setTimeout(resolve,1000))])
+          .then(loadEngine,loadEngine);
+      } else loadEngine();
     }else window.refreshHero?.();
   });
   new MutationObserver(()=>{if(byId('loading').classList.contains('error'))fallback();})
