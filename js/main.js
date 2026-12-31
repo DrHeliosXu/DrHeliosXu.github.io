@@ -3,10 +3,8 @@ import { preferredLocale, menuLanguages, suggestedLanguages } from './language-o
 import { pageVisitor } from './visitor.mjs';
 import { createHero } from './hero.js?v=fiber2';
 let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
-import { showMapWeather, initPlaces, tickPlaces, setLanguage, selectCountry, setVisitor } from './weather.js?v=de1';
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
-import { distanceLabel } from './distance.js?v=de1';
 import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=counts1';
 
 async function readData(name) {
@@ -172,7 +170,7 @@ function renderOrgLogos(keys) {
       const link = item.url ? `href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"` : '';
       return `<${tag} ${link} class="org-logo-item" data-org="${key}" title="${label}"
         style="width:${Math.round(item.width * .85)}px;aspect-ratio:${w}/${h}">
-        <img src="${src}" alt="${label}" style="width:${100 * item.sourceWidth / w}%;left:${-100*x/w}%;top:${-100*y/h}%">
+        <img data-src="${src}" alt="${label}" style="width:${100 * item.sourceWidth / w}%;left:${-100*x/w}%;top:${-100*y/h}%">
       </${tag}>`;
     }).join('');
 }
@@ -1539,6 +1537,7 @@ function frenchOrigin(code, country) {
 
 // 有键无年份表示已到访、首访年份待核；没有键才表示尚未到访。
 let footprints, footprintPlaces, visitors, pinned = '';
+let weather, distanceLabel, guestInfo;
 // 仅在页脚的窄栏使用简称，完整名称由浏览器按当前语言提供。
 const footerRegions = {
   en: {BA:'Bosnia H.', AE:'UAE', HK:'Hong Kong', MO:'Macao', DO:'Dominican Rep.', CF:'Central Afr. Rep.', CD:'DR Congo', GQ:'Eq. Guinea', TT:'Trinidad & T.', AG:'Antigua & B.', PG:'PNG', VC:'St. Vincent & G.', KN:'St. Kitts & N.', ST:'São Tomé & P.', PS:'Palestine'},
@@ -1554,6 +1553,7 @@ function footerRegion(el, code, name) {
   return label;
 }
 function updateGuestDetails() {
+  if (!distanceLabel) return;
   const code = pinned || visitorRegion;
   const locale = document.documentElement.lang;
   const country = code && code !== 'XX' && new Intl.DisplayNames(locale,{type:'region',fallback:'none'}).of(code);
@@ -1653,7 +1653,7 @@ function setupVisitorMap(dots, {counts}) {
     }).join(''));
     flag.hidden = !code;
     flag.querySelector('.map-country').innerHTML = code ? flagImage(code) : '';
-    showMapWeather(code);
+    weather?.showMapWeather(code);
     if (points.length) {
       // SVG 视口四周各留了一格。
       const {x, bottom} = anchors.get(code);
@@ -1697,7 +1697,7 @@ function setupVisitorMap(dots, {counts}) {
   map.onfocusin = event => show(event.target.dataset.code || home());
   function chooseCountry(code) {
     pinned = code === home() ? '' : code;
-    selectCountry(pinned);
+    weather?.selectCountry(pinned);
     updateGuestDetails();
     show(pinned || home());
   }
@@ -1717,7 +1717,6 @@ function applyLanguage() {
   }
   labelThemeButton();
   document.documentElement.lang = ({tw:'zh-Hant', zh:'zh-Hans'})[lang] || lang;
-  setLanguage(lang);
   localizeVisitorMap?.();
   document.title = STRINGS[lang].page_title;
   const dict = STRINGS[lang];
@@ -1738,13 +1737,24 @@ function applyLanguage() {
       }
     }
   });
-  document.getElementById('hongLogos').innerHTML=renderOrgLogos(['ETH']);
+  const logos = document.getElementById('hongLogos');
+  logos.innerHTML = renderOrgLogos(['ETH']);
+  whenNear(logos, 0, () => revealImages(logos));
   renderLangMenu();
   renderFieldStories();
 
   renderAtlas();
   const about = document.querySelector('#about figure');
-  whenNear(about, 180, () => revealImages(about));
+  const mobile = matchMedia('(max-width:760px)');
+  whenNear(about, mobile.matches ? 90 : 180, () => {
+    const photo = about.querySelector('img');
+    const syncPhoto = () => {
+      photo.srcset = mobile.matches ? photo.dataset.mobileSrcset : photo.dataset.srcset;
+    };
+    syncPhoto();
+    photo.src = photo.dataset.src;
+    mobile.addEventListener('change', syncPhoto);
+  });
   whenNear(fieldStories, 360, () => {
     storiesNear = true;
     revealImages(fieldStories);
@@ -2285,6 +2295,17 @@ function boot() {
   let province = '';
   let previous = '';
   const footerNear = new Promise(resolve => whenNear(document.getElementById('contact'), 600, resolve));
+  // 天气与距离共用同一份首都坐标，访客信息可能先于或晚于页脚到达。
+  const footerModules = footerNear.then(() => Promise.all([
+    import('./weather.js?v=defer2'), import('./distance.js?v=de1')
+  ])).then(([places, distance]) => {
+    weather = places;
+    distanceLabel = distance.distanceLabel;
+    weather.setLanguage(lang);
+    if (guestInfo) weather.setVisitor(guestInfo);
+    if (pinned) weather.selectCountry(pinned);
+    updateGuestDetails();
+  });
   const snapshotReady = readData('visitors.default');
   footerNear.then(() => readData('footprints')).then(records => {
     footprints = records;
@@ -2339,9 +2360,9 @@ function boot() {
       document.head.append(script);
     });
   }
-  footerNear.then(() => Promise.all([readLocal('places'),snapshotReady,loadCalendar()]))
+  footerNear.then(() => Promise.all([readLocal('places'),snapshotReady,loadCalendar(),footerModules]))
     .then(([info, snapshot]) => {
-      initPlaces(info, snapshot.capitalZones, flagImage);
+      weather.initPlaces(info, snapshot.capitalZones, flagImage);
       footprintPlaces = info;
       updateGuestDetails();
       previous = '';
@@ -2353,7 +2374,8 @@ function boot() {
     visitorLocation = coords;
     syncRegionalFlags();
     if (!document.getElementById('langWrap').classList.contains('open')) filterLanguages();
-    setVisitor({city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation});
+    guestInfo = {city:city?.startsWith('Frankfurt am Main')?'Frankfurt':city, zone, code:region, coords:city && visitorLocation};
+    weather?.setVisitor(guestInfo);
     localizeVisitorMap?.();
   });
   const welcome = document.getElementById('guestWelcome');
@@ -2394,7 +2416,7 @@ function boot() {
           dict.guest_number.replace('{country}', place).replace('{n}', number) : dict.ft_welcome;
       }
     }
-    tickPlaces(now);
+    weather?.tickPlaces(now);
   }
   tick();
   setInterval(tick, 1000);

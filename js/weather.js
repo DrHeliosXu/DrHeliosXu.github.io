@@ -14,7 +14,7 @@ function iconForWeatherCode(code, isDay) {
   return daytime ? 'day.svg' : 'night.svg';
 }
 
-import { capitals } from './distance.js?v=ko1';
+import { capitals } from './distance.js?v=de1';
 
 const copy = {
   ko:['연락처','이 넓은 세상에서 우리는 왜 만났을까','이메일','링크드인','위챗','방문자','거리','발자취'],
