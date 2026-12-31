@@ -6,6 +6,36 @@
   <title>Dr. Hong Xu | Energy and Materials Strategist</title>
   <script>
     const homeLanguageRoutes = {de:'/de/', en:'/en/', zh:'/cn/', tw:'/zh/', fr:'/fr/', ja:'/jp/', ko:'/kr/'};
+    // 仅本标签页的下一次语言跳转可以消费状态，普通刷新、分享和返回不重放。
+    const languageTransfer = (() => {
+      try {
+        const key = 'pb:language-transfer';
+        const state = JSON.parse(sessionStorage.getItem(key));
+        sessionStorage.removeItem(key);
+        if (state?.url === location.href && Date.now() - state.time < 60000 &&
+            performance.getEntriesByType('navigation')[0]?.type === 'navigate') return state;
+      } catch { /* 隐私模式下仍可正常切换网址。 */ }
+    })();
+    function switchLanguage(next) {
+      const url = new URL(location.href);
+      url.pathname = homeLanguageRoutes[next];
+      url.searchParams.delete('lang');
+      try {
+        const state = window.captureReading?.() || {section:'heroSection', offset:0};
+        sessionStorage.setItem('pb:language-transfer', JSON.stringify({...state, url:url.href, time:Date.now()}));
+      } catch { /* 无法保存时保留正常导航。 */ }
+      location.assign(url);
+    }
+    function finishLanguageSwitch() {
+      if (!document.documentElement.hasAttribute('data-restoring')) return;
+      delete document.documentElement.dataset.restoring;
+      window.dispatchEvent(new Event('reading-restored'));
+    }
+    if (languageTransfer) {
+      document.documentElement.dataset.restoring = languageTransfer.section;
+      // 只在语言切换期间保留旧画面，脚本失败也不会一直遮住新页面。
+      setTimeout(finishLanguageSwitch, 3000);
+    }
     // 构建后的语言页以路径为准，保留旧分享参数的简繁含义。
     (() => {
       const url = new URL(location.href);
@@ -28,7 +58,7 @@
       document.documentElement.dataset.locale = locale;
       document.documentElement.lang = tags[locale];
       // 直达正文时不抢占带宽；首页先下载与画布取景一致的纤维首帧。
-      if (!location.hash || location.hash === '#top') {
+      if (languageTransfer ? languageTransfer.section === 'heroSection' && !languageTransfer.scene : !location.hash || location.hash === '#top') {
         const preview = document.createElement('link');
         preview.rel = 'preload';
         preview.as = 'image';
@@ -58,12 +88,25 @@
       document.documentElement.style.colorScheme = theme;
     })();
   </script>
+  <style>
+    @view-transition { navigation:auto; }
+    ::view-transition-old(root), ::view-transition-new(root) {animation-duration: .16s;}
+    html[data-restoring]::view-transition-old(root),
+    html[data-restoring]::view-transition-new(root) {animation-play-state:paused;}
+    @media (prefers-reduced-motion:reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) {animation-duration:1ms;}
+    }
+    html[data-restoring] {scroll-behavior:auto!important;overflow-anchor:none;background:var(--page);}
+    html[data-restoring="heroSection"] {background:#081528;}
+    html[data-restoring] body {opacity:0;}
+    html[data-restoring] * {transition:none!important;}
+  </style>
   <link rel="icon" href="./assets/logo.png">
   <link rel="stylesheet" href="./style.css?v=defer1">
   <link rel="stylesheet" href="./hero.css?v=fiber2">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="modulepreload" href="./js/hero.js?v=fiber2">
-  <link rel="modulepreload" href="./js/main.js?v=defer2">
+  <link rel="modulepreload" href="./js/hero.js?v=locale1">
+  <link rel="modulepreload" href="./js/main.js?v=locale1">
   <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
   <link rel="preload" as="fetch" href="./data/content.json" crossorigin>
 
@@ -234,12 +277,7 @@
             button.title = locale === 'zh' ? '切换到繁体中文' : '切換到簡體中文';
             button.setAttribute('aria-label', button.title);
             button.hidden = false;
-            button.onclick = () => {
-              const url = new URL(location.href);
-              url.pathname = homeLanguageRoutes[locale === 'zh' ? 'tw' : 'zh'];
-              url.searchParams.delete('lang');
-              location.assign(url);
-            };
+            button.onclick = () => switchLanguage(locale === 'zh' ? 'tw' : 'zh');
           }
           if (koreanReading) {
             for (const key of Object.keys(frame.strings)) {
@@ -681,6 +719,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=defer2"></script>
+  <script type="module" src="./js/main.js?v=locale1"></script>
 </body>
 </html>

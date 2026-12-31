@@ -17,10 +17,10 @@ function pin(x,y,dx,dy,w,label,caption,fixed) {
     <text x="${tx}" y="${level+19}" text-anchor="${anchor}" class="cap">${caption}</text></g>`;
 }
 
-export function createHero(data, readHeading = value => value) {
+export function createHero(data, readHeading = value => value, saved) {
   const stage = byId('stage'), hero = byId('heroSection'), dock = byId('dock');
   const canvas = byId('view'), modal = byId('modal');
-  let current = 0, visible = false, started = false, failed = false;
+  let current = saved?.scene ?? 0, visible = false, started = false, failed = false;
   let lang, text, dictionary, returnFocus;
   const immersive = () => hero.classList.contains('immersive');
   // 标尺由引擎动态生成，捕获阶段监听，不干扰它的指针捕获和拖动。
@@ -42,6 +42,10 @@ export function createHero(data, readHeading = value => value) {
     if(position>=4 || (current===4 && position===0)) tour.abort();
   }
   function bindTour(seek,startPlayback) {
+    if (saved) {
+      dismissHint();
+      return;
+    }
     const {signal}=tour;
     if(mobile.matches){
       // 引擎在绑定交互后同步绘制首帧。已有手动选择时不抢回控制权。
@@ -199,8 +203,8 @@ export function createHero(data, readHeading = value => value) {
     e.stopImmediatePropagation();
     go(0);
   },true);
-  stage.classList.add('pinned');
-  byId('marks').setAttribute('aria-pressed','true');
+  stage.classList.toggle('pinned',saved?.marks !== false);
+  byId('marks').setAttribute('aria-pressed',String(saved?.marks !== false));
   byId('marks').onclick=()=>{
     const labels=stage.classList.toggle('pinned');
     byId('marks').setAttribute('aria-pressed',String(labels));
@@ -258,7 +262,11 @@ export function createHero(data, readHeading = value => value) {
     paint(current===4?0:current);
   }
   // 仅在首屏可见时初始化和绘制，避免阅读正文时持续使用 GPU。
-  window.HUD={paint,pin,both,immersive,fallback,trackPosition,angleLabel,bindWheel:bindTour,visible:()=>visible&&!failed,
+  if (saved) {
+    angle.value = saved.angle ?? angle.defaultValue;
+    window.trueAngles = byId('dispersion').querySelector('input').checked = !!saved.dispersion;
+  }
+  window.HUD={paint,pin,both,immersive,fallback,trackPosition,angleLabel,bindWheel:bindTour,resume:saved,visible:()=>visible&&!failed,
     active:()=>current,show:()=>true,en:()=>lang==='en'||lang==='fr'||lang==='de',ruler:()=>text.ruler};
   const observer=new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -266,7 +274,7 @@ export function createHero(data, readHeading = value => value) {
     if(!started){
       started=true;
       const preview = byId('fiberPreview');
-      const loadEngine = () => import('./hero-engine.js?v=fiber2').catch(fallback);
+      const loadEngine = () => import('./hero-engine.js?v=locale1').catch(fallback);
       if (preview?.src && !preview.complete) {
         // 慢网或图片异常时也能启动交互场景。
         Promise.race([preview.decode(), new Promise(resolve=>setTimeout(resolve,1000))])
@@ -313,7 +321,9 @@ export function createHero(data, readHeading = value => value) {
     for(const id of symbols)if(id!=='play')title(byId(id),text[id]);
     if(byId('ruler'))title(byId('ruler'),text.ruler);
     paint(current);
-    observer.observe(hero);
+    if (saved && saved.section !== 'heroSection' && document.documentElement.hasAttribute('data-restoring')) {
+      window.addEventListener('reading-restored', () => observer.observe(hero), {once:true});
+    } else observer.observe(hero);
     window.refreshHero?.();
   };
 }

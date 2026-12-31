@@ -1,7 +1,7 @@
 import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=fiber2';
+import { createHero } from './hero.js?v=locale1';
 let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
@@ -18,6 +18,7 @@ async function readData(name) {
 }
 
 const lang = document.documentElement.dataset.locale;
+const saved = languageTransfer;
 const readLocal = name => readData('locales' + homeLanguageRoutes[lang] + name);
 const visitorPromise = pageVisitor();
 const fieldStories = document.getElementById('fieldStories');
@@ -49,7 +50,7 @@ async function startHero() {
     dictionary = traditional;
     addTraditional(slogans);
   }
-  showHero = createHero(HERO, readHeading);
+  showHero = createHero(HERO, readHeading, saved);
   showHero(lang, dictionary);
   return HERO;
 }
@@ -63,7 +64,7 @@ const essays = ESSAYS;
 const FIELD_STORIES = content.FIELD_STORIES.filter(story => !story.hidden);
 const noteParams = new URLSearchParams(location.search);
 const requestedNote = noteParams.get('note') || (noteParams.get('layout')==='field-proof' ? 'paris-tianjin' : null);
-let activeStory = Math.max(0, FIELD_STORIES.findIndex(s=>s.id===requestedNote));
+let activeStory = Math.max(0, FIELD_STORIES.findIndex(s=>s.id===(saved?.story ?? requestedNote)));
 
 function readCache(key) {
   try { return JSON.parse(localStorage.getItem('pb:' + key)); } catch { return null; }
@@ -93,6 +94,13 @@ function loadStrategy() {
     ({mountBoard, playFlow} = board);
     ({position, renderLab} = strategy);
     ({marketColumns, mountDesk} = market);
+    for (const entry of TEA.cases) {
+      const item = entry.brief || entry;
+      const prior = saved?.boards?.[item.id];
+      if (prior?.values?.length === item.presets[0].values.length && item.presets[prior.preset]) {
+        Object.assign(position(item), prior);
+      }
+    }
     renderStrategy();
   }).catch(error => {
     strategyRequest = null;
@@ -104,6 +112,9 @@ function loadWorks() {
   return worksRequest ??= readLocal('works').then(rows => {
     works = normalizeWorks(rows);
     renderWorksSection();
+    for (const row of document.querySelectorAll('.work-row-wrap')) {
+      if (saved?.expanded?.includes(row.dataset.recordId)) row.querySelector('.work-toggle').click();
+    }
     if (searchDialog.open) {
       searchItems = searchIndex();
       showMatches();
@@ -114,14 +125,15 @@ function loadWorks() {
   });
 }
 
-let activeCityId = 'frankfurt';
-let worksPage = 1;
-let worksScaleFilter = 'all';
-let worksTypeFilter = 'all';
-let worksDomainFilter = 'all';
-let worksRegionFilter = 'all';
-let worksYearFilter = 'all';
+let activeCityId = CITIES.find(c=>c.id === saved?.city)?.id ?? 'frankfurt';
+let worksPage = saved?.page ?? 1;
+let worksScaleFilter = saved?.scale ?? 'all';
+let worksTypeFilter = saved?.type ?? 'all';
+let worksDomainFilter = saved?.domain ?? 'all';
+let worksRegionFilter = saved?.region ?? 'all';
+let worksYearFilter = saved?.year ?? 'all';
 const worksSearch = document.getElementById('worksSearch');
+if (saved) worksSearch.value = saved.query || '';
 
 function escapeHtml(str) {
   return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -432,8 +444,8 @@ whenNear(atlas, 320, () => atlas.classList.add('atlas-near'));
 const atlasModes = atlas.querySelectorAll('.atlas-modes button');
 const atlasReading = document.getElementById('atlasReading');
 const atlasLegend = document.getElementById('atlasLegend');
-let atlasView = 'city';
-let highlightedTrack = null;
+let atlasView = saved?.view === 'all' ? 'all' : 'city';
+let highlightedTrack = saved?.track ?? null;
 const cityTrack = atlas.querySelector('.atlas-track-wrap');
 const cityRail = atlas.querySelector('.atlas-rail');
 const cityArrows = atlas.querySelectorAll('.atlas-arrow');
@@ -579,6 +591,10 @@ function renderAtlas() {
     `<button type="button" class="${t}" data-track="${t}" aria-controls="atlasCities atlasReading"><i class="signal"></i>${trackLabel(t)}</button>`).join('');
   document.getElementById('atlasCities').innerHTML = CITIES.map(atlasStation).join('');
   updateCurriculum(false,atlasView,highlightedTrack);
+  if (saved?.view === 'all') {
+    atlasReading.querySelectorAll('.atlas-group h4 button').forEach((button,i) =>
+      button.setAttribute('aria-expanded', String(i === saved.group)));
+  }
 }
 
 function syncCities(animate = false) {
@@ -871,7 +887,7 @@ atlas.addEventListener('click', event => {
 });
 
 const graph = document.getElementById('teaGraph');
-let caseIndex = 0;
+let caseIndex = TEA.cases[saved?.game] ? saved.game : 0;
 let nodes, edges, selectedNode;
 
 function renderStrategy() {
@@ -1283,7 +1299,7 @@ function renderWorks(animate = false) {
     list.innerHTML = result.items.map((w, i) => {
       const remarks = workRemarks(w.remarks);
       return `
-    <div class="work-row-wrap">
+    <div class="work-row-wrap" data-record-id="${escapeHtml(w.id)}">
       <div class="work-row">
         <div class="w-year">${w.year}</div>
         <div class="w-scale">${escapeHtml(workScaleName(w.scaleLabel))}</div>
@@ -1500,10 +1516,7 @@ function renderLangMenu() {
       document.getElementById('langWrap').classList.remove('open');
       document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
       if (next === lang) return;
-      const url = new URL(location.href);
-      url.pathname = homeLanguageRoutes[next];
-      url.searchParams.delete('lang');
-      location.assign(url);
+      switchLanguage(next);
     });
   });
 }
@@ -1536,7 +1549,7 @@ function frenchOrigin(code, country) {
 }
 
 // 有键无年份表示已到访、首访年份待核；没有键才表示尚未到访。
-let footprints, footprintPlaces, visitors, pinned = '';
+let footprints, footprintPlaces, visitors, pinned = saved?.country || '';
 let weather, distanceLabel, guestInfo;
 // 仅在页脚的窄栏使用简称，完整名称由浏览器按当前语言提供。
 const footerRegions = {
@@ -2465,6 +2478,91 @@ function showStats() {
   });
 }
 
+// 用导航栏下方的阅读线定位；不同语言的卡片高度和换行并不相同。
+function readingLine() {
+  return document.getElementById('siteHeader').getBoundingClientRect().bottom + 24;
+}
+window.captureReading = () => {
+  const line = readingLine();
+  const section = [...document.querySelectorAll('main > section[id],#contact')]
+    .findLast(el => el.getBoundingClientRect().top <= line) || document.getElementById('heroSection');
+  // 分页后第一条常在阅读线下方几像素；保留这段留白，不随整张列表一起缩放。
+  const row = [...section.querySelectorAll('[data-record-id],article[data-eid],.essay-row')]
+    .find(el => el.getBoundingClientRect().bottom > line && el.getBoundingClientRect().top <= line + 64);
+  const ratio = el => (line - el.getBoundingClientRect().top) / Math.max(1,el.offsetHeight);
+  const hero = window.heroState?.();
+  return {
+    section:section.id, offset:ratio(section), top:scrollY < 2,
+    bottom:scrollY + innerHeight >= document.documentElement.scrollHeight - 2,
+    row:row?.dataset.recordId || row?.dataset.eid || row?.querySelector('[data-eid]')?.dataset.eid,
+    rowOffset:row && ratio(row), rowGap:row && row.getBoundingClientRect().top - line,
+    scene:window.HUD.active(), angle:hero ? hero.contactAngle : saved?.angle, dispersion:window.trueAngles,
+    marks:document.getElementById('stage').classList.contains('pinned'),
+    story:FIELD_STORIES[activeStory].id, city:activeCityId, view:atlasView, track:highlightedTrack,
+    group:[...atlasReading.querySelectorAll('.atlas-group h4 button')].findIndex(b=>b.ariaExpanded==='true'),
+    game:caseIndex, lab:!document.getElementById('teaLab').hidden,
+    boards:position ? Object.fromEntries(TEA.cases.map(entry=>{
+      const item = entry.brief || entry;
+      return [item.id,position(item)];
+    })) : saved?.boards,
+    page:worksPage, query:worksSearch.value, scale:worksScaleFilter, type:worksTypeFilter,
+    year:worksYearFilter, domain:worksDomainFilter, region:worksRegionFilter,
+    expanded:works.length ? [...document.querySelectorAll('.work-row.expanded')].map(r=>r.parentElement.dataset.recordId) : saved?.expanded,
+    country:pinned
+  };
+};
+
+// 只预取用户指向的语言，不让其他语言进入首次加载路径。
+const warmed = new Set();
+function warmLanguage(event) {
+  const button = event.target.closest('#chineseScriptBtn,#langMenu [data-lang]');
+  if (!button || navigator.connection?.saveData) return;
+  const next = button.dataset.lang || (lang === 'zh' ? 'tw' : 'zh');
+  if (next === lang || warmed.has(next) || !homeLanguageRoutes[next]) return;
+  warmed.add(next);
+  const base = homeLanguageRoutes[next];
+  const resources = [base, '/data/locales' + base + 'hero.json', '/data/locales' + base + 'content.json'];
+  if (next === 'zh' || next === 'tw') resources.push('/assets/title-' + (next === 'zh' ? 'cn' : 'tw') + '.woff2?v=3');
+  for (const href of resources) {
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = href;
+    document.head.append(link);
+  }
+}
+for (const event of ['pointerover','focusin']) document.getElementById('siteHeader').addEventListener(event,warmLanguage);
+
+async function restoreReading() {
+  const section = document.getElementById(saved.section);
+  if (!section) return;
+  if (saved.lab) {
+    document.getElementById('teaLab').hidden = false;
+    document.getElementById('labToggle').setAttribute('aria-expanded','true');
+  }
+  await prepareTarget(section.id);
+  // 先定位一次，让图片、地图等按需资源开始加载，再按实际字体校准。
+  function align() {
+    const row = saved.row && [...section.querySelectorAll('[data-record-id],[data-eid]')]
+      .find(el => (el.dataset.recordId || el.dataset.eid) === saved.row);
+    const anchor = row?.closest('.essay-row') || row || section;
+    const fraction = row ? saved.rowOffset : saved.offset;
+    const offset = row && saved.rowGap >= 0 ? -saved.rowGap : anchor.offsetHeight * fraction;
+    const top = scrollY + anchor.getBoundingClientRect().top + offset - readingLine();
+    window.scrollTo({top:saved.top ? 0 : saved.bottom ? document.documentElement.scrollHeight : top,behavior:'instant'});
+    updateHeaderTheme();
+  }
+  align();
+  const ready = [document.fonts.ready];
+  if (section.id === 'heroSection' && saved.scene && !document.querySelector('#stage[data-ready]')) {
+    ready.push(new Promise(resolve => {
+      const observer = new MutationObserver(()=>{observer.disconnect();resolve();});
+      observer.observe(document.getElementById('stage'),{attributes:true,attributeFilter:['data-ready']});
+    }));
+  }
+  await Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,900))]);
+  if (document.documentElement.hasAttribute('data-restoring')) align();
+}
+
 boot();
 function resolveResumeLink() {
   if (location.hash !== '#resume') return;
@@ -2472,7 +2570,9 @@ function resolveResumeLink() {
   atlas.scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('hashchange', resolveResumeLink);
-if (location.hash === '#resume') resolveResumeLink();
+if (saved) {
+  try { await restoreReading(); } finally { finishLanguageSwitch(); }
+} else if (location.hash === '#resume') resolveResumeLink();
 else if (location.hash) {
   const id = location.hash.slice(1);
   const input = new AbortController();
