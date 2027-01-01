@@ -1583,10 +1583,10 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .field-tabs {display:none;}
   .field-picker {
     display:block;position:relative;flex:none;margin-inline-start:auto;
-    color:var(--prussian);width:max-content;max-width:6.25rem;
+    color:var(--prussian);width:max-content;max-width:calc(6.25rem + 4px);
   }
   #scale .field-picker:is(:lang(en),:lang(fr),:lang(de)) {
-    max-width:clamp(8.5rem,39vw,10rem);white-space:nowrap;
+    max-width:calc(clamp(8.5rem,39vw,10rem) + 4px);white-space:nowrap;
   }
   /* 视觉高度 30px，保留 44px 触控区域。 */
   .field-picker::before {
@@ -3066,8 +3066,8 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .w-main { grid-column:2 / 6; grid-row:2; min-width:0; overflow-wrap:anywhere; }
   .w-title { font-size:.8125rem;line-height:1.35;text-wrap:wrap; }
   .w-venue { font-size:.75rem; line-height:1.35; }
-  .work-row:not(:is(:lang(zh),:lang(ja),:lang(ko))) .w-title {font-size:.78125rem;}
-  .work-row:not(:is(:lang(zh),:lang(ja),:lang(ko))) .w-venue {font-size:.71875rem;}
+  .work-row:is(:lang(en),:lang(fr),:lang(de)) .w-title {font-size:max(12.5px,.8333rem);}
+  .work-row:is(:lang(en),:lang(fr),:lang(de)) :is(.w-venue,.w-type,.w-scale) {font-size:max(11px,.7333rem);}
   .work-row:is(:lang(en),:lang(fr),:lang(de)):not(.expanded) .w-title {
     display:-webkit-box;
     -webkit-box-orient:vertical;
@@ -3139,8 +3139,11 @@ body:has(.essay-modal[open]) { overflow: hidden; }
   .metric-lbl { font-size: .68rem; }
 }
 @media(max-width:425px) {
-  .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:.625rem;}
   .metric-part:is(:lang(en),:lang(fr),:lang(de)) {padding-inline:.1rem;}
+}
+@media(max-width:350px) {
+  .metrics-strip:is(:lang(en),:lang(fr),:lang(de)) .metric-part {padding-inline:0;}
+  .metrics-strip:is(:lang(en),:lang(fr),:lang(de)) .metric-lbl {letter-spacing:-.04em;}
 }
 /* 西文手机页统一缩放 rem 字号，保留原有触控区域和小字可读性。 */
 @media (max-width:760px) {
@@ -3149,8 +3152,18 @@ body:has(.essay-modal[open]) { overflow: hidden; }
   #scale:is(:lang(en),:lang(fr),:lang(de)) .section-header-row {column-gap:.45rem;}
   #scaleHeading:is(:lang(en),:lang(fr),:lang(de)) {font-size:clamp(1.35rem,6.6vw,1.85rem);}
   #fieldSelect:is(:lang(en),:lang(fr),:lang(de)) {font-size:.825rem;padding-inline:.5rem 1.5rem;}
-  #scale .field-picker:lang(de) {max-width:clamp(7.5rem,35vw,10rem);}
-  .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:max(10px,.65rem);}
+  #scale .field-picker:lang(de) {max-width:calc(clamp(7.5rem,35vw,10rem) + 4px);}
+  .metric-lbl:is(:lang(en),:lang(fr),:lang(de)) {font-size:max(11px,.7333rem);}
+  html:not([data-theme=dark]) .site-header.is-light {--nav-glass:rgb(255 255 255 / 96%);}
+  /* 中文按可用行宽缩放，达到字号下限后优先在标点处分行。 */
+  .section-block:lang(zh) :is(.section-lead,.field-title) {
+    font-size:clamp(1rem, (100vw - 2 * var(--gutter) - 2px) / var(--lead-length, 1), var(--topic-size));
+  }
+  .section-block .title-phrase {display:inline-block;max-width:100%;overflow-wrap:anywhere;}
+  .section-block:lang(ko) :is(.field-body,.field-title,.section-lead,#essayGrid h3) {
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .section-block:lang(ja) :is(.field-body,.field-title,.section-lead,#essayGrid h3) {line-break:strict;}
   html:is(:lang(en),:lang(fr),:lang(de)) .field-subject {text-wrap:wrap;}
   html:is(:lang(en),:lang(fr),:lang(de)) :is(.hong-story p,.field-body,#emProse p) {
     text-wrap:pretty;

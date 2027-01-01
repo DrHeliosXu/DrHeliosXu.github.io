@@ -218,14 +218,36 @@ function headingText(value) {
   return value.replace(/[\s.!?。！？；;：:，,、…]+$/u, '');
 }
 
+// 只标记可一起换行的短语，手机端由样式控制，保留原文与搜索结果。
+function titlePhrases(text) {
+  const phrase = value => '<span class="title-phrase">' + escapeHtml(value) + '</span>';
+  if (lang === 'zh' || lang === 'ja') {
+    return text.split(/(【[^】]+】|[ァ-ヺー]{3,}|[\p{Script=Han}ぁ-ゖ]{4}$)/u)
+      .map((part,i) => i % 2 ? phrase(part) : escapeHtml(part)).join('');
+  }
+  const compound = value => escapeHtml(value).replace(
+    /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="essay-compound">$&</span>');
+  const tail = /(?:^|\s)(\S+\s+[^\s?!]+(?:[ \u202f]?[?!])?)$/u.exec(text);
+  if (!tail || tail[1].length > 23 || lang === 'ko') return compound(text);
+  return compound(text.slice(0,-tail[1].length)) + phrase(tail[1]);
+}
+
 // 手机短句和完整副标题来自同一语言包，按可用宽度切换。
 function setLead(node, full, short) {
-  node.textContent = full;
-  if (!short) return;
+  if (lang === 'zh' && full) {
+    const parts = full.split(/(?<=[、，：])/u);
+    node.style.setProperty('--lead-length', String(full.length));
+    node.innerHTML = parts.map(part => '<span class="title-phrase">'+escapeHtml(part)+'</span>').join('');
+    return;
+  }
+  if (!short) {
+    node.innerHTML = titlePhrases(full);
+    return;
+  }
   const variants = [full, short].map((text, index) => {
     const span = document.createElement('span');
     span.className = index ? 'lead-short' : 'lead-full';
-    span.textContent = text;
+    span.innerHTML = titlePhrases(text);
     return span;
   });
   node.replaceChildren(...variants);
@@ -1380,9 +1402,7 @@ function renderEssays() {
   const sorted = sortEssays(essays);
   const firstExternal = sorted.findIndex(e => !e.body);
   const cardCount = firstExternal === -1 ? 3 : Math.min(3, firstExternal);
-  // 仅标记含连字符的复合词，保持原文、复制和搜索结果不变。
-  const essayTitle = e => escapeHtml(e.title[lang]).replace(
-    /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="essay-compound">$&</span>');
+  const essayTitle = e => titlePhrases(e.title[lang] || '');
   const articleTitle = e => {
     const title = essayTitle(e);
     return `<a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${title}</a>`;
