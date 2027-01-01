@@ -17,12 +17,12 @@ function iconForWeatherCode(code, isDay) {
 import { capitals } from './distance.js?v=de1';
 
 const copy = {
-  ko:['연락처','이 넓은 세상에서 우리는 왜 만났을까','이메일','링크드인','위챗','방문자','거리','발자취'],
-  ja:['お問い合わせ','世界のどこかで出会う','メール','LinkedIn','WeChat','訪問者','距離','足跡'],
+  ko:['연락하기','운명이 우리를 만나게 했어요','이메일','링크드인','위챗','방문자','거리','발자취'],
+  ja:['連絡先','縁あって、ここに','メール','LinkedIn','WeChat','訪問者','距離','足跡'],
   zh:['联系我','世界之大，为何我们相遇','邮件','领英','微信','访客','距离','足迹'],
   tw:['聯繫我','世界之大，為何我們相遇','郵件','領英','微信','訪客','距離','足跡'],
   en:['Contact Me','Destiny Lights Our Way','Email','LinkedIn','WeChat','Visitor','Distance','Travels'],
-  de:['Kontakt','Schön, dass Sie hier sind','E-Mail','LinkedIn','WeChat','Gäste','Distanz','Reisen'],
+  de:['Kontaktieren Sie mich','Das Schicksal führt uns','E-Mail','LinkedIn','WeChat','Gäste','Distanz','Reisen'],
   fr:['Contactez-moi','Le destin nous a réunis','E-mail','LinkedIn','WeChat','Visiteur','Distance','Voyages']
 };
 const signs = {

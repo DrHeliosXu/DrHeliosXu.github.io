@@ -37,7 +37,7 @@ const chinese = lang === 'zh' ? Promise.all([
 
 // 同时请求正文，但首屏标尺和场景只依赖自己的文稿。
 const readHeading = koreanReading?.read ?? (value => value);
-const hanja = koreanReading ? await import('./hanja.mjs?v=2') : null;
+const hanja = koreanReading ? await import('./hanja.mjs?v=3') : null;
 function renderReading(root) {
   if (hanja) hanja.renderMixed(root, koreanReading.enabled);
 }
@@ -1571,6 +1571,19 @@ function frenchOrigin(code, country) {
   return 'de ' + name;
 }
 
+// 德语 aus 后用第三格，带冠词的国名不能直接拼接显示名称。
+function germanOrigin(code, country) {
+  return ({
+    CH:'der Schweiz', AT:'Österreich', US:'den USA', GB:'Großbritannien',
+    NL:'den Niederlanden', AE:'den Vereinigten Arabischen Emiraten',
+    TR:'der Türkei', UA:'der Ukraine', SK:'der Slowakei', MN:'der Mongolei',
+    DO:'der Dominikanischen Republik', CF:'der Zentralafrikanischen Republik',
+    CD:'der Demokratischen Republik Kongo', CG:'der Republik Kongo',
+    PH:'den Philippinen', MV:'den Malediven', BS:'den Bahamas', SC:'den Seychellen',
+    HK:'Hongkong', MO:'Macau', VA:'dem Vatikan'
+  })[code] || country;
+}
+
 // 有键无年份表示已到访、首访年份待核；没有键才表示尚未到访。
 let footprints, footprintPlaces, visitors, pinned = saved?.country || '';
 let weather, distanceLabel, guestInfo;
@@ -2205,7 +2218,7 @@ function boot() {
     renderHeadings();
     // 仅监听会重新生成内容的区域。文字转换只修改 Text.data，不触发 childList。
     const panels = document.querySelectorAll(
-      '.atlas-modes,#atlasLegend,#atlasCities,#atlasReading,#teaCases,#boardLegend,#teaGraph,#marketDesk,.tea-reading,#labToggle,#teaLab,#teaSources'
+      '.atlas-modes,#atlasLegend,#atlasCities,#atlasReading,#teaCases,#boardLegend,#teaGraph,#marketDesk,.tea-reading,#labToggle,#teaLab,#teaSources,.ft-place h3'
     );
     const observer = new MutationObserver(records => {
       for (const root of new Set(records.map(record => record.target))) {
@@ -2404,7 +2417,7 @@ function boot() {
   const footerNear = new Promise(resolve => whenNear(document.getElementById('contact'), 600, resolve));
   // 天气与距离共用同一份首都坐标，访客信息可能先于或晚于页脚到达。
   const footerModules = footerNear.then(() => Promise.all([
-    import('./weather.js?v=defer2'), import('./distance.js?v=de1')
+    import('./weather.js?v=footer-jk1'), import('./distance.js?v=de1')
   ])).then(([places, distance]) => {
     weather = places;
     distanceLabel = distance.distanceLabel;
@@ -2506,9 +2519,10 @@ function boot() {
       const place = country;
       const number = count;
       updateGuestDetails();
-      const splitGreeting = lang === 'en' || lang === 'fr';
+      const splitGreeting = lang === 'en' || lang === 'fr' || lang === 'de';
       guestNumber.replaceChildren();
-      const origin = lang === 'fr' ? frenchOrigin(region,country) : country || dict.guest_earth;
+      const origin = lang === 'fr' ? frenchOrigin(region,country)
+        : lang === 'de' ? germanOrigin(region,country) : country || dict.guest_earth;
       const greeting = dict.ft_welcome_region.replace('{country}',origin);
       if (!country) {
         welcome.querySelector('span').textContent = dict.ft_welcome;

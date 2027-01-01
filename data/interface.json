@@ -258,7 +258,7 @@
       "works_empty": "조건에 맞는 성과가 없습니다.",
       "sec_essays_title": "수필",
       "sec_essays_sub": "개인 문집",
-      "ft_kicker": "연락 및 학술 교류",
+      "ft_kicker": "연락하기",
       "ft_copy": "이메일 복사",
       "ft_impact": "소셜 미디어",
       "holidays": {
@@ -416,7 +416,7 @@
       "works_empty": "条件に合う成果はありません。",
       "sec_essays_title": "随筆",
       "sec_essays_sub": "随筆集",
-      "ft_kicker": "お問い合わせ",
+      "ft_kicker": "連絡先",
       "ft_copy": "メールアドレスをコピー",
       "ft_impact": "SNSでの発信",
       "holidays": {
@@ -891,7 +891,7 @@
       "works_empty": "Aucun résultat pour ces filtres.",
       "sec_essays_title": "Essais",
       "sec_essays_sub": "Écrits choisis",
-      "ft_kicker": "Correspondance",
+      "ft_kicker": "Contactez-moi",
       "ft_copy": "Copier",
       "ft_impact": "Audience sociale",
       "holidays": {
@@ -924,10 +924,10 @@
         "ascension": "Bonne fête de l’Ascension !",
         "pentecost": "Bonne Pentecôte !"
       },
-      "guest_number": "N°{n} Visiteur",
+      "guest_number": "Visiteur n° {n}",
       "guest_earth": "Terre",
-      "ft_welcome_region": "Bienvenue, les amis {country} !",
-      "ft_welcome": "Bienvenue sur ma page académique !",
+      "ft_welcome_region": "Bienvenue, amis {country} !",
+      "ft_welcome": "Bienvenue, amis du monde entier !",
       "weather_city": "Frankfurt",
       "ft_local": "Votre heure",
       "ft_visitors": "Visiteurs de 74 pays ↗",
@@ -1053,7 +1053,7 @@
       "works_empty": "Keine Beiträge für diese Auswahl.",
       "sec_essays_title": "Essays",
       "sec_essays_sub": "Persönliche Texte",
-      "ft_kicker": "Kontakt",
+      "ft_kicker": "Kontaktieren Sie mich",
       "ft_copy": "E-Mail kopieren",
       "ft_impact": "Reichweite",
       "holidays": {
@@ -1086,10 +1086,10 @@
         "ascension": "Schönen Himmelfahrtstag!",
         "pentecost": "Frohe Pfingsten!"
       },
-      "guest_number": "Willkommen! Gast Nr. {n} · {country}",
+      "guest_number": "Gast Nr. {n}",
       "guest_earth": "Erde",
-      "ft_welcome_region": "Herzlich willkommen! · {country}",
-      "ft_welcome": "Willkommen auf meiner Website!",
+      "ft_welcome_region": "Willkommen, Freunde aus {country}!",
+      "ft_welcome": "Willkommen, Freunde aus aller Welt!",
       "weather_city": "Frankfurt",
       "ft_local": "Ortszeit",
       "ft_visitors": "Gäste aus 74 Ländern ↗",
