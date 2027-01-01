@@ -200,6 +200,7 @@
   opacity:0; transition:opacity .32s ease;
 }
 #rulerHint::before { content:"↔"; font:20px/1 Arial,sans-serif; color:var(--hero-secondary); }
+#heroSection.hero-offscreen :is(#rulerHint,#dock button)::before {animation-play-state:paused!important;}
 #stage[data-ready]:not(.explored) #rulerHint { opacity:1; }
 #stage[data-ready]:not(.explored) #ruler::before { content:""; position:absolute; inset:-18px 0 0 -12px; }
 #stage[data-ready]:not(.explored) #dock button:first-child[aria-current=step]::before {

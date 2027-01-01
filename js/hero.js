@@ -255,7 +255,8 @@ export function createHero(data, readHeading = value => value, saved) {
   function fallback() {
     tour.abort();
     failed=true;
-    observer.disconnect();
+    observer?.disconnect();
+    window.HUD?.pause?.();
     if(immersive()) expand(false);
     stage.removeAttribute('data-ready');
     stage.classList.add('still');
@@ -268,24 +269,48 @@ export function createHero(data, readHeading = value => value, saved) {
   }
   window.HUD={paint,pin,both,immersive,fallback,trackPosition,angleLabel,bindWheel:bindTour,resume:saved,visible:()=>visible&&!failed,
     active:()=>current,show:()=>true,en:()=>lang==='en'||lang==='fr'||lang==='de',ruler:()=>text.ruler};
-  const observer=new IntersectionObserver(([entry])=>{
+  let observer, observing=false;
+  function observeHero(){
+    if(failed)return;
+    observing=true;
+    observer?.disconnect();
+    const inset=Math.ceil(byId('siteHeader').getBoundingClientRect().height);
+    observer=new IntersectionObserver(entries=>onVisibility(entries.at(-1)),{
+      rootMargin:`-${inset}px 0px 0px 0px`
+    });
+    observer.observe(hero);
+  }
+  function onVisibility(entry){
     visible=entry.isIntersecting;
-    if(!visible || failed)return;
+    hero.classList.toggle('hero-offscreen',!visible);
+    if(!visible || failed){
+      window.HUD.pause?.();
+      return;
+    }
     if(!started){
       started=true;
       const preview = byId('fiberPreview');
-      const loadEngine = () => import('./hero-engine.js?v=locale1').catch(fallback);
+      const loadEngine = () => {
+        if(!visible || document.hidden){started=false;return;}
+        import('./hero-engine.js?v=power1').catch(fallback);
+      };
       if (preview?.src && !preview.complete) {
         // 慢网或图片异常时也能启动交互场景。
         Promise.race([preview.decode(), new Promise(resolve=>setTimeout(resolve,1000))])
           .then(loadEngine,loadEngine);
       } else loadEngine();
     }else window.refreshHero?.();
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && observing && !started)observeHero();
   });
   new MutationObserver(()=>{if(byId('loading').classList.contains('error'))fallback();})
     .observe(byId('loading'),{attributes:true,attributeFilter:['class']});
   new ResizeObserver(()=>window.refreshHero?.()).observe(canvas);
-  new ResizeObserver(([entry])=>hero.style.setProperty('--nav-height',entry.target.offsetHeight+'px')).observe(byId('siteHeader'));
+  new ResizeObserver(([entry])=>{
+    hero.style.setProperty('--nav-height',entry.target.offsetHeight+'px');
+    if(observing)observeHero();
+  }).observe(byId('siteHeader'));
   // 仅在地球靠近时显现星空。
   let seed=444;
   const rand=()=>((seed=seed*1664525+1013904223>>>0)/4294967296);
@@ -322,8 +347,8 @@ export function createHero(data, readHeading = value => value, saved) {
     if(byId('ruler'))title(byId('ruler'),text.ruler);
     paint(current);
     if (saved && saved.section !== 'heroSection' && document.documentElement.hasAttribute('data-restoring')) {
-      window.addEventListener('reading-restored', () => observer.observe(hero), {once:true});
-    } else observer.observe(hero);
+      window.addEventListener('reading-restored', observeHero, {once:true});
+    } else observeHero();
     window.refreshHero?.();
   };
 }

@@ -4802,6 +4802,52 @@ me+=Se(ce,anchor,Math.min(Qe?1440:1493,1383+Math.max(0,Xe*212+Q*190+he.x*67)),19
   Ce=0,pe++,Ee=Math.max(2.81,Ee+1.62),Ie.y+=.49,It()};let guided=null;
 const defaultAngle=Number(Gt("contactAngle").defaultValue);
 let selectedAngle=null,spread=opening?0:1,wicking=spread;
+// 活动时沿用原来的渲染节奏。静置时定时唤醒，避免每个刷新周期都空跑回调。
+let idleSince=0, wakeTimer=0, pausedAt=null, resumeWarmup=null;
+function canRender(){
+  return Wn.visible() && !document.hidden && !Gt("modal").open;
+}
+function frameRate(now,active){
+  if(active){idleSince=0;return 60}
+  idleSince ||= now;
+  const idle=now-idleSince;
+  if(idle>=10000)return 6;
+  if(idle>=3000)return 12;
+  return $t(te)<.35||$t(te)>3.49 ? (ft?24:30) : (ft?20:25);
+}
+function queueFrame(){
+  wakeTimer=0;
+  if(!j && canRender())j=requestAnimationFrame(Wr);
+}
+function scheduleFrame(rate){
+  if(j || wakeTimer || !canRender())return;
+  const delay=Ci-performance.now()-4;
+  if(rate<60 && delay>4)wakeTimer=setTimeout(queueFrame,delay);
+  else queueFrame();
+}
+function pauseHero(){
+  pausedAt ??= performance.now();
+  if(j)cancelAnimationFrame(j);
+  clearTimeout(wakeTimer);
+  j=wakeTimer=se=0;
+}
+Wn.pause=pauseHero;
+function It(){
+  if(!canRender()){pauseHero();return}
+  if(pausedAt!==null){
+    // 扣掉不可见时间，避免返回时水滴瞬落或导览跳幕。
+    const gap=performance.now()-pausedAt;
+    if(guided?.time!=null)guided.time+=gap;
+    if(opening && fallStart!==null)fallStart+=gap;
+    pausedAt=null;
+    if(resumeWarmup){Xs(resumeWarmup);resumeWarmup=null}
+  }
+  if(idleSince)se=0;
+  idleSince=0;
+  ge=true;
+  clearTimeout(wakeTimer);
+  queueFrame();
+}
 function setCap(angle){
   const radians=angle*Math.PI/180,cosine=Math.cos(radians);
   g.u.wetCap.value.set(radians,Math.cbrt(3.68/((1-cosine)**2*(2+cosine))),0);
@@ -4903,17 +4949,14 @@ function advanceTour(now){
   te=Oe=guided.start+4;
   guided=null;$=false;Ne();
 }
-window.addEventListener("wheel",P=>{if(!Wn.immersive()||P.ctrlKey||P.metaKey||Gt("modal").open||Math.abs(P.deltaX)>Math.abs(P.deltaY))return;P.preventDefault();let Te=P.deltaMode===1?17:P.deltaMode===2?610:1;tr(Math.max(-.33,Math.min(.33,P.deltaY*Te/1250)))},{passive:!1}),window.addEventListener("pointerdown",P=>{if(P.target!==bn||!Wn.visible())return;if(Gt("modal").open||P.button!==0||P.target.closest("button,a,dialog,#ruler")||P.pointerType==="mouse"&&P.target!==bn||X&&X.id!==P.pointerId)return;let Te=$e(P.clientX,P.clientY);X={id:P.pointerId,x:P.clientX,y:P.clientY,touch:P.pointerType!=="mouse",mode:null,onDrop:!!Te,r:Te?.r,start:Xe,high:y},Te&&(Y=y,J=Xe,Ze*=.12,tt=0,Oe=te);try{P.target.setPointerCapture(P.pointerId)}catch{}we.set(P.clientX,P.clientY),We=!0,bn.style.cursor="grabbing",nt()});let Sn=P=>{!X||P?.pointerId!=null&&P.pointerId!==X.id||(X.onDrop&&P?.type==="pointerup"&&!X.mode&&xt(),X.mode==="liquid"&&Y>y+.118&&P?.type==="pointerup"?z=Math.min(2.07,5.86*(Y-y)):z=Math.min(.31,z),Y=0,J=0,X=null,bn.style.cursor="grab",It())};for(let P of["pointercancel","pointerup","blur","lostpointercapture"])window.addEventListener(P,Sn);window.addEventListener("pointermove",P=>{if(!Wn.visible()||(!X&&P.target!==bn))return;if(Gt("modal").open||X&&X.id!==P.pointerId)return;let Te=P.clientX,me=P.clientY,Qe=We?Te-we.x:0,Ve=We?me-we.y:0;we.set(Te,me),We=!0;let S=X&&X.touch,D=Math.max(360,o);if(X){let B=Te-X.x,k=me-X.y;!X.mode&&Math.hypot(B,k)>4&&(X.mode=S&&(!X.onDrop||k>0)&&Math.abs(k)>Math.abs(B)*1.12?"zoom":X.onDrop?"liquid":"rotate",X.mode==="zoom"&&(X.onDrop=!1),X.mode==="liquid"&&(Ce=9)),X.mode==="zoom"?tr(-Ve/Math.max(356,innerHeight*.566)):X.mode==="liquid"?(J=1.05*Math.tanh((X.start+B/X.r)/1.05),Y=1.12*Math.tanh(Math.max(0,X.high-k/X.r)/1.12),Ie.y+=-.007*Ve):X.mode==="rotate"&&$t(te)>.2&&$t(te)<3.493&&(Fe.x=Math.min(1.91,Math.max(-1.91,Fe.x+Qe*3.4/D)),Fe.y=Math.min(.71,Math.max(-.71,Fe.y+Ve*2.08/D)))}if(Ue>0&&(!X||X.mode==="liquid")){let B=(X?41:26)/D;Ie.x+=Math.max(-4.2,Math.min(4.2,Qe*B)),Ie.y+=Math.max(-4.2,Math.min(4.2,-Ve*B)),Ie.clampLength(0,9.44)}It()},{passive:!0}),bn.addEventListener("dblclick",P=>{$e(P.clientX,P.clientY)||(Fe.set(0,0),he.set(0,0),Ie.set(0,0),It())}),window.addEventListener("keydown",P=>{if(!Wn.immersive())return;P.altKey||P.metaKey||P.ctrlKey||Gt("modal").open||((P.code==="Space"||P.key===" ")&&!P.target.closest("button,a")&&(P.preventDefault(),kr.click()),P.key==="Escape"&&(nt(),tt=0,Oe=te,Fe.set(0,0),It()))});function Vr(P){for(let Te=P;Te>0;Te-=.008){let me=Math.min(.008,Te),Qe=X?.mode==="liquid";if(Qe)z+=((Y-y)*419-34*z)*me,y=Math.max(0,Math.min(1.13,y+z*me));else if(y>0||z>0){if(z-=7.33*me,y+=z*me,y<=0){let Ve=-z;y=0,Z+=Math.min(3.28,Ve*1.41),z=Ve>1.18?Ve*.183:0,Ie.y-=.162*Ve}}else z=0;Z+=(-257*ee-9.17*Z)*me,ee=Math.max(-.06,Math.min(.157,ee+Z*me)),Math.abs(ee)+Math.abs(Z)<14e-5&&(ee=Z=0),Ze+=((J-Xe)*(Qe?465:89)-Ze*(Qe?36:8.08))*me,Xe=Math.max(-1.07,Math.min(1.07,Xe+Ze*me)),!Qe&&Math.abs(Xe)+Math.abs(Ze)<15e-5&&(Ze=Xe=0),Ee+=(-181*Q-8.91*Ee)*me,Q=Math.max(-.066,Math.min(.156,Q+Ee*me)),Math.abs(Ee)+Math.abs(Q)<18e-5&&(Ee=Q=0),Ie.x+=me*(Qe?(J-Xe)*-139+J*66:-7.35*Ze),Ie.addScaledVector(he,-135*me).multiplyScalar(Math.exp(-6.48*me)),he.addScaledVector(Ie,me),he.clampLength(0,.835)}X||Fe.multiplyScalar(Math.exp(-P*3.58)),Fe.length()<1e-4&&Fe.set(0,0),he.lengthSq()+Ie.lengthSq()<4e-8&&(he.set(0,0),Ie.set(0,0))}function It(){ge=!0,j||(j=!0,requestAnimationFrame(Wr))}window.refreshHero=()=>{ve=le="";Je=-1;c();It()};let Xn=0,qn=0,Hr=0;function nr(P,Te,me){Ai||Te<Hr||!me||P<.006||(Xn=P>.038?Xn+1:Math.max(0,Xn-1),qn=P<.021?qn+1:0,(Xn>=7&&r>.66||qn>=95&&r<1)&&(r=Xn>=7?Math.max(.66,r-.17):Math.min(1,r+.17),Xn=qn=0,Hr=Te+1700,c()))}let Ci=0,Gr=!1;function Wr(P){j=!1;
-if(Gt("modal").open)return;
+window.addEventListener("wheel",P=>{if(!Wn.immersive()||P.ctrlKey||P.metaKey||Gt("modal").open||Math.abs(P.deltaX)>Math.abs(P.deltaY))return;P.preventDefault();let Te=P.deltaMode===1?17:P.deltaMode===2?610:1;tr(Math.max(-.33,Math.min(.33,P.deltaY*Te/1250)))},{passive:!1}),window.addEventListener("pointerdown",P=>{if(P.target!==bn||!Wn.visible())return;if(Gt("modal").open||P.button!==0||P.target.closest("button,a,dialog,#ruler")||P.pointerType==="mouse"&&P.target!==bn||X&&X.id!==P.pointerId)return;let Te=$e(P.clientX,P.clientY);X={id:P.pointerId,x:P.clientX,y:P.clientY,touch:P.pointerType!=="mouse",mode:null,onDrop:!!Te,r:Te?.r,start:Xe,high:y},Te&&(Y=y,J=Xe,Ze*=.12,tt=0,Oe=te);try{P.target.setPointerCapture(P.pointerId)}catch{}we.set(P.clientX,P.clientY),We=!0,bn.style.cursor="grabbing",nt()});let Sn=P=>{!X||P?.pointerId!=null&&P.pointerId!==X.id||(X.onDrop&&P?.type==="pointerup"&&!X.mode&&xt(),X.mode==="liquid"&&Y>y+.118&&P?.type==="pointerup"?z=Math.min(2.07,5.86*(Y-y)):z=Math.min(.31,z),Y=0,J=0,X=null,bn.style.cursor="grab",It())};for(let P of["pointercancel","pointerup","blur","lostpointercapture"])window.addEventListener(P,Sn);window.addEventListener("pointermove",P=>{if(!Wn.visible()||(!X&&P.target!==bn))return;if(Gt("modal").open||X&&X.id!==P.pointerId)return;let Te=P.clientX,me=P.clientY,Qe=We?Te-we.x:0,Ve=We?me-we.y:0;we.set(Te,me),We=!0;let S=X&&X.touch,D=Math.max(360,o);if(X){let B=Te-X.x,k=me-X.y;!X.mode&&Math.hypot(B,k)>4&&(X.mode=S&&(!X.onDrop||k>0)&&Math.abs(k)>Math.abs(B)*1.12?"zoom":X.onDrop?"liquid":"rotate",X.mode==="zoom"&&(X.onDrop=!1),X.mode==="liquid"&&(Ce=9)),X.mode==="zoom"?tr(-Ve/Math.max(356,innerHeight*.566)):X.mode==="liquid"?(J=1.05*Math.tanh((X.start+B/X.r)/1.05),Y=1.12*Math.tanh(Math.max(0,X.high-k/X.r)/1.12),Ie.y+=-.007*Ve):X.mode==="rotate"&&$t(te)>.2&&$t(te)<3.493&&(Fe.x=Math.min(1.91,Math.max(-1.91,Fe.x+Qe*3.4/D)),Fe.y=Math.min(.71,Math.max(-.71,Fe.y+Ve*2.08/D)))}if(Ue>0&&(!X||X.mode==="liquid")){let B=(X?41:26)/D;Ie.x+=Math.max(-4.2,Math.min(4.2,Qe*B)),Ie.y+=Math.max(-4.2,Math.min(4.2,-Ve*B)),Ie.clampLength(0,9.44)}It()},{passive:!0}),bn.addEventListener("dblclick",P=>{$e(P.clientX,P.clientY)||(Fe.set(0,0),he.set(0,0),Ie.set(0,0),It())}),window.addEventListener("keydown",P=>{if(!Wn.immersive())return;P.altKey||P.metaKey||P.ctrlKey||Gt("modal").open||((P.code==="Space"||P.key===" ")&&!P.target.closest("button,a")&&(P.preventDefault(),kr.click()),P.key==="Escape"&&(nt(),tt=0,Oe=te,Fe.set(0,0),It()))});function Vr(P){for(let Te=P;Te>0;Te-=.008){let me=Math.min(.008,Te),Qe=X?.mode==="liquid";if(Qe)z+=((Y-y)*419-34*z)*me,y=Math.max(0,Math.min(1.13,y+z*me));else if(y>0||z>0){if(z-=7.33*me,y+=z*me,y<=0){let Ve=-z;y=0,Z+=Math.min(3.28,Ve*1.41),z=Ve>1.18?Ve*.183:0,Ie.y-=.162*Ve}}else z=0;Z+=(-257*ee-9.17*Z)*me,ee=Math.max(-.06,Math.min(.157,ee+Z*me)),Math.abs(ee)+Math.abs(Z)<14e-5&&(ee=Z=0),Ze+=((J-Xe)*(Qe?465:89)-Ze*(Qe?36:8.08))*me,Xe=Math.max(-1.07,Math.min(1.07,Xe+Ze*me)),!Qe&&Math.abs(Xe)+Math.abs(Ze)<15e-5&&(Ze=Xe=0),Ee+=(-181*Q-8.91*Ee)*me,Q=Math.max(-.066,Math.min(.156,Q+Ee*me)),Math.abs(Ee)+Math.abs(Q)<18e-5&&(Ee=Q=0),Ie.x+=me*(Qe?(J-Xe)*-139+J*66:-7.35*Ze),Ie.addScaledVector(he,-135*me).multiplyScalar(Math.exp(-6.48*me)),he.addScaledVector(Ie,me),he.clampLength(0,.835)}X||Fe.multiplyScalar(Math.exp(-P*3.58)),Fe.length()<1e-4&&Fe.set(0,0),he.lengthSq()+Ie.lengthSq()<4e-8&&(he.set(0,0),Ie.set(0,0))}
+window.refreshHero=()=>{ve=le="";Je=-1;c();It()};let Xn=0,qn=0,Hr=0;function nr(P,Te,me){Ai||Te<Hr||!me||P<.006||(Xn=P>.038?Xn+1:Math.max(0,Xn-1),qn=P<.021?qn+1:0,(Xn>=7&&r>.66||qn>=95&&r<1)&&(r=Xn>=7?Math.max(.66,r-.17):Math.min(1,r+.17),Xn=qn=0,Hr=Te+1700,c()))}let Ci=0,Gr=!1;
+function Wr(P){j=0;
+if(!canRender()){pauseHero();return}
 // 等静态纤维完全淡出后再启动下落计时，低帧率下也不会跳过开场。
 if(opening && fallStart===null && Gt("fiberWindow")?.getAnimations().length){
-  j=true;requestAnimationFrame(Wr);return;
+  queueFrame();return;
 }
-if(!document.hidden)settle(P);
-if(document.hidden||!Wn.visible()){
-  if(guided&&!document.hidden){
-    advanceTour(P);
-    if(guided){j=true;requestAnimationFrame(Wr)}
-  }
-  se=0;return;
-}se||(se=P-16);let Te=Math.min(.119,Math.max(5e-4,(P-se)/1e3)),me=opening||$||K||Ce<lightEnd+.12||y>0||Math.abs(Z)+Math.abs(ee)>1e-4||Math.abs(tt)>1e-5||Math.abs(Oe-te)>1e-5||Fe.length()>1e-4||he.lengthSq()+Ie.lengthSq()>3e-8||X||Math.abs(Q)+Math.abs(Ee)+Math.abs(Ze)+Math.abs(Xe)>1e-5,Qe=me?60:$t(te)<.35||$t(te)>3.49?ft?24:30:ft?20:25;if(!ge&&me===Gr&&P+1.1<Ci){j=!0,requestAnimationFrame(Wr);return}let Ve=1e3/Qe;if(Ci=ge||P-Ci>Ve?P+Ve:Ci+Ve,Gr=me,se=P,ge=!1,!Gt("modal").open){if(nr(Te,P,me),Vr(Te),Ce<lightEnd+.12&&(Ce+=Te),T||(I+=Te),K){K.dt+=Math.min(.098,Te);let S=Si(K.dt/K.len);te=bi(K.start,Oe,S*S*(3-2*S)),S>=1&&(K=null,te=Oe)}else if(guided){advanceTour(P)}else if($){let S=$t(te),D=Math.min(S%1,1-S%1,Math.abs(S-1.52)*1.5,Math.abs(S-2.37)*1.58),B=bi(.05,.178,_e(.012,.153,D));S>3.12&&(B*=1.24),te+=Te*B,Oe=te}else{let S=Math.min(.09,Te),D=$t(te),B=15.8,k=_e(2.008,2.14,D)*(1-_e(2.67,2.858,D)),U=bi(.925,.524,k),ne=U*2/B,ae=te+Math.max(-ne,Math.min(ne,Oe-te)),xe=te-ae,Me=(tt+B*xe)*S,Re=Math.exp(-B*S),Pe=ae+(xe+Me)*Re;tt=(tt-B*Me)*Re,(Oe-te)*(Oe-Pe)<0||Math.abs(Oe-Pe)<1e-5&&Math.abs(tt)<.001?(te=Oe,tt=0):te=Pe}if(!K&&Math.abs(te)>400){let S=4*Math.floor(te/4);te-=S,Oe-=S}N($t(te)),(!T||me)&&!Ai&&(j=!0,requestAnimationFrame(Wr))}}if(document.addEventListener("visibilitychange",()=>{se=0,It()}),Gt("modal").addEventListener("close",()=>{se=0,It()}),bn.addEventListener("webglcontextlost",P=>{P.preventDefault(),Ic("\u56FE\u5F62\u4E0A\u4E0B\u6587\u5DF2\u4E2D\u65AD\uFF0C\u6B63\u5728\u5C1D\u8BD5\u6062\u590D\u2026")}),bn.addEventListener("webglcontextrestored",()=>Wn.fallback()),Ai&&(window.frame3d=(P,Te=0,me=0,Qe=0,Ve=0,S=0,D=0,B=0,k=Te)=>(y=D,ee=B,Ce=k,te=Oe=P,Xe=Ve,Q=S,I=Te,he.set(me,Qe),N($t(P)),{...e.info.render})),window.heroState=()=>({position:$t(te),target:$t(Oe),swing:he.toArray(),shift:Xe,pulse:Q,height:y+fall,squash:ee+bounce,contactAngle:selectedAngle,lightAge:Ce,replays:pe,mat:g.u.substrate.value,orbit:Fe.toArray(),playing:$,clock:I,mode:Wn.active(),calls:e.info.render.calls,triangles:e.info.render.triangles}),N($t(te)),Hs.hidden=!0,performance.mark("hero-ready"),Gt("stage").dataset.ready="true",!Ai){let Te=function(){P.length&&(!X&&(K||$||Math.abs(Oe-te)<1e-4)&&(!opening&&Ce>.8||T)&&P.shift()(),P.length&&setTimeout(()=>Xs(Te),200))};It();let P=[O,V,G,W,H];setTimeout(()=>Xs(Te),650),window.initialStop!=null?window.jump(window.initialStop):window.firstZoom&&tr(window.firstZoom)}}ym().catch(i=>Ic("\u6A21\u578B\u8F7D\u5165\u5931\u8D25\u3002\u8BF7\u5728\u652F\u6301 WebGL 2 \u7684\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u5B8C\u6574\u7684 HTML \u6587\u4EF6\u3002",i));})();
+settle(P);
+se||(se=P-16);let Te=Math.min((Gr || ge) ? 0.119 : 0.25,Math.max(5e-4,(P-se)/1e3)),me=opening||$||K||Ce<lightEnd+.12||y>0||Math.abs(Z)+Math.abs(ee)>1e-4||Math.abs(tt)>1e-5||Math.abs(Oe-te)>1e-5||Fe.length()>1e-4||he.lengthSq()+Ie.lengthSq()>3e-8||X||Math.abs(Q)+Math.abs(Ee)+Math.abs(Ze)+Math.abs(Xe)>1e-5,Qe=frameRate(P,me);
+if(!ge&&me===Gr&&P+1.1<Ci){scheduleFrame(Qe);return}let Ve=1e3/Qe;if(Ci=ge||P-Ci>Ve?P+Ve:Ci+Ve,Gr=me,se=P,ge=!1,!Gt("modal").open){if(nr(Te,P,me),Vr(Te),Ce<lightEnd+.12&&(Ce+=Te),T||(I+=Te),K){K.dt+=Math.min(.098,Te);let S=Si(K.dt/K.len);te=bi(K.start,Oe,S*S*(3-2*S)),S>=1&&(K=null,te=Oe)}else if(guided){advanceTour(P)}else if($){let S=$t(te),D=Math.min(S%1,1-S%1,Math.abs(S-1.52)*1.5,Math.abs(S-2.37)*1.58),B=bi(.05,.178,_e(.012,.153,D));S>3.12&&(B*=1.24),te+=Te*B,Oe=te}else{let S=Math.min(.09,Te),D=$t(te),B=15.8,k=_e(2.008,2.14,D)*(1-_e(2.67,2.858,D)),U=bi(.925,.524,k),ne=U*2/B,ae=te+Math.max(-ne,Math.min(ne,Oe-te)),xe=te-ae,Me=(tt+B*xe)*S,Re=Math.exp(-B*S),Pe=ae+(xe+Me)*Re;tt=(tt-B*Me)*Re,(Oe-te)*(Oe-Pe)<0||Math.abs(Oe-Pe)<1e-5&&Math.abs(tt)<.001?(te=Oe,tt=0):te=Pe}if(!K&&Math.abs(te)>400){let S=4*Math.floor(te/4);te-=S,Oe-=S}N($t(te)),(!T||me)&&!Ai&&(scheduleFrame(Qe))}}if(document.addEventListener("visibilitychange",()=>document.hidden?pauseHero():It()),Gt("modal").addEventListener("close",()=>{se=0,It()}),bn.addEventListener("webglcontextlost",P=>{P.preventDefault(),Ic("\u56FE\u5F62\u4E0A\u4E0B\u6587\u5DF2\u4E2D\u65AD\uFF0C\u6B63\u5728\u5C1D\u8BD5\u6062\u590D\u2026")}),bn.addEventListener("webglcontextrestored",()=>Wn.fallback()),Ai&&(window.frame3d=(P,Te=0,me=0,Qe=0,Ve=0,S=0,D=0,B=0,k=Te)=>(y=D,ee=B,Ce=k,te=Oe=P,Xe=Ve,Q=S,I=Te,he.set(me,Qe),N($t(P)),{...e.info.render})),window.heroState=()=>({position:$t(te),target:$t(Oe),swing:he.toArray(),shift:Xe,pulse:Q,height:y+fall,squash:ee+bounce,contactAngle:selectedAngle,lightAge:Ce,replays:pe,mat:g.u.substrate.value,orbit:Fe.toArray(),playing:$,clock:I,mode:Wn.active(),calls:e.info.render.calls,triangles:e.info.render.triangles}),N($t(te)),Hs.hidden=!0,performance.mark("hero-ready"),Gt("stage").dataset.ready="true",!Ai){let Te=function(){if(!canRender()){resumeWarmup=Te;return}P.length&&(!X&&(K||$||Math.abs(Oe-te)<1e-4)&&(!opening&&Ce>.8||T)&&P.shift()(),P.length&&setTimeout(()=>Xs(Te),200))};It();let P=[O,V,G,W,H];setTimeout(()=>Xs(Te),650),window.initialStop!=null?window.jump(window.initialStop):window.firstZoom&&tr(window.firstZoom)}}ym().catch(i=>Ic("\u6A21\u578B\u8F7D\u5165\u5931\u8D25\u3002\u8BF7\u5728\u652F\u6301 WebGL 2 \u7684\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u5B8C\u6574\u7684 HTML \u6587\u4EF6\u3002",i));})();

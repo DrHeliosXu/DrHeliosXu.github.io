@@ -1,7 +1,7 @@
 import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=locale1';
+import { createHero } from './hero.js?v=power1';
 let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
