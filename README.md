@@ -5,7 +5,12 @@
 运行 `npm run preview`，打开 http://127.0.0.1:5501/cn/ 。每次启动从 Google Sheets 同步一次，
 失败时使用上次成功的快照（首次离线使用仓库默认数据）。按 Ctrl+C 停止，再启动即可更新。
 只同步和构建、不启动服务可运行 `npm run preview -- --build-only`。
-需要 Node.js 22 或更新版本、rsync 和 Python 3。
+需要 Node.js 22 或更新版本、rsync 和 Python 3。首次预览请先运行 `npm ci` 安装构建依赖。
+
+## 日语假名
+
+预览和部署构建时根据日文数据生成 `_site/data/locales/jp/kana.json`，仅在点击「あ」后加载。
+未识别的词会在构建日志中提示。核实读音后，可在 `scripts/build-kana.mjs` 的 `fixed` 中添加专名并重新构建。
 
 ## 期刊封面
 

@@ -3190,10 +3190,27 @@ body:has(.essay-modal[open]) { overflow: hidden; }
 }
 #siteSearchBtn {display:inline-flex;flex:none;padding:0;width:var(--nav-box);justify-content:center;}
 #siteSearchBtn svg {display:block;flex:none;}
-#hanjaBtn[hidden],#chineseScriptBtn[hidden] {display:none;}
-#hanjaBtn,#chineseScriptBtn {
+#hanjaBtn[hidden],#chineseScriptBtn[hidden],#kanaBtn[hidden] {display:none;}
+#hanjaBtn,#chineseScriptBtn,#kanaBtn {
   width:var(--nav-box); padding:0; justify-content:center;
   font-family:inherit; line-height:1.25;
+}
+/* 日文字形偏高约 1.5px，仅校正字心，保持点击区域与国旗居中。 */
+#kanaBtn {padding-top:3px;}
+#kanaBtn[aria-busy] {opacity:.55;}
+html[data-kana] :is([data-i18n="hero_name_alt"],[data-i18n="brand_name"]) {display:none;}
+html[data-kana] #stage .scene-heading {container-type:inline-size;}
+html[data-kana] #stage #sceneTitle {
+  font-size:min(2.55rem, 5.8cqw);
+  white-space:nowrap;
+  letter-spacing:0;
+}
+@media(max-width:1024px) {
+  html[data-kana] .nav-mobile-inner {gap:3px;padding-inline:0;}
+  html[data-kana] .nav-mobile-inner a {white-space:nowrap;letter-spacing:0;}
+}
+@media(max-width:820px) {
+  html[data-kana] #stage #sceneTitle {font-size:min(1.58rem,5.8cqw);}
 }
 #langCurrentFlag {height:var(--nav-size);width:calc(1.5 * var(--nav-size));}
 @media(min-width:1025px) {

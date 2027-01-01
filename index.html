@@ -102,11 +102,11 @@
     html[data-restoring] * {transition:none!important;}
   </style>
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./style.css?v=cjk1">
+  <link rel="stylesheet" href="./style.css?v=kana1">
   <link rel="stylesheet" href="./hero.css?v=power1">
   <link rel="preload" href="./assets/space-grotesk.woff" as="font" type="font/woff" crossorigin>
   <link rel="modulepreload" href="./js/hero.js?v=tour2">
-  <link rel="modulepreload" href="./js/main.js?v=journals1">
+  <link rel="modulepreload" href="./js/main.js?v=kana1">
   <link rel="preload" as="fetch" href="./data/hero.json" crossorigin>
   <link rel="preload" as="fetch" href="./data/content.json" crossorigin>
 
@@ -142,6 +142,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g id="searchGlyph"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></g></svg>
           </button>
           <button type="button" class="lang-btn" id="hanjaBtn" aria-label="한자 혼용" aria-pressed="false" hidden>漢</button>
+          <button type="button" class="lang-btn" id="kanaBtn" aria-label="かなで読む" title="かなで読む" aria-pressed="false" hidden>あ</button>
           <button type="button" class="lang-btn" id="chineseScriptBtn" hidden></button>
           <div class="lang-wrap" id="langWrap">
             <button type="button" class="lang-btn" id="langBtn" aria-controls="langMenu" aria-expanded="false">
@@ -719,6 +720,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=journals1"></script>
+  <script type="module" src="./js/main.js?v=kana1"></script>
 </body>
 </html>

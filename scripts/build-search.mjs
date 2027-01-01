@@ -99,6 +99,9 @@ fs.writeFileSync('_site/index.html', `<!doctype html>
 </script>
 <noscript>${languages.map(([k,meta])=>'<a href="'+routes[k]+'">'+esc(meta.label)+'</a>').join(' · ')}</noscript></html>`);
 buildLocalePacks(data);
+const {buildKana} = await import('./build-kana.mjs');
+await buildKana();
+fs.copyFileSync('js/kana.mjs','_site/js/kana.mjs');
 if (snapshot) {
   const digest = createHash('sha256').update(snapshotText).digest('hex');
   fs.writeFileSync('_site/data/sheets-version.json', JSON.stringify({

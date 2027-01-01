@@ -99,6 +99,8 @@ jobs:
             --exclude='*.xlsx' \
             --exclude='*.xls' \
             --exclude='*.csv'
+      - name: 安装日语读音生成工具
+        run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
       - name: Build multilingual search pages
         run: node scripts/build-search.mjs "$RUNNER_TEMP/snapshot.json"
       - name: Check language routing and localized data

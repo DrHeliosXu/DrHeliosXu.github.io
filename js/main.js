@@ -32,7 +32,7 @@ const fieldOptions = document.getElementById('fieldOptions');
 
 // 中文的组件始终消费简体原文，繁简只影响显示层。
 const chinese = lang === 'zh' ? Promise.all([
-  import('./chinese.mjs'), readData('tongwen'), initialLocale === 'tw' && import('./biography.mjs')
+  import('./chinese.mjs?v=kana1'), readData('tongwen'), initialLocale === 'tw' && import('./biography.mjs')
 ]).then(([module, dict, bio]) => ({...module.chineseReading(dict), ...bio})) : null;
 
 // 同时请求正文，但首屏标尺和场景只依赖自己的文稿。
@@ -2094,6 +2094,38 @@ function updateHeaderTheme() {
   markSection(section?.id);
 }
 
+function bindKana() {
+  const button = document.getElementById('kanaBtn');
+  const root = document.documentElement;
+  const title = document.title;
+  let reading;
+  button.hidden = false;
+  button.onclick = async () => {
+    if (button.hasAttribute('aria-busy')) return;
+    button.setAttribute('aria-busy','true');
+    try {
+      if (!reading) {
+        const [{textReading}, {kanaConverter}, data] = await Promise.all([
+          import('./chinese.mjs?v=kana1'), import('./kana.mjs'), readLocal('kana')
+        ]);
+        reading = textReading(kanaConverter(data.words, data.contextual));
+      }
+      const enabled = root.toggleAttribute('data-kana');
+      reading.set(enabled);
+      document.title = enabled ? reading.convert(title) : title;
+      button.textContent = enabled ? '漢' : 'あ';
+      button.title = enabled ? '漢字に戻す' : 'かなで読む';
+      button.setAttribute('aria-pressed',String(enabled));
+    } catch (error) {
+      button.title = '読み込みに失敗しました。もう一度お試しください';
+      console.error(error);
+    } finally {
+      button.setAttribute('aria-label',button.title);
+      button.removeAttribute('aria-busy');
+    }
+  };
+}
+
 function bindChinese() {
   const button = document.getElementById('chineseScriptBtn');
   const root = document.documentElement;
@@ -2138,6 +2170,7 @@ function boot() {
   booted = true;
   applyLanguage();
   if (script) bindChinese();
+  if (lang === 'ja') bindKana();
   // 只刷新标题，不重建交互组件，以保留当前案例参数和阅读位置。
   if (koreanReading) {
     const headings = document.querySelectorAll('[data-i18n^="nav_"], [data-i18n^="sec_"], .section-lead[data-i18n], .hero-degree, #hongName small, [data-i18n="hong_role"]');

@@ -6,6 +6,19 @@ import {routes, preferredLocale, defaultLocale, suggestedLanguages} from '../js/
 import {readEssayRows, readBiography} from './sheet-parser.mjs';
 import {workPhotos} from '../js/journal-covers.mjs';
 import images from '../js/work-images.js';
+import {kanaConverter} from '../js/kana.mjs';
+
+test('日语假名保留外来语、英文及数字，校验五幕标题和导航读音', () => {
+  const load = name => JSON.parse(readFileSync('_site/data/locales/jp/'+name+'.json','utf8'));
+  const {words, contextual} = load('kana');
+  const kana = kanaConverter(words, contextual);
+  assert.deepEqual(load('hero').HERO.ja.scenes.map(s => kana(s[2])), [
+    'みずいってきのぶつりがく','はっきんいちグラムのでんきかがく','すいそひとびんのけいざいがく',
+    'ほしひとつのエネルギーてんかん','せかいはいってきのみずから'
+  ]);
+  assert.equal(kana('徐泓・PEMFC 2027 エネルギー'),'ジョ・オウ・PEMFC 2027 エネルギー');
+  assert.equal(kana('紹介 縦深 経緯 棋局 成果 随筆'),'しょうかい じゅうしん けいい ききょく せいか ずいひつ');
+});
 
 test('新增论文按刊名复用封面，专属图优先，第二张不串用', () => {
   const paper = {id:'A9999', type:'Academic_Article', platform:{en:'J. POWER Sources（IF: 9.2, JCR: Q1）'}};
