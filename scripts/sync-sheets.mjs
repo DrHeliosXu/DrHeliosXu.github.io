@@ -6,7 +6,6 @@ import {normalizeWorks, sortEssays} from '../js/metrics.js';
 import {routes} from '../js/language-order.mjs';
 
 const source = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
-const metricsSource = '15HoaxjDa5oIq3G6ByowCnjFPiDgqrUcYKpz4P5MoBJI';
 const data = name => JSON.parse(readFileSync('data/' + name + '.json', 'utf8'));
 
 async function download(url) {
@@ -23,15 +22,14 @@ async function download(url) {
 }
 
 function sheet(name, range) {
-  const params = new URLSearchParams({tqx:'out:json', headers:name && !range ? '1' : '0'});
-  if (name) params.set('sheet', name);
-  else params.set('gid','0');
+  // Socialfans 第一行是日期，必须作为数据保留给指标解析器。
+  const params = new URLSearchParams({tqx:'out:json', sheet:name, headers:name === 'Socialfans' || range ? '0' : '1'});
   if (range) params.set('range', range);
-  return download('https://docs.google.com/spreadsheets/d/' + (name ? source : metricsSource) + '/gviz/tq?' + params);
+  return download('https://docs.google.com/spreadsheets/d/' + source + '/gviz/tq?' + params);
 }
 
 const [bio, articles, records, figures] = await Promise.all([
-  sheet('Biography'), sheet('Essays'), sheet('Statistics'), sheet()
+  sheet('Biography'), sheet('Essays'), sheet('Statistics'), sheet('Socialfans')
 ]);
 const {STRINGS} = data('interface');
 const biography = {};
