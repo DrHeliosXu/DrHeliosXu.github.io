@@ -352,7 +352,7 @@ function revealImages(root) {
 let storiesNear = false;
 function renderFieldStories() {
   fieldOptions.innerHTML = FIELD_STORIES.map(s =>
-    `<button type="button" aria-controls="fieldStories">${escapeHtml(s.shortTab?.[lang] ?? s.tab[lang])}</button>`
+    `<button type="button" aria-controls="fieldStories">${escapeHtml(s.tab[lang])}</button>`
   ).join('');
   fieldTabs.innerHTML = FIELD_STORIES.map((s,i)=>{
     const codes = s.sides.map(side=>side.country);
@@ -370,7 +370,7 @@ function selectStory(index) {
   activeStory = index;
   const next = FIELD_STORIES[(index+1) % FIELD_STORIES.length];
   fieldPicker.open = false;
-  fieldSelect.textContent = story.mobileTab?.[lang] ?? fieldOptions.children[index].textContent;
+  fieldSelect.querySelector('span').textContent = story.tab[lang];
   Array.from(fieldOptions.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   for (const tab of fieldTabs.children) {
     const current = Number(tab.dataset.openStory)===index;
@@ -1380,8 +1380,11 @@ function renderEssays() {
   const sorted = sortEssays(essays);
   const firstExternal = sorted.findIndex(e => !e.body);
   const cardCount = firstExternal === -1 ? 3 : Math.min(3, firstExternal);
+  // 仅标记含连字符的复合词，保持原文、复制和搜索结果不变。
+  const essayTitle = e => escapeHtml(e.title[lang]).replace(
+    /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span class="essay-compound">$&</span>');
   const articleTitle = e => {
-    const title = escapeHtml(e.title[lang]);
+    const title = essayTitle(e);
     return `<a tabindex="-1" style="color:inherit;text-decoration:none" href="${articlePath(e)}">${title}</a>`;
   };
   grid.innerHTML = sorted.slice(0, cardCount).map((e) => `
@@ -1405,7 +1408,7 @@ function renderEssays() {
       : `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>`;
     const title = escapeHtml(e.title[lang]);
     return `<article class="essay-row"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
-      <h3>${action(title) || title}</h3>${action(read, `aria-label="${title}"`)}</article>`;
+      <h3>${action(essayTitle(e))}</h3>${action(read, `aria-label="${title}"`)}</article>`;
   }).join('');
   if (archive) grid.insertAdjacentHTML('beforeend', `<div class="essay-archive">${archive}</div>`);
   renderReading(grid);
