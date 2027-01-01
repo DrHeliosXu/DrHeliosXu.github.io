@@ -4,6 +4,27 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {routes, preferredLocale, defaultLocale, suggestedLanguages} from '../js/language-order.mjs';
 import {readEssayRows, readBiography} from './sheet-parser.mjs';
+import {workPhotos} from '../js/journal-covers.mjs';
+import images from '../js/work-images.js';
+
+test('新增论文按刊名复用封面，专属图优先，第二张不串用', () => {
+  const paper = {id:'A9999', type:'Academic_Article', platform:{en:'J. POWER Sources（IF: 9.2, JCR: Q1）'}};
+  const cover = 'journals/journal-of-power-sources';
+  assert.deepEqual(workPhotos(paper, images), [cover]);
+  const files = {...images, 'A9999-2':'A9999-2.png'};
+  paper.platform.en = 'Journal of Power Sources';
+  assert.deepEqual(workPhotos(paper, files), [cover, 'A9999-2']);
+  assert.deepEqual(workPhotos(paper, {...files,A9999:'A9999.jpg'}), ['A9999','A9999-2']);
+  assert.deepEqual(workPhotos({...paper,type:'Patent'}, images), []);
+  paper.platform.en = 'Journal of Power Sources Advances';
+  assert.deepEqual(workPhotos(paper, images), []);
+  for (const [id,file] of Object.entries(images)) {
+    if (!id.startsWith('journals/')) continue;
+    for (const path of [file, 'mobile/'+id+'.webp', 'preview/'+id+'.webp']) {
+      assert.ok(readFileSync('_site/assets/works/'+path).length, path);
+    }
+  }
+});
 
 test('网页不再请求 Google Sheets，指标来自本地文件', () => {
   for (const path of ['index.html','js/main.js','js/metrics.js']) {
@@ -56,7 +77,8 @@ test('浏览器优先、简繁合并、地区匹配和英文回退', () => {
 
 for (const [lang, route] of Object.entries(routes)) {
   test(route + ' 只预载当前版本，且包含菜单、引用和离线备份', () => {
-    const root = '_site/data/locales' + route;
+    const source = lang === 'tw' ? 'zh' : lang;
+    const root = '_site/data/locales' + routes[source];
     const load = name => JSON.parse(readFileSync(root + name + '.json','utf8'));
     const html = readFileSync('_site' + route + 'index.html','utf8');
     const frame = JSON.parse(html.match(/id="firstFrame" type="application\/json">(.+?)<\/script>/)[1]);
@@ -75,19 +97,19 @@ for (const [lang, route] of Object.entries(routes)) {
       assert.ok(load('works').some(row => row.Title_DE && row.Remarks_DE));
     }
     const paths = [...html.matchAll(/as="fetch" href="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(paths,['hero','content'].map(name=>'/data/locales'+route+name+'.json'));
+    assert.deepEqual(paths,['hero','content'].map(name=>'/data/locales'+routes[source]+name+'.json'));
     const content = load('content');
-    assert.deepEqual(Object.keys(content.STRINGS),[lang]);
-    assert.deepEqual(Object.keys(load('hero').HERO).filter(k=>k in routes),[lang]);
+    assert.deepEqual(Object.keys(content.STRINGS),[source]);
+    assert.deepEqual(Object.keys(load('hero').HERO).filter(k=>k in routes),[source]);
     assert.ok(Object.keys(routes).every(k=>content.LANG_META[k]));
-    assert.ok(content.STRINGS[lang].biography && load('places').cities);
-    assert.ok(content.ESSAYS.every(item => item.title[lang] && (item.url || item.body[lang])));
+    assert.ok(content.STRINGS[source].biography && load('places').cities);
+    assert.ok(content.ESSAYS.every(item => item.title[source] && (item.url || item.body[source])));
     for (const essay of content.ESSAYS.filter(e => !e.url)) {
       assert.ok(readFileSync('_site'+route+'essays/'+essay.id+'/index.html','utf8').includes('<article>'));
     }
     assert.ok(load('works').length > 0);
     for (const story of content.FIELD_STORIES) {
-      assert.deepEqual(Object.keys(story.title), [lang]);
+      assert.deepEqual(Object.keys(story.title), [source]);
       for (const side of story.sides) {
         for (const ref of side.links || []) if (ref.id) assert.ok(content.CITATIONS[ref.id], ref.id);
       }

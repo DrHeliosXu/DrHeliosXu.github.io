@@ -3,10 +3,11 @@ import {readdirSync, mkdirSync, writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const dir = 'assets/works';
 const manifest = {};
-mkdirSync(dir+'/preview',{recursive:true});
-mkdirSync(dir+'/mobile',{recursive:true});
-for (const file of readdirSync(dir).sort()) {
-  const match = /^([A-Z]\d+(?:-2)?)\.(png|jpe?g|webp)$/i.exec(file);
+mkdirSync(dir+'/preview/journals',{recursive:true});
+mkdirSync(dir+'/mobile/journals',{recursive:true});
+const journals = readdirSync(dir+'/journals').map(file => 'journals/'+file);
+for (const file of [...readdirSync(dir), ...journals].sort()) {
+  const match = /^([A-Z]\d+(?:-2)?|journals\/[a-z0-9-]+)\.(png|jpe?g|webp)$/i.exec(file);
   if (!match) continue;
   const id = match[1];
   if (manifest[id]) throw Error('重复的图片编号：'+id);

@@ -98,7 +98,7 @@ fs.writeFileSync('_site/index.html', `<!doctype html>
   location.replace(url);
 </script>
 <noscript>${languages.map(([k,meta])=>'<a href="'+routes[k]+'">'+esc(meta.label)+'</a>').join(' · ')}</noscript></html>`);
-buildLocalePacks(data, traditional);
+buildLocalePacks(data);
 if (snapshot) {
   const digest = createHash('sha256').update(snapshotText).digest('hex');
   fs.writeFileSync('_site/data/sheets-version.json', JSON.stringify({
@@ -116,6 +116,9 @@ fs.copyFileSync('js/visitor.mjs','_site/js/visitor.mjs');
 fs.copyFileSync('js/metrics.js','_site/js/metrics.js');
 fs.copyFileSync('js/biography.mjs','_site/js/biography.mjs');
 fs.copyFileSync('js/hanja.mjs','_site/js/hanja.mjs');
+fs.copyFileSync('js/chinese.mjs','_site/js/chinese.mjs');
+fs.copyFileSync('js/journal-covers.mjs','_site/js/journal-covers.mjs');
+fs.copyFileSync('js/work-images.js','_site/js/work-images.js');
 for(const file of ['main','hero','weather','hero-engine']){
   const src='js/'+file+'.js';
   const js=read(src).replace(/(['"`])(?:\.\/)?(assets|images)\//g,'$1/$2/');
@@ -151,7 +154,7 @@ for (const [lang,base] of Object.entries(routes)) {
     .replace(/const legacy = .*?;/, 'const legacy = '+JSON.stringify(aliases)+';')
     .replace(/(<script id="firstFrame" type="application\/json">)(.+?)(<\/script>)/,(_,start,json,end)=>
       start+JSON.stringify({[lang]:JSON.parse(json)[lang]})+end)
-    .replace(/\.\/data\/(hero|content)\.json/g,'/data/locales'+base+'$1.json')
+    .replace(/\.\/data\/(hero|content)\.json/g,'/data/locales'+(lang==='tw'?routes.zh:base)+'$1.json')
     .replace('href="/" class="brand"', 'href="'+base+'" class="brand"')
     .replace(/<title>.*?<\/title>/,'').replace(/\.\/(assets|images|js|data|style\.css|hero\.css)/g,'/$1')
     .replace(/(<(\w+)[^<>]*data-i18n="([^"]+)"[^>]*>)[^<>]*(<\/\2>)/g,(_,start,tag,key,end)=>{

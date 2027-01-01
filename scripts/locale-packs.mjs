@@ -2,19 +2,16 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {routes} from '../js/language-order.mjs';
 
 // 仅裁剪翻译字段，保留图片、模型参数、来源等公共数据和完整的菜单元数据。
-function select(value, lang, traditional) {
-  if (Array.isArray(value)) return value.map(item => select(item, lang, traditional));
+function select(value, lang) {
+  if (Array.isArray(value)) return value.map(item => select(item, lang));
   if (!value || typeof value !== 'object') return value;
   const result = {};
   for (const [key, item] of Object.entries(value)) {
     if (key === 'LANG_META') result[key] = item;
     else if (Object.hasOwn(routes, key)) {
       if (key === lang) result[key] = item;
-      else if (key === 'zh' && lang === 'tw' && !Object.hasOwn(value, 'tw')) {
-        result.tw = JSON.parse(traditional(JSON.stringify(item)));
-      }
     } else if (key !== 'koSheetOriginal' || lang === 'ko') {
-      result[key] = select(item, lang, traditional);
+      result[key] = select(item, lang);
     }
   }
   return result;
@@ -35,7 +32,7 @@ function localPlaces(footer, regions, lang) {
   return {cities:names, capitals:footer.capitals, terms, regions:places};
 }
 
-export function buildLocalePacks(data, traditional) {
+export function buildLocalePacks(data) {
   const content = Object.assign({}, ...['interface','research','career','works','essays'].map(data));
   const hero = data('hero'), footer = data('footer'), regions = data('visitor-regions');
   const backup = data('works.default');
@@ -45,13 +42,13 @@ export function buildLocalePacks(data, traditional) {
   content.CITATIONS = Object.fromEntries(backup.filter(row => cited.has(row.ID))
     .map(({ID,Year,Link}) => [ID, {ID,Year,Link}]));
   for (const [lang, route] of Object.entries(routes)) {
+    // 简繁共用简体数据；繁体只在显示时转换。
+    if (lang === 'tw') continue;
     const dir = '_site/data/locales' + route;
     mkdirSync(dir, {recursive:true});
     const save = (name, value) => writeFileSync(dir + name + '.json', JSON.stringify(value));
-    const body = select(content,lang,traditional);
-    if (lang === 'tw') body.STRINGS.tw.works_lead = body.STRINGS.tw.works_lead.replace('采用', '採用');
-    save('hero', select(hero,lang,traditional));
-    save('content', body);
+    save('hero', select(hero,lang));
+    save('content', select(content,lang));
     save('places', localPlaces(footer,regions,lang));
     // 保留中英文跨语言检索字段，以及当前语言的译文和英文回退。
     const suffix = {zh:'CN',tw:'CN',ja:'JP',ko:'KR'}[lang] || lang.toUpperCase();

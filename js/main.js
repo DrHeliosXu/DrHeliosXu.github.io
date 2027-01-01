@@ -1,10 +1,11 @@
-import workFiles from './work-images.js';
+import workFiles from './work-images.js?v=journals1';
+import { workPhotos } from './journal-covers.mjs';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
 import { createHero } from './hero.js?v=tour2';
 let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
 import { holidayKeys } from './holidays.js';
-import { slogans, visitorSlogan } from './slogans.js?v=193';
+import { visitorSlogan } from './slogans.js?v=193';
 import { normalizeWorks, workRemarkColumn, countWorks, pageOf, latestByType, sortEssays } from './metrics.js?v=counts1';
 
 async function readData(name) {
@@ -17,7 +18,9 @@ async function readData(name) {
   return res.json();
 }
 
-const lang = document.documentElement.dataset.locale;
+const initialLocale = document.documentElement.dataset.locale;
+const lang = initialLocale === 'tw' ? 'zh' : initialLocale;
+const displayLocale = () => document.documentElement.dataset.locale;
 const saved = languageTransfer;
 const readLocal = name => readData('locales' + homeLanguageRoutes[lang] + name);
 const visitorPromise = pageVisitor();
@@ -27,15 +30,10 @@ const fieldSelect = document.getElementById('fieldSelect');
 const fieldPicker = fieldSelect.parentElement;
 const fieldOptions = document.getElementById('fieldOptions');
 
-// 只转换简中文稿。手写繁体优先，保留专有名词、链接、国旗和其他语言。
-let dictionary;
-function addTraditional(item) {
-  if (!item || typeof item !== 'object') return;
-  Object.values(item).forEach(addTraditional);
-  if (Object.hasOwn(item, 'zh') && !Object.hasOwn(item, 'tw')) {
-    item.tw = JSON.parse(JSON.stringify(item.zh).replace(/[\u3400-\u9fff]/g, c => dictionary[c] || c));
-  }
-}
+// 中文的组件始终消费简体原文，繁简只影响显示层。
+const chinese = lang === 'zh' ? Promise.all([
+  import('./chinese.mjs'), readData('tongwen'), initialLocale === 'tw' && import('./biography.mjs')
+]).then(([module, dict, bio]) => ({...module.chineseReading(dict), ...bio})) : null;
 
 // 同时请求正文，但首屏标尺和场景只依赖自己的文稿。
 const readHeading = koreanReading?.read ?? (value => value);
@@ -45,18 +43,15 @@ function renderReading(root) {
 }
 let showHero;
 async function startHero() {
-  const [{HERO}, traditional] = await Promise.all([readLocal('hero'), lang === 'tw' ? readData('tongwen') : null]);
-  if (traditional) {
-    dictionary = traditional;
-    addTraditional(slogans);
-  }
+  const {HERO} = await readLocal('hero');
+  if (initialLocale === 'tw') await chinese;
   showHero = createHero(HERO, readHeading, saved);
-  showHero(lang, dictionary);
+  showHero(lang);
   return HERO;
 }
 
-const [HERO, body, defaults] = await Promise.all([
-  startHero(), readLocal('content'), readData('metrics.default')
+const [HERO, body, defaults, script] = await Promise.all([
+  startHero(), readLocal('content'), readData('metrics.default'), chinese
 ]);
 const content = {HERO, ...body};
 const { FLAG_NAMES, LANG_META, STRINGS, CITIES, TEA, ORG_LOGOS, CV_STAGES, TYPE_LABELS, DOMAIN_MAP, ESSAYS } = content;
@@ -1199,7 +1194,6 @@ function renderPages({page, pages, total, start, items}, type) {
 
 // 标题、作者和载体的法文页沿用英文原文，备注使用各自的语言列。
 function workText(field) {
-  if (lang === 'tw') return field.zh.replace(/[\u3400-\u9fff]/g, c => dictionary[c] || c);
   return field[lang] || field.en;
 }
 
@@ -1225,7 +1219,7 @@ function workVenue(w) {
 
 function workRemarks(remarks) {
   const localized = remarks[workRemarkColumn(lang)];
-  if (localized) return lang === 'tw' ? workText({zh: localized}) : localized;
+  if (localized) return localized;
   return remarks.Remarks_EN || remarks.Remarks || '';
 }
 
@@ -1235,16 +1229,17 @@ function workSource(name) {
 }
 
 function renderWorkPhotos(slot, work) {
-  if (!workFiles[work.id]) return;
+  const photos = workPhotos(work, workFiles);
+  if (!photos.length) return;
   const title = workText(work.title);
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.workId = work.id;
   button.setAttribute('aria-label', STRINGS[lang].preview + ': ' + title);
-  for (const id of [work.id, work.id + '-2']) {
-    if (!workFiles[id]) continue;
+  for (const id of photos) {
     const image = new Image();
-    image.alt = id === work.id ? title : '';
+    image.alt = id === photos[0] ? title : '';
+    image.dataset.original = workSource(id);
     image.loading = 'lazy';
     image.decoding = 'async';
     image.fetchPriority = 'low';
@@ -1277,7 +1272,7 @@ function renderWorks(animate = false) {
     if (terms.length) {
       const text = [w.id, ...Object.values(w.remarks), workRemarks(w.remarks), ...[w.title, w.authors, w.platform]
         .flatMap(field => [field.zh, field.en, workText(field)])].join(' ').normalize('NFKC').toLowerCase();
-      const searchable = hanja ? text + ' ' + hanja.mixedText(text).normalize('NFKC') : text;
+      const searchable = script ? text + ' ' + script.convert(text) : hanja ? text + ' ' + hanja.mixedText(text).normalize('NFKC') : text;
       if (!terms.every(term => searchable.includes(term))) return false;
     }
     const okScale = worksScaleFilter === 'all' || w.scaleLabel === worksScaleFilter;
@@ -1453,7 +1448,7 @@ function syncRegionalFlags() {
   for (const [locale, code] of Object.entries(flags)) {
     const option = document.querySelector('#langMenu [data-lang="' + locale + '"] .flag-ico');
     if (option) option.innerHTML = flagImage(code);
-    if (lang === locale) document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
+    if (displayLocale() === locale) document.getElementById('langCurrentFlag').innerHTML = flagImage(code);
   }
 }
 
@@ -1474,6 +1469,7 @@ function filterLanguages(expanded = false) {
 }
 
 function renderLangMenu() {
+  const lang = displayLocale();
   const isChinese = lang === 'zh' || lang === 'tw';
   if (isChinese) writeCache('chinese-script', lang);
   const chinese = isChinese ? lang : ((readCache('chinese-script') || browserLanguage) === 'tw' ? 'tw' : 'zh');
@@ -1733,7 +1729,7 @@ function applyLanguage() {
     else link.removeAttribute('href');
   }
   labelThemeButton();
-  document.documentElement.lang = ({tw:'zh-Hant', zh:'zh-Hans'})[lang] || lang;
+  document.documentElement.lang = ({tw:'zh-Hant', zh:'zh-Hans'})[displayLocale()] || lang;
   localizeVisitorMap?.();
   document.title = STRINGS[lang].page_title;
   const dict = STRINGS[lang];
@@ -1868,7 +1864,7 @@ function searchIndex() {
   const add = (section, title, words, action, group = '') => {
     const raw = [title,group,...words].join(' ');
     const mixed = hanja && ['essays','publications'].includes(section) ? hanja.mixedText(raw) : '';
-    items.push({section,title,group,action,key:fold(title),text:fold(raw+' '+mixed)});
+    items.push({section,title,group,action,key:fold(title),text:fold(raw+' '+mixed+(script ? ' '+script.convert(raw) : ''))});
   };
   const names = Object.fromEntries(desktopLinks.map(a => [a.hash.slice(1),a.lastElementChild.textContent]));
   for (const [section,title] of Object.entries(names)) add(section,title,[]);
@@ -2098,11 +2094,50 @@ function updateHeaderTheme() {
   markSection(section?.id);
 }
 
+function bindChinese() {
+  const button = document.getElementById('chineseScriptBtn');
+  const root = document.documentElement;
+  // 直达繁体页时，静态简介是繁体；以同一份简体原文建立可逆的显示层。
+  if (initialLocale === 'tw') {
+    document.getElementById('biography').innerHTML = script.biographyHtml(STRINGS.zh.biography);
+  }
+  function display(locale) {
+    const traditional = locale === 'tw';
+    const route = homeLanguageRoutes[locale];
+    root.dataset.locale = root.dataset.page = locale;
+    root.lang = traditional ? 'zh-Hant' : 'zh-Hans';
+    document.title = traditional ? script.convert(STRINGS.zh.page_title) : STRINGS.zh.page_title;
+    button.textContent = traditional ? '简' : '繁';
+    button.title = traditional ? '切換到簡體中文' : '切换到繁体中文';
+    button.setAttribute('aria-label', button.title);
+    document.querySelector('.brand').href = route;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(route, canonical.href);
+    if (location.pathname !== route) {
+      const url = new URL(location.href);
+      url.pathname = route;
+      history.replaceState(history.state, '', url);
+    }
+    if (locale !== document.querySelector('#langMenu .active')?.dataset.lang) renderLangMenu();
+    script.set(traditional);
+  }
+  button.onclick = () => display(displayLocale() === 'zh' ? 'tw' : 'zh');
+  window.addEventListener('popstate', () => {
+    const locale = location.pathname === homeLanguageRoutes.tw ? 'tw' : 'zh';
+    if (locale !== displayLocale()) display(locale);
+  });
+  if (button.hasAttribute('data-pending')) {
+    button.removeAttribute('data-pending');
+    button.click();
+  } else display(initialLocale);
+}
+
 let booted = false;
 function boot() {
   if (booted) return;
   booted = true;
   applyLanguage();
+  if (script) bindChinese();
   // 只刷新标题，不重建交互组件，以保留当前案例参数和阅读位置。
   if (koreanReading) {
     const headings = document.querySelectorAll('[data-i18n^="nav_"], [data-i18n^="sec_"], .section-lead[data-i18n], .hero-degree, #hongName small, [data-i18n="hong_role"]');
@@ -2135,7 +2170,7 @@ function boot() {
     koreanReading.bind(() => {
       renderHeadings();
       renderPanels();
-      showHero(lang, dictionary);
+      showHero(lang);
       for (const id of ['biography','worksList','essayGrid','emMeta','emTitle','emProse']) {
         renderReading(document.getElementById(id));
       }
@@ -2228,11 +2263,10 @@ function boot() {
   async function previewImages(thumb) {
     const request = ++previewRequest;
     const img = thumb.querySelector('img');
-    const id = thumb.dataset.workId;
-    const [first, second] = id
-      ? [workSource(id), workSource(id + '-2')]
+    const sources = thumb.dataset.workId
+      ? [...thumb.querySelectorAll('img')].map(image => image.dataset.original)
       : [thumb.dataset.original || img.src];
-    const photos = [first || img.src, second].filter(Boolean).map(src => {
+    const photos = sources.map(src => {
       const photo = new Image();
       photo.alt = '';
       photo.src = src;
@@ -2519,14 +2553,14 @@ window.captureReading = () => {
 // 只预取用户指向的语言，不让其他语言进入首次加载路径。
 const warmed = new Set();
 function warmLanguage(event) {
-  const button = event.target.closest('#chineseScriptBtn,#langMenu [data-lang]');
+  const button = event.target.closest('#langMenu [data-lang]');
   if (!button || navigator.connection?.saveData) return;
-  const next = button.dataset.lang || (lang === 'zh' ? 'tw' : 'zh');
-  if (next === lang || warmed.has(next) || !homeLanguageRoutes[next]) return;
+  const next = button.dataset.lang;
+  if (next === displayLocale() || warmed.has(next) || !homeLanguageRoutes[next]) return;
   warmed.add(next);
   const base = homeLanguageRoutes[next];
-  const resources = [base, '/data/locales' + base + 'hero.json', '/data/locales' + base + 'content.json'];
-  if (next === 'zh' || next === 'tw') resources.push('/assets/title-' + (next === 'zh' ? 'cn' : 'tw') + '.woff2?v=3');
+  const pack = next === 'tw' ? homeLanguageRoutes.zh : base;
+  const resources = [base, '/data/locales' + pack + 'hero.json', '/data/locales' + pack + 'content.json'];
   for (const href of resources) {
     const link = document.createElement('link');
     link.rel = 'prefetch';

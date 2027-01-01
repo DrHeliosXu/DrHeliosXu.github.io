@@ -432,10 +432,10 @@ html:is(:lang(en),:lang(fr),:lang(de)) :is(.brand-zh,[data-i18n="hero_name_alt"]
 .lang-opt[hidden], .lang-more[hidden] { display:none; }
 .lang-more {
   width:100%;
-  padding:.5rem .65rem;
+  padding:.3rem .65rem;
   display:grid;
   place-items:center;
-  min-height:40px;
+  min-height:28px;
   border-top:1px solid var(--hairline-strong);
   font-size:.8rem;
   color:var(--prussian);
@@ -475,17 +475,12 @@ html:is(:lang(en),:lang(fr),:lang(de)) :is(.brand-zh,[data-i18n="hero_name_alt"]
 }
 
 @font-face {
-  font-family: HXTitleCN;
-  src: url("./assets/title-cn.woff2?v=3") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: HXTitleTW;
-  src: url("./assets/title-tw.woff2?v=3") format("woff2");
+  font-family: HXTitleCJK;
+  src: url("./assets/title-cjk.woff2") format("woff2");
   font-display: swap;
 }
 html:lang(ko) {
-  --font-serif: "AppleMyungjo", "Batang", "Noto Serif CJK KR", "Noto Serif KR", serif;
+  --font-serif: HXTitleCJK, "AppleMyungjo", "Batang", "Noto Serif CJK KR", "Noto Serif KR", serif;
   --font-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif;
   line-break: strict;
 }
@@ -494,12 +489,11 @@ html:lang(ko) {
   overflow-wrap:anywhere;
 }
 html:lang(ja) {
-  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+  --font-serif: HXTitleCJK, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
   --font-sans: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
   line-break: strict;
 }
-html:lang(zh-Hans) { --font-serif: HXTitleCN, var(--serif-stack); }
-html:lang(zh-Hant) { --font-serif: HXTitleTW, var(--serif-stack); }
+html:lang(zh) { --font-serif: HXTitleCJK, var(--serif-stack); }
 
 .hero-dark {position:relative;overflow:hidden;}
 .hero-dark::before {content:"";position:absolute;inset:0;pointer-events:none;}

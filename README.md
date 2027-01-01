@@ -7,6 +7,13 @@
 只同步和构建、不启动服务可运行 `npm run preview -- --build-only`。
 需要 Node.js 22 或更新版本、rsync 和 Python 3。
 
+## 期刊封面
+
+在 Statistics 中将 Type 设为 `Academic_Article`，按 `Platform_EN` 的期刊全名或缩写匹配公共封面。
+无需复制图片或增加列。专属首图（例如 `A020.png`）优先于公共封面，第二张图始终使用本篇的 `A020-2.png`。
+新增期刊时，在 `assets/works/journals/` 放入原图，在 `js/journal-covers.mjs` 登记刊名和缩写。
+新增图片后运行 `node scripts/work-images.mjs` 生成索引和两套缩略图，然后重新启动预览。
+
 ## 站点维护
 
 在项目根目录执行：
