@@ -433,7 +433,9 @@ html:is(:lang(en),:lang(fr),:lang(de)) :is(.brand-zh,[data-i18n="hero_name_alt"]
 .lang-more {
   width:100%;
   padding:.5rem .65rem;
-  text-align:start;
+  display:grid;
+  place-items:center;
+  min-height:40px;
   border-top:1px solid var(--hairline-strong);
   font-size:.8rem;
   color:var(--prussian);
@@ -3054,7 +3056,8 @@ a.tc-org:hover,.tc-places button:hover {color:var(--prussian);text-decoration:un
   .w-type { grid-column:4; grid-row:1; }
   .w-region { grid-column:5 / -1; grid-row:1; max-width:66px; }
   .w-plus { grid-column:6; grid-row:2; align-self:end; line-height:1; }
-  .work-thumb { grid-column:1; grid-row:1 / 3; width:44px; height:52px; justify-self:start; }
+  .work-thumb { grid-column:1; grid-row:1 / 3; width:44px; height:52px; aspect-ratio:auto; justify-self:start; }
+  .work-thumb button picture + picture { display:none; }
   .work-thumb > svg { padding:36% 12%; }
   .w-main { grid-column:2 / 6; grid-row:2; min-width:0; overflow-wrap:anywhere; }
   .w-title { font-size:.8125rem;line-height:1.35;text-wrap:wrap; }

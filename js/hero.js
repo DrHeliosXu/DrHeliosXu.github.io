@@ -292,7 +292,7 @@ export function createHero(data, readHeading = value => value, saved) {
       const preview = byId('fiberPreview');
       const loadEngine = () => {
         if(!visible || document.hidden){started=false;return;}
-        import('./hero-engine.js?v=power1').catch(fallback);
+        import('./hero-engine.js?v=tour2').catch(fallback);
       };
       if (preview?.src && !preview.complete) {
         // 慢网或图片异常时也能启动交互场景。

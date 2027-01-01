@@ -1,7 +1,7 @@
 import workFiles from './work-images.js';
 import { preferredLocale, menuLanguages, suggestedLanguages } from './language-order.mjs?v=4';
 import { pageVisitor } from './visitor.mjs';
-import { createHero } from './hero.js?v=power1';
+import { createHero } from './hero.js?v=tour2';
 let mountBoard, playFlow, position, renderLab, marketColumns, mountDesk;
 import { holidayKeys } from './holidays.js';
 import { slogans, visitorSlogan } from './slogans.js?v=193';
@@ -1502,7 +1502,11 @@ function renderLangMenu() {
   menu.innerHTML = options.map(([k, v]) => `
     <button type="button" class="lang-opt ${k === lang ? 'active' : ''}" data-lang="${k}" aria-current="${k === lang}">
       <span class="lang-opt-left"><span class="flag-ico">${flagImage(v.flag)}</span><span>${v.label}</span></span>
-    </button>`).join('') + `<button type="button" class="lang-more">${moreLabels[lang]}</button>`;
+    </button>`).join('') + `<button type="button" class="lang-more" aria-label="${moreLabels[lang]}" title="${moreLabels[lang]}">
+      <svg width="20" height="6" viewBox="0 0 20 6" fill="currentColor" aria-hidden="true">
+        <circle cx="3" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="17" cy="3" r="1.7"/>
+      </svg>
+    </button>`;
   menu.querySelector('.lang-more').addEventListener('click', () => {
     const first = menu.querySelector('[data-lang][hidden]');
     filterLanguages(true);

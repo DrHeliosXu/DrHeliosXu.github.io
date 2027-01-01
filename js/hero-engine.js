@@ -4943,7 +4943,7 @@ function advanceTour(now){
     elapsed-=duration;
   }
   // 留出引语淡入和阅读时间，再沿原有镜头路径回到微观材料。
-  const back=Si((elapsed-5000)/1350);
+  const back=Si((elapsed-2500)/1350);
   te=Oe=guided.start+bi(s1.at(-1),4,back*back*(3-2*back));
   if(back<1)return;
   te=Oe=guided.start+4;
