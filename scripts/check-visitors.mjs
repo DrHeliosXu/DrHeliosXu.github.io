@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {client,record,encode,advance,actionFor,track} from '../js/analytics.mjs';
-import {readVisitorCounts} from './sheet-parser.mjs';
+import {readVisitorCounts,readBiography,parseSheetResponse} from './sheet-parser.mjs';
+
+test('站点快照按字段取值，保留零，拒绝错列和访客回退',()=>{
+  assert.equal(readBiography({fields:['Biography_EN','ID'],rows:[['Bio','B001']]},'en'),'Bio');
+  assert.throws(()=>readBiography({fields:['ID','ID'],rows:[['B001','B001']]},'en'));
+  const metric={date:'2027-01-02',value:0};
+  assert.deepEqual(parseSheetResponse({a:metric,b:metric},['a']).values,{a:0});
+  const table={fields:['country','name','baseline','count'],rows:[['DE',null,null,12]]};
+  assert.deepEqual(readVisitorCounts(table,{DE:12}),{DE:12});
+  assert.throws(()=>readVisitorCounts(table,{DE:13}));
+});
 
 test('拒绝回退、缺失、重复的地区，不读取日报',()=>{
   const parse = rows=>readVisitorCounts('/*O_o*/google.visualization.Query.setResponse('+

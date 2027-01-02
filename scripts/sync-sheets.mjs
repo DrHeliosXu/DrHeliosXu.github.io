@@ -5,7 +5,8 @@ import {readBiography, readEssayRows, readWorkRows, parseSheetResponse,readVisit
 import {normalizeWorks, sortEssays} from '../js/metrics.js';
 import {routes} from '../js/language-order.mjs';
 
-const source = '1z3f6ag5hc99MPzB7MqKGhV04N3f8uF0Yk-goi3ngOM8';
+// Apps Script 以部署者身份读取受限工作簿，公开出口只返回站点字段。
+const source = 'https://script.google.com/macros/s/AKfycbxFEu_X1V9r6fL8eEIfUp7K5CcvEIrbJr-ZmnxZxSEnvbhUzweDWyQjQmL010NlF4-C/exec?view=site-v1';
 const data = name => JSON.parse(readFileSync('data/' + name + '.json', 'utf8'));
 
 async function download(url) {
@@ -21,16 +22,9 @@ async function download(url) {
   }
 }
 
-function sheet(name, range) {
-  // Socialfans 第一行是日期，必须作为数据保留给指标解析器。
-  const params = new URLSearchParams({tqx:'out:json', sheet:name, headers:name === 'Socialfans' || range ? '0' : '1'});
-  if (range) params.set('range', range);
-  return download('https://docs.google.com/spreadsheets/d/' + source + '/gviz/tq?' + params);
-}
-
-const [bio, articles, records, figures] = await Promise.all([
-  sheet('Biography'), sheet('Essays'), sheet('Statistics'), sheet('Socialfans')
-]);
+const feed=JSON.parse(await download(source));
+if(feed.version!==1)throw Error('站点快照不可用或版本不兼容');
+const {biography:bio,essays:articles,works:records,metrics:figures}=feed;
 const {STRINGS} = data('interface');
 const biography = {};
 for (const lang of Object.keys(routes)) {
@@ -43,7 +37,7 @@ const originals = data('essays').ESSAYS;
 const essays = readEssayRows(articles, originals);
 const external = originals.find(e => e.id === 'lithium-hydrogen');
 if (external && !essays.some(e => e.id === external.id)) essays.push(external);
-const works = await readWorkRows(records, range => sheet('Statistics',range));
+const works = await readWorkRows(records);
 for (const row of works) {
   row.ID = String(row.ID).trim();
   if (!/^[a-zA-Z0-9_-]+$/.test(row.ID)) throw new Error('成果编号无效');
@@ -73,7 +67,8 @@ try {
       Object.entries(prior).every(([k,n])=>/^[A-Z]{2}$/.test(k)&&Number.isSafeInteger(n)&&n>0)) counts=prior;
 } catch { console.warn('无法获取线上访客快照，使用本地基数校验'); }
 try {
-  counts = readVisitorCounts(await sheet('Visitors','A2:D300'),counts);
+  counts = readVisitorCounts({fields:['code','name','baseline','count'],
+    rows:feed.counts.map(([code,n])=>[code,null,null,n])},counts);
 } catch { console.warn('访客表不可用，保留已有快照'); }
 snapshot.visitors=counts;
 const json = JSON.stringify(snapshot);

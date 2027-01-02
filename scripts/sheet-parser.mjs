@@ -1,5 +1,13 @@
 // 只解析表格中的 JSON，不执行远端脚本。
 function readTable(text) {
+  if (typeof text !== 'string') {
+    const {fields,rows}=text;
+    if (!Array.isArray(fields)||!Array.isArray(rows)||!rows.length||
+        new Set(fields).size!==fields.length||fields.some(k=>typeof k!=='string')||
+        rows.some(r=>!Array.isArray(r)||r.length!==fields.length))
+      throw Error('站点快照列或行无效');
+    return {cols:fields.map(label=>({label})),rows:rows.map(r=>({c:r.map(v=>({v}))}))};
+  }
   const match = text.match(/^\s*\/\*O_o\*\/\s*google\.visualization\.Query\.setResponse\(([\s\S]*)\);?\s*$/);
   if (!match) throw new Error('表格响应格式不正确');
   const result = JSON.parse(match[1]);
@@ -41,6 +49,19 @@ export function readBiography(text, locale) {
 
 // 表格尾部可能有空列；按日期倒序逐项查找最近的非空数值。
 export function parseSheetResponse(text, allowedKeys) {
+  if(typeof text!=='string'){
+    const values={},dates={};
+    for(const key of allowedKeys){
+      if(!Object.hasOwn(text,key))continue;
+      const {date,value}=text[key];
+      if(!/^20\d\d-\d\d-\d\d$/.test(date)||!Number.isFinite(value)||value<0)
+        throw Error('无效的站点指标：'+key);
+      values[key]=value;
+      dates[key]=date;
+    }
+    if(!Object.keys(values).length)throw Error('表格没有可用指标');
+    return {values,dates};
+  }
   const [header, ...rows] = readTable(text).rows;
   const columns = (header?.c || []).map((cell, index) => {
     const label = String(cell?.f ?? cell?.v ?? '');
@@ -151,6 +172,7 @@ export async function readWorkRows(text, loadRange) {
   // 整列按数字读取时，Google 会把“2018-2019”一类区间变成空值。单独读取连续区间并按 ID 校验。
   for (let i = 0; i < records.length; i++) {
     if (!records[i].ID || records[i].Year) continue;
+    if(!loadRange)throw Error('成果缺少年份：'+records[i].ID);
     const first = i;
     while (records[i + 1]?.ID && !records[i + 1].Year) i++;
     const [left, right] = [cols[names.indexOf('ID')].id, cols[names.indexOf('Year')].id]
