@@ -104,7 +104,7 @@ jobs:
       - name: Build multilingual search pages
         run: node scripts/build-search.mjs "$RUNNER_TEMP/snapshot.json"
       - name: Check language routing and localized data
-        run: node --test scripts/check-locales.mjs
+        run: node --test scripts/check-locales.mjs scripts/check-visitors.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

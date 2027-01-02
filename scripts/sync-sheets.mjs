@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {appendFileSync, readFileSync, writeFileSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
-import {readBiography, readEssayRows, readWorkRows, parseSheetResponse} from './sheet-parser.mjs';
+import {readBiography, readEssayRows, readWorkRows, parseSheetResponse,readVisitorCounts} from './sheet-parser.mjs';
 import {normalizeWorks, sortEssays} from '../js/metrics.js';
 import {routes} from '../js/language-order.mjs';
 
@@ -63,6 +63,19 @@ for (const [key, value] of Object.entries(incoming.values)) {
 
 // 只比较实际发布的数据，不把查询时间、Google 响应签名等算作变化。
 const snapshot = {biography, essays:sortEssays(essays), works, metrics};
+// 仅发布累计数。访客表不可用时不阻塞论文等数据同步。
+let counts = data('visitors').counts;
+try {
+  const url = 'https://dr.h-xu.com/data/visitors.json';
+  const live = await fetch(url,{signal:AbortSignal.timeout(4000)});
+  const prior = (await live.json()).counts;
+  if (Object.entries(counts).every(([k,n])=>prior[k]>=n) &&
+      Object.entries(prior).every(([k,n])=>/^[A-Z]{2}$/.test(k)&&Number.isSafeInteger(n)&&n>0)) counts=prior;
+} catch { console.warn('无法获取线上访客快照，使用本地基数校验'); }
+try {
+  counts = readVisitorCounts(await sheet('Visitors','A2:D300'),counts);
+} catch { console.warn('访客表不可用，保留已有快照'); }
+snapshot.visitors=counts;
 const json = JSON.stringify(snapshot);
 const digest = createHash('sha256').update(json).digest('hex');
 console.log('同步检查：%d 条成果、%d 篇随笔、%d 种简介。', works.length, essays.length, Object.keys(biography).length);

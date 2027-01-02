@@ -1427,7 +1427,7 @@ function renderEssays() {
       ? `<a ${attrs} href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
       : `<a ${attrs} href="${articlePath(e)}" data-eid="${e.id}">${label}</a>`;
     const title = escapeHtml(e.title[lang]);
-    return `<article class="essay-row"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
+    return `<article class="essay-row" data-essay="${escapeHtml(e.id)}"><time>${essayDate(e)}</time><span>${escapeHtml(e.tag[lang])}</span>
       <h3>${action(essayTitle(e))}</h3>${action(read, `aria-label="${title}"`)}</article>`;
   }).join('');
   if (archive) grid.insertAdjacentHTML('beforeend', `<div class="essay-archive">${archive}</div>`);
@@ -2672,6 +2672,14 @@ async function restoreReading() {
 }
 
 boot();
+// 首屏加载完再启动；统计异常不影响页面和导览。
+if (location.hostname === 'dr.h-xu.com' && navigator.doNotTrack !== '1' &&
+    !navigator.globalPrivacyControl && !navigator.webdriver && !/bot|crawler|spider|preview/i.test(navigator.userAgent)) {
+  const start = () => import('./analytics.mjs').then(m => m.track(visitorPromise, !!languageTransfer)).catch(() => {});
+  const defer = () => window.requestIdleCallback ? requestIdleCallback(start,{timeout:2000}) : setTimeout(start,300);
+  if (document.readyState === 'complete') defer();
+  else addEventListener('load',defer,{once:true});
+}
 function resolveResumeLink() {
   if (location.hash !== '#resume') return;
   history.replaceState(history.state, '', location.pathname + location.search + '#atlas');

@@ -7,6 +7,19 @@ function readTable(text) {
   return result.table;
 }
 
+export function readVisitorCounts(text, baseline) {
+  const counts = {};
+  for (const {c} of readTable(text).rows) {
+    const code = c[0]?.v, count = c[3]?.v;
+    if (!code && !count) continue;
+    if (!/^[A-Z]{2}$/.test(code) || counts[code] || !Number.isSafeInteger(count) || count < 1)
+      throw Error('访客数据无效');
+    counts[code] = count;
+  }
+  if (!Object.entries(baseline).every(([k,n])=>counts[k]>=n)) throw Error('访客统计不完整');
+  return counts;
+}
+
 // 按稳定 ID 取整篇简介，不依赖工作表的列顺序或行号。
 export function readBiography(text, locale) {
   const {cols, rows} = readTable(text);

@@ -8,6 +8,17 @@ import { buildLocalePacks } from './locale-packs.mjs';
 import { biographyHtml } from '../js/biography.mjs';
 const site = 'https://dr.h-xu.com';
 const read = file => fs.readFileSync(file,'utf8');
+// 旧站仅移除发布副本中的计数控件，原始归档不变。
+if (fs.existsSync('_site/arxiv')) {
+  for (const file of fs.readdirSync('_site/arxiv',{recursive:true})) {
+    if (!file.endsWith('.html')) continue;
+    const path = join('_site/arxiv',file);
+    const html = read(path);
+    const clean = html.replace(/<a\b[^>]*href=["']https:\/\/info\.flagcounter\.com\/D897["'][^>]*>\s*<img\b[^>]*flagcounter\.com\/count[^>]*>\s*<\/a>/gi,'')
+      .replace(/<img\b[^>]*flagcounter\.com\/count[^>]*>/gi,'');
+    if (clean !== html) fs.writeFileSync(path,clean);
+  }
+}
 const snapshotText = process.argv[2] ? read(process.argv[2]) : null;
 const snapshot = snapshotText && JSON.parse(snapshotText);
 function data(name) {
@@ -79,7 +90,7 @@ function publishRedirect(from, to) {
 
 // 根入口只负责选语，避免自动跳转前预加载另一种语言的资源。
 fs.mkdirSync('_site/js',{recursive:true});
-fs.writeFileSync('_site/index.html', `<!doctype html>
+fs.writeFileSync('_site/index.html', String.raw`<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Dr. Hong Xu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="module">
@@ -95,10 +106,25 @@ fs.writeFileSync('_site/index.html', `<!doctype html>
   }
   url.pathname = routes[lang];
   url.searchParams.delete('lang');
+  // 根地址跳转只传来源分类，不保存网址。
+  try {
+    const host = document.referrer && new URL(document.referrer).hostname;
+    sessionStorage.setItem('pb:arrival', JSON.stringify([Date.now(), !host ? 'direct' :
+      /(^|\.)linkedin\.com$/.test(host) ? 'linkedin' : /^scholar\.google\./.test(host) ? 'scholar' :
+      /(^|\.)google\./.test(host) ? 'google' : 'other']));
+  } catch {}
   location.replace(url);
 </script>
 <noscript>${languages.map(([k,meta])=>'<a href="'+routes[k]+'">'+esc(meta.label)+'</a>').join(' · ')}</noscript></html>`);
 buildLocalePacks(data);
+const visitorSnapshot = data('visitors');
+if (snapshot?.visitors) {
+  visitorSnapshot.counts = snapshot.visitors;
+  visitorSnapshot.date = new Date().toISOString().slice(0,10);
+  visitorSnapshot.source = 'Visitors';
+}
+for (const name of ['visitors','visitors.default'])
+  fs.writeFileSync('_site/data/'+name+'.json', JSON.stringify(visitorSnapshot));
 const {buildKana} = await import('./build-kana.mjs');
 await buildKana();
 fs.copyFileSync('js/kana.mjs','_site/js/kana.mjs');
@@ -116,6 +142,7 @@ publishRedirect('/zh-hant/', routes.tw);
 // 语言子目录共用根目录资源；模块相对导入仍以各自的 JS 文件为基准。
 fs.copyFileSync('js/language-order.mjs','_site/js/language-order.mjs');
 fs.copyFileSync('js/visitor.mjs','_site/js/visitor.mjs');
+fs.copyFileSync('js/analytics.mjs','_site/js/analytics.mjs');
 fs.copyFileSync('js/metrics.js','_site/js/metrics.js');
 fs.copyFileSync('js/biography.mjs','_site/js/biography.mjs');
 fs.copyFileSync('js/hanja.mjs','_site/js/hanja.mjs');

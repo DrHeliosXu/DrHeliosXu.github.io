@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2027-01-02",
   "source": "https://s01.flagcounter.com/countries/D897/",
   "capitalZones": {
     "CN": "Asia/Shanghai",
@@ -78,13 +78,13 @@
     "NZ": "Pacific/Auckland"
   },
   "counts": {
-    "CN": 1398,
-    "DE": 1102,
-    "US": 745,
+    "CN": 1401,
+    "DE": 1114,
+    "US": 749,
     "CH": 378,
     "SG": 223,
     "HK": 109,
-    "CA": 64,
+    "CA": 65,
     "JP": 50,
     "GB": 49,
     "NL": 33,
