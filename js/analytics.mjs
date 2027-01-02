@@ -29,6 +29,16 @@ export function encode(s,cc,device){
 }
 const essayIDs={'leaving-the-lab':'E001','light-and-photography':'E002','infinite-games':'E003',
   'xiangqi-strategy':'E004','lithium-hydrogen':'E005'};
+const essayCode=id=>essayIDs[id]||id;
+function interests(visitor){
+  if(location.hostname!=='dr.h-xu.com'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||
+    navigator.webdriver||/bot|crawler|spider|preview/i.test(navigator.userAgent))return;
+  try { if(sessionStorage.getItem('pb:trace-choice')==='no')return; } catch {}
+  import('./interest.mjs?v=1').then(m=>m.observeInterest(visitor,endpoint,language,essayCode)).catch(()=>{});
+}
+if(globalThis.document?.documentElement?.dataset.article){
+  import('./visitor.mjs').then(m=>interests(m.pageVisitor())).catch(()=>{});
+}
 export function actionFor(el){
   const id=el.closest('[data-record-id]')?.dataset.recordId;
   if(id&&/^[A-Za-z0-9_-]{1,48}$/.test(id)){
@@ -140,6 +150,7 @@ export function track(visitor,transfer){
   }
   const block={about:'H',scale:'Sc',atlas:'At',game:'Ga',publications:'Co',essays:'Es',contact:'F'};
   const sections=[...document.querySelectorAll('section.section-block,footer#contact')];
+  if(sections.length)interests(visitor);
   let scene=document.querySelector('#stage')?.dataset.scene;
   setInterval(()=>{
     if(!s||document.hidden)return;

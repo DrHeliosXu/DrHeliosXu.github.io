@@ -2,6 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {client,record,encode,advance,actionFor,track} from '../js/analytics.mjs';
 import {readVisitorCounts,readBiography,parseSheetResponse} from './sheet-parser.mjs';
+import {counters} from '../js/interest.mjs';
+
+test('城市兴趣按板块、语言和编号分桶，仅发送增量',()=>{
+  const c=counters();
+  for(const code of ['H','Sc','At','Ga','Co','Es'])c.add('cn',code,'',1,3);
+  assert.equal(c.drain().length,6);
+  c.add('cn','Co','E001',1,2);
+  c.add('cn','Co','E001',1,3,1,1);
+  c.add('cn','Es','E001',1,6);
+  c.add('fr','Co','E001',0,1);
+  c.add('cn','Co','=1',1);
+  assert.deepEqual(c.drain(),[
+    ['cn','Co','E001',2,5,1,1],['cn','Es','E001',1,6,0,0],['fr','Co','E001',0,1,0,0]
+  ]);
+  assert.deepEqual(c.drain(),[]);
+});
 
 test('站点快照按字段取值，保留零，拒绝错列和访客回退',()=>{
   assert.equal(readBiography({fields:['Biography_EN','ID'],rows:[['Bio','B001']]},'en'),'Bio');

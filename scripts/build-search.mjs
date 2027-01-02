@@ -143,6 +143,7 @@ publishRedirect('/zh-hant/', routes.tw);
 fs.copyFileSync('js/language-order.mjs','_site/js/language-order.mjs');
 fs.copyFileSync('js/visitor.mjs','_site/js/visitor.mjs');
 fs.copyFileSync('js/analytics.mjs','_site/js/analytics.mjs');
+fs.copyFileSync('js/interest.mjs','_site/js/interest.mjs');
 fs.copyFileSync('js/metrics.js','_site/js/metrics.js');
 fs.copyFileSync('js/biography.mjs','_site/js/biography.mjs');
 fs.copyFileSync('js/hanja.mjs','_site/js/hanja.mjs');
@@ -162,7 +163,8 @@ for (const [lang,base] of Object.entries(routes)) {
     const title=local(e.title),slug='essays/'+e.id+'/';
     if(e.body){
       const paragraphs=local(e.body).map(p=>'<p>'+esc(p)+'</p>').join('\n');
-      const html=`<!doctype html><html lang="${tags[lang]}"><head><meta charset="utf-8">
+      const html=`<!doctype html><html lang="${tags[lang]}" data-locale="${lang}" data-article="${esc(e.id)}"><head><meta charset="utf-8">
+<script type="module" src="/js/analytics.mjs?v=interest1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html{color-scheme:light dark}@media(max-width:760px){html:is(:lang(en),:lang(fr),:lang(de)){font-size:93.75%}}body{max-width:42rem;margin:auto;padding:2rem 6%;font:1.1rem/1.85 Georgia,serif}nav,footer{font:1rem/1.8 system-ui}a{color:inherit;text-underline-offset:.25em}h1{font-weight:500;line-height:1.3;text-wrap:balance}footer{margin-top:3rem;border-top:1px solid;padding-block:1rem}</style>
 </head><body><nav><a href="${base}#essays">Dr. Hong Xu · ${esc(dict.nav_essays)}</a></nav>

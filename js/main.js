@@ -2350,6 +2350,7 @@ function boot() {
     const strip = viewer.querySelector('.work-photos');
     strip.style.height = 'min(72dvh, ' + (94 / ratio) + 'vw, ' + Math.max(...loaded.map(photo => photo.naturalHeight)) + 'px)';
     strip.replaceChildren(...loaded);
+    viewer.dataset.workId = thumb.dataset.workId || '';
     viewer.querySelector('span').textContent = img.alt || thumb.getAttribute('aria-label');
     viewer.querySelector('button').setAttribute('aria-label', STRINGS[lang].close_image);
     viewer.showModal();
@@ -2676,7 +2677,7 @@ boot();
 if (location.hostname === 'dr.h-xu.com' && navigator.doNotTrack !== '1' &&
     !navigator.globalPrivacyControl && !navigator.webdriver && !/bot|crawler|spider|preview/i.test(navigator.userAgent)) {
   const start = () => {
-    import('./analytics.mjs?v=sessions7').then(m => m.track(visitorPromise,languageTransfer)).catch(() => {});
+    import('./analytics.mjs?v=interest1').then(m => m.track(visitorPromise,languageTransfer)).catch(() => {});
   };
   const defer = () => window.requestIdleCallback ? requestIdleCallback(start,{timeout:2000}) : setTimeout(start,300);
   if (document.readyState === 'complete') defer();
