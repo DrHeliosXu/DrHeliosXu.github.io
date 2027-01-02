@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {client,record,encode,advance,actionFor} from '../js/analytics.mjs';
+import {client,record,encode,advance,actionFor,track} from '../js/analytics.mjs';
 import {readVisitorCounts} from './sheet-parser.mjs';
 
 test('拒绝回退、缺失、重复的地区，不读取日报',()=>{
@@ -41,4 +41,17 @@ test('不限成果类型，关闭弹窗不算打开',()=>{
   assert.equal(actionFor({closest:q=>q==='[data-eid]'?{dataset:{eid:'E002'}}:null}),undefined);
   assert.equal(actionFor({closest:q=>q==='[data-record-id]'?{dataset:{recordId:'A019'}}:
     q==='#publications button'?{}:null}),undefined);
+});
+
+test('未授权时不创建界面、监听器或轨迹定时器',()=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
+  try {
+    for(const answer of [null,'no']){
+      Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{getItem:()=>answer}});
+      track(Promise.resolve({country:'ZZ'}));
+    }
+  } finally {
+    if(previous)Object.defineProperty(globalThis,'sessionStorage',previous);
+    else delete globalThis.sessionStorage;
+  }
 });

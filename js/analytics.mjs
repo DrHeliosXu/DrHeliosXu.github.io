@@ -4,16 +4,6 @@ const languages = {zh:'cn',tw:'zh',ja:'jp',ko:'kr',de:'de',fr:'fr',en:'en'};
 const language = () => languages[document.documentElement.dataset.locale];
 
 const key='pb:session-v3', choice='pb:trace-choice';
-const labels={
- cn:['访问统计','允许把本次访问的时间、城市和地区、浏览器语言、设备、活跃时长与点击轨迹写入持链接者可查看的 Google 表格吗？','允许','拒绝'],
- zh:['訪問統計','允許把本次訪問的時間、城市與地區、瀏覽器語言、裝置、活躍時間和點擊軌跡寫入持連結者可查看的 Google 試算表嗎？','允許','拒絕'],
- en:['Visit analytics','Share visit time, city, region, browser language, device, active time and clicks in a Google Sheet visible to anyone with the link?','Allow','Decline'],
- de:['Besuchsstatistik','Besuchszeit, Ort, Region, Browsersprache, Gerät, aktive Zeit und Klicks in einer Google-Tabelle für alle mit Link freigeben?','Zulassen','Ablehnen'],
- fr:['Statistiques','Partager heure, ville, région, langue du navigateur, appareil, durée active et clics dans une feuille Google accessible à toute personne ayant le lien ?','Accepter','Refuser'],
- jp:['アクセス解析','訪問日時、都市・地域、ブラウザー言語、端末、利用時間、クリック履歴をリンクを知る人が閲覧できる Google スプレッドシートに記録しますか？','許可','拒否'],
- kr:['방문 통계','방문 시각, 도시와 지역, 브라우저 언어, 기기, 이용 시간과 클릭 내역을 링크가 있는 누구나 볼 수 있는 Google 시트에 기록할까요?','허용','거절']
-};
-
 export function client({userAgent:ua='',maxTouchPoints:touch=0}) {
   if (/iPad|Tablet|Silk|PlayBook/i.test(ua)||(/Macintosh/.test(ua)&&touch>1)||
     (/Android/i.test(ua)&&!/Mobile/i.test(ua))) return 'T';
@@ -80,7 +70,7 @@ export function track(visitor,transfer){
   const send=body=>fetch(endpoint,{method:'POST',body:JSON.stringify(body),mode:'no-cors',
     credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
   const uuid=()=>crypto.randomUUID().replaceAll('-','');
-  let cc='ZZ',region='',city='',ready=false;
+  let cc='ZZ',region='',city='',ready=false,s,dirty=false;
   const place=x=>typeof x==='string'&&/^(?:[\p{L}][\p{L}\p{M} .,'’()-]{0,79})?$/u.test(x)?x:'';
   visitor.then(info=>{
     if(/^[A-Z]{2}$/.test(info.country))cc=info.country;
@@ -97,8 +87,9 @@ export function track(visitor,transfer){
     }catch{}
     flush();
   });
+  // 沿用本标签页已有选择；没有授权时不安装轨迹监听器或定时器。
+  try { if(sessionStorage.getItem(choice)!=='yes')return; } catch { return; }
   const device=client(navigator);
-  let s,dirty=false;
   const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(s));}catch{}};
   function flush(){
     if(!ready||!s||!dirty)return;
@@ -183,34 +174,5 @@ export function track(visitor,transfer){
     if(e.persisted){s=null;if(sessionStorage.getItem(choice)==='yes')begin();}
   });
   addEventListener('online',flush);
-  const box=document.createElement('aside');
-  box.style.cssText='position:fixed;inset:auto 12px 12px auto;width:min(380px,calc(100vw - 24px));padding:16px;background:#fff;color:#152744;border:1px solid #becada;box-shadow:0 6px 26px #08152824;font:14px/1.6 system-ui;z-index:9999';
-  const button=(label,fn)=>{
-    const b=document.createElement('button');
-    b.type='button';b.textContent=label;b.onclick=fn;
-    b.style.cssText='color:inherit;background:transparent;border:1px solid currentColor;padding:6px 12px;margin:8px 8px 0 0;font:inherit;cursor:pointer';
-    return b;
-  };
-  function choose(ok){
-    box.hidden=true;
-    try{sessionStorage.setItem(choice,ok?'yes':'no');}catch{}
-    if(ok)begin();
-    else{
-      s=null;dirty=false;
-      try{sessionStorage.removeItem(key);}catch{}
-    }
-  }
-  function prompt(){
-    const [title,msg,yes,no]=labels[language()]||labels.en;
-    box.setAttribute('aria-label',title);
-    box.replaceChildren(msg,document.createElement('br'),button(yes,()=>choose(true)),button(no,()=>choose(false)));
-    box.hidden=false;
-  }
-  document.body.append(box);
-  document.querySelector('#contact')?.append(button((labels[language()]||labels.en)[0],prompt));
-  let answer;
-  try{answer=sessionStorage.getItem(choice);}catch{}
-  box.hidden=true;
-  if(answer==='yes')begin();
-  else if(answer!=='no')prompt();
+  begin();
 }
