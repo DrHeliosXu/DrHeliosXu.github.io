@@ -38,9 +38,16 @@ test('模拟浏览、点击、切换和后台暂停；测试不请求网络',asy
   }
   document.hidden=true;events.visibilitychange();time+=20000;intervals[1000]();
   document.hidden=false;events.visibilitychange();document.documentElement.dataset.locale='fr';
-  ctx.track(visitor,true);await visitor;events.pagehide();
+  ctx.track(visitor,{fromLocale:'en'});await visitor;
+  for(let i=0;i<2;i++) events.click({target:{closest:q=>q==='[data-record-id]'?
+    {dataset:{recordId:'A019'}}:q.startsWith('.work-row')?{}:null}});
+  events.pagehide();
+  assert.deepEqual(reports.filter(r=>r[0]==='paper').map(r=>[r[2],...r.slice(5)]),
+    [[1,'DE','en','mobile'],[2,'DE','fr','mobile']]);
+  assert.equal(reports.find(r=>r[0]==='switch')[6],'en');
+  assert.deepEqual(reports.filter(r=>r[1]==='footer').map(r=>r[6]),['en','fr']);
   for(const [k,g] of [['entry','en'],['source','linkedin'],['device','mobile'],['switch','fr'],
-    ['paper','A019'],['essay','E001'],['contact','email'],['country','DE'],['section','footer']]){
+    ['essay','E001'],['contact','email'],['country','DE']]){
     assert.equal(reports.filter(r=>r[0]===k&&r[1]===g).reduce((a,r)=>a+r[2],0),1,k);
   }
   assert.equal(reports.find(r=>r[1]==='footer')[4],1);

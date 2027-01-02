@@ -20,9 +20,11 @@ function source() {
 export function track(visitor, transfer) {
   if (!endpoint) return;
   const pending = new Map();
-  function add(k,g,n=1,t=0,a=0) {
-    const key = k+':'+g;
-    const row = pending.get(key) || [k,g,0,0,0];
+  const device=matchMedia('(max-width: 820px)').matches?'mobile':'desktop';
+  let lang=language(), cc='ZZ';
+  function add(k,g,n=1,t=0,a=0,locale=lang) {
+    const key = k+':'+g+':'+locale;
+    const row = pending.get(key) || [k,g,0,0,0,cc,locale,device];
     row[2]+=n;
     row[3]+=t;
     row[4]+=a;
@@ -31,7 +33,7 @@ export function track(visitor, transfer) {
   }
   function flush() {
     if (!pending.size) return;
-    const body = JSON.stringify({v:1,id:crypto.randomUUID().replaceAll('-',''),rows:[...pending.values()]});
+    const body = JSON.stringify({v:2,id:crypto.randomUUID().replaceAll('-',''),rows:[...pending.values()]});
     pending.clear();
     fetch(endpoint,{method:'POST',body,mode:'no-cors',credentials:'omit',
       keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
@@ -42,16 +44,17 @@ export function track(visitor, transfer) {
     unique = localStorage.getItem('pb:visit-day') !== today;
     localStorage.setItem('pb:visit-day',today);
   } catch {}
-  if (unique) visitor.then(({country})=>{
-    add('country',/^[A-Z]{2}$/.test(country) ? country : 'ZZ');
+  visitor.then(({country})=>{
+    cc=/^[A-Z]{2}$/.test(country) ? country : 'ZZ';
+    for (const row of pending.values()) row[5]=cc;
+    if (unique) add('country',cc);
     flush();
   });
-  let lang = language();
   if (!transfer) {
     add('entry',lang);
-    add('device',matchMedia('(max-width: 820px)').matches?'mobile':'desktop');
+    add('device',device);
     add('source',source());
-  } else add('switch',lang);
+  } else add('switch',lang,1,0,0,languages[transfer.fromLocale] || lang);
   add('language',lang);
 
   const sections = [...document.querySelectorAll('section.section-block,footer#contact')];
@@ -73,8 +76,8 @@ export function track(visitor, transfer) {
     }
     const next=language();
     if (lang!==next) {
+      add('switch',next);
       lang=next;
-      add('switch',lang);
       add('language',lang);
     }
     if (document.documentElement.hasAttribute('data-restoring')) return;
@@ -85,8 +88,8 @@ export function track(visitor, transfer) {
       const visible=Math.min(innerHeight,bottom)-Math.max(0,top);
       if (visible<=0 || visible<Math.min(100,height/2)) continue;
       const id=section.id==='contact'?'footer':section.id;
-      if (!seen.has(id)) {
-        seen.add(id);
+      if (!seen.has(lang+':'+id)) {
+        seen.add(lang+':'+id);
         add('section',id,1,0,Math.min(86400,Math.floor(elapsed/1000)));
       }
       if (visible>largest) {largest=visible;active=id;}
