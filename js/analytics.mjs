@@ -102,7 +102,9 @@ export function track(visitor, transfer) {
     const el=e.target;
     const paper=el.closest('[data-record-id]')?.dataset.recordId;
     if (/^A\d{3,4}$/.test(paper) && el.closest('.work-row:not(.expanded),a,.work-thumb button')) add('paper',paper);
-    const essay=el.closest('[data-eid]')?.dataset.eid || el.closest('.essay-row a')?.closest('article').dataset.essay;
+    // 弹窗也有 data-eid，但关闭和阅读正文不算再次打开。
+    const essay=el.closest('.essay-card[data-eid],.essay-row a[data-eid]')?.dataset.eid ||
+      el.closest('.essay-row a')?.closest('article').dataset.essay;
     const essayID = {'leaving-the-lab':'E001','light-and-photography':'E002','infinite-games':'E003',
       'xiangqi-strategy':'E004','lithium-hydrogen':'E005'}[essay] || essay;
     if (/^E\d{3,4}$/.test(essayID)) add('essay',essayID);

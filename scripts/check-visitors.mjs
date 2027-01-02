@@ -33,9 +33,10 @@ test('模拟浏览、点击、切换和后台暂停；测试不请求网络',asy
   time=1000;section='contact';intervals[1000]();
   for(const data of [{recordId:'A019'},{eid:'leaving-the-lab'},{protocol:'mailto:',dataset:{}}]){
     events.click({target:{closest:q=>q==='[data-record-id]'&&data.recordId?{dataset:data}:
-      q.startsWith('.work-row')&&data.recordId?{}:q==='[data-eid]'&&data.eid?{dataset:data}:
+      q.startsWith('.work-row')&&data.recordId?{}:q.startsWith('.essay-card')&&data.eid?{dataset:data}:
       q==='#contact a'&&data.protocol?data:null}});
   }
+  events.click({target:{closest:q=>q==='[data-eid]'?{dataset:{eid:'leaving-the-lab'}}:null}});
   document.hidden=true;events.visibilitychange();time+=20000;intervals[1000]();
   document.hidden=false;events.visibilitychange();document.documentElement.dataset.locale='fr';
   ctx.track(visitor,{fromLocale:'en'});await visitor;
