@@ -45,6 +45,7 @@ export function actionFor(el){
     if(el.closest('.work-thumb button'))return 'Co:'+id+':img';
     if(el.closest('.ws-link'))return 'Co:'+id+':src';
     if(el.closest('.work-row:not(.expanded)'))return 'Co:'+id;
+    return;
   }
   const essay=el.closest('.essay-card[data-eid],.essay-row a[data-eid]')?.dataset.eid||
     el.closest('.essay-row a')?.closest('article')?.dataset.essay;

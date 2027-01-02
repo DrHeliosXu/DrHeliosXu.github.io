@@ -39,4 +39,6 @@ test('不限成果类型，关闭弹窗不算打开',()=>{
     assert.equal(actionFor(target),'Co:'+id);
   }
   assert.equal(actionFor({closest:q=>q==='[data-eid]'?{dataset:{eid:'E002'}}:null}),undefined);
+  assert.equal(actionFor({closest:q=>q==='[data-record-id]'?{dataset:{recordId:'A019'}}:
+    q==='#publications button'?{}:null}),undefined);
 });
