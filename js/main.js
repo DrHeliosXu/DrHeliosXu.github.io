@@ -1228,7 +1228,7 @@ function workVenue(w) {
     indicators.push(`<span class="work-count" role="img" title="${description}" aria-label="${description}">
       <svg viewBox="0 0 16 16" aria-hidden="true">${path}</svg>${value}</span>`);
   }
-  if (w.citations != null) {
+  if (w.citations > 0) {
     indicator(w.type === 'Patent' ? dict.patent_citations : dict.citations, w.citations,
       '<path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8" d="M2 3.5h4.5V8Q6.5 11 3 12.5M6.5 8H2V3.5m7.5 0H14V8q0 3-3.5 4.5M14 8H9.5V3.5"/>');
   }
