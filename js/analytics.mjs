@@ -1,9 +1,9 @@
-// 国家累计和自愿开启的会话轨迹独立发送，不发送 IP 或搜索内容。
+// 国家累计和匿名会话独立发送，不发送 IP、城市、完整浏览器语言或搜索内容。
 const endpoint = 'https://script.google.com/macros/s/AKfycbxFEu_X1V9r6fL8eEIfUp7K5CcvEIrbJr-ZmnxZxSEnvbhUzweDWyQjQmL010NlF4-C/exec';
 const languages = {zh:'cn',tw:'zh',ja:'jp',ko:'kr',de:'de',fr:'fr',en:'en'};
 const language = () => languages[document.documentElement.dataset.locale];
 
-const key='pb:session-v3', choice='pb:trace-choice';
+const key='pb:anonymous-v4';
 export function client({userAgent:ua='',maxTouchPoints:touch=0}) {
   if (/iPad|Tablet|Silk|PlayBook/i.test(ua)||(/Macintosh/.test(ua)&&touch>1)||
     (/Android/i.test(ua)&&!/Mobile/i.test(ua))) return 'T';
@@ -70,12 +70,9 @@ export function track(visitor,transfer){
   const send=body=>fetch(endpoint,{method:'POST',body:JSON.stringify(body),mode:'no-cors',
     credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
   const uuid=()=>crypto.randomUUID().replaceAll('-','');
-  let cc='ZZ',region='',city='',ready=false,s,dirty=false;
-  const place=x=>typeof x==='string'&&/^(?:[\p{L}][\p{L}\p{M} .,'’()-]{0,79})?$/u.test(x)?x:'';
+  let cc='ZZ',ready=false,s,dirty=false;
   visitor.then(info=>{
     if(/^[A-Z]{2}$/.test(info.country))cc=info.country;
-    city=place(info.city);
-    region=place(info.province);
     ready=true;
     // 原国家累计独立上报，不随会话快照重复递增。
     const today=new Date().toISOString().slice(0,10);
@@ -87,8 +84,8 @@ export function track(visitor,transfer){
     }catch{}
     flush();
   });
-  // 沿用本标签页已有选择；没有授权时不安装轨迹监听器或定时器。
-  try { if(sessionStorage.getItem(choice)!=='yes')return; } catch { return; }
+  // 尊重已有拒绝选择，随机会话键仅保存在当前标签页。
+  try { if(sessionStorage.getItem('pb:trace-choice')==='no')return; } catch { /* 仅在内存统计 */ }
   const device=client(navigator);
   const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(s));}catch{}};
   function flush(){
@@ -99,8 +96,7 @@ export function track(visitor,transfer){
     const sid=s.sid;
     save();
     dirty=false;
-    const payload={v:3,consent:true,sid,rev,start:s.start,cc,city,region,device,
-      lang:navigator.language||'und',seconds:Math.floor(s.ms/1000),path};
+    const payload={v:4,sid,rev,start:s.start,cc,device,seconds:Math.floor(s.ms/1000),path};
     fetch(endpoint,{method:'POST',body:JSON.stringify(payload),mode:'no-cors',credentials:'omit',
       keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{if(s?.sid===sid&&s.rev===rev)dirty=true;});
   }
@@ -121,6 +117,7 @@ export function track(visitor,transfer){
     if(action||resume||s.ms!==before||s.parts.at(-1)?.lang!==lang)dirty=true;
     record(s,lang,action);
     if(action||resume)save();
+    if(resume==='new')flush();
   }
   function leave(){
     if(!s||s.hidden)return;
@@ -171,7 +168,7 @@ export function track(visitor,transfer){
   document.addEventListener('visibilitychange',()=>document.hidden?leave():tick(true));
   addEventListener('pagehide',leave);
   addEventListener('pageshow',e=>{
-    if(e.persisted){s=null;if(sessionStorage.getItem(choice)==='yes')begin();}
+    if(e.persisted){s=null;begin();}
   });
   addEventListener('online',flush);
   begin();

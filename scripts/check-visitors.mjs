@@ -53,15 +53,45 @@ test('不限成果类型，关闭弹窗不算打开',()=>{
     q==='#publications button'?{}:null}),undefined);
 });
 
-test('未授权时不创建界面、监听器或轨迹定时器',()=>{
-  const previous=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
-  try {
-    for(const answer of [null,'no']){
-      Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{getItem:()=>answer}});
-      track(Promise.resolve({country:'ZZ'}));
-    }
-  } finally {
-    if(previous)Object.defineProperty(globalThis,'sessionStorage',previous);
-    else delete globalThis.sessionStorage;
+test('匿名会话：跨语言刷新续写，超时换键，国家计数不重复',async t=>{
+  const sent=[],events={},session=new Map(),local=new Map();
+  const bind=(name,fn)=>events[name]=fn;
+  const root={dataset:{locale:'zh'}};
+  const globals={sessionStorage:session,localStorage:local,
+    document:{documentElement:root,querySelector:()=>null,querySelectorAll:()=>[],addEventListener:bind},
+    addEventListener:bind,setInterval:()=>{},fetch:async (_,o)=>sent.push(JSON.parse(o.body))};
+  for(const store of [local,session]){
+    store.getItem=k=>store.get(k);
+    store.setItem=(k,v)=>store.set(k,v);
   }
+  for(const [k,value] of Object.entries(globals)){
+    const old=Object.getOwnPropertyDescriptor(globalThis,k);
+    Object.defineProperty(globalThis,k,{configurable:true,value});
+    t.after(()=>old?Object.defineProperty(globalThis,k,old):Reflect.deleteProperty(globalThis,k));
+  }
+  let now=Date.now();
+  t.mock.method(Date,'now',()=>now);
+  const start=async()=>track(Promise.resolve({country:'DE',city:'Frankfurt',province:'Hessen'}));
+  await start();
+  assert.equal(sent[0].v,1);
+  const first=sent[1];
+  assert.equal(first.v,4);
+  assert.deepEqual(Object.keys(first).sort(),['cc','device','path','rev','seconds','sid','start','v']);
+  now+=2000;
+  root.dataset.locale='fr';
+  events.pagehide();
+  await start();
+  events.pagehide();
+  await start();
+  assert.match(sent.at(-1).path,/DE-cn-.* \| DE-fr-.*:R/);
+  assert.equal(sent.at(-1).sid,first.sid);
+  assert.ok(sent.at(-1).rev>first.rev);
+  now+=1800000;
+  events.pointerdown();
+  assert.notEqual(sent.at(-1).sid,first.sid);
+  assert.equal(sent.filter(p=>p.v===1).length,1);
+  session.set('pb:trace-choice','no');
+  const count=sent.length;
+  await start();
+  assert.equal(sent.length,count);
 });

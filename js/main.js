@@ -2676,11 +2676,7 @@ boot();
 if (location.hostname === 'dr.h-xu.com' && navigator.doNotTrack !== '1' &&
     !navigator.globalPrivacyControl && !navigator.webdriver && !/bot|crawler|spider|preview/i.test(navigator.userAgent)) {
   const start = () => {
-    try {
-      if (sessionStorage.getItem('pb:trace-choice') !== 'yes' &&
-          localStorage.getItem('pb:visit-day') === new Date().toISOString().slice(0,10)) return;
-    } catch {}
-    import('./analytics.mjs?v=sessions6').then(m => m.track(visitorPromise,languageTransfer)).catch(() => {});
+    import('./analytics.mjs?v=sessions7').then(m => m.track(visitorPromise,languageTransfer)).catch(() => {});
   };
   const defer = () => window.requestIdleCallback ? requestIdleCallback(start,{timeout:2000}) : setTimeout(start,300);
   if (document.readyState === 'complete') defer();
