@@ -2675,7 +2675,7 @@ boot();
 // 首屏加载完再启动；统计异常不影响页面和导览。
 if (location.hostname === 'dr.h-xu.com' && navigator.doNotTrack !== '1' &&
     !navigator.globalPrivacyControl && !navigator.webdriver && !/bot|crawler|spider|preview/i.test(navigator.userAgent)) {
-  const start = () => import('./analytics.mjs?v=3').then(m => m.track(visitorPromise, languageTransfer)).catch(() => {});
+  const start = () => import('./analytics.mjs?v=sessions3').then(m => m.track(visitorPromise, languageTransfer)).catch(() => {});
   const defer = () => window.requestIdleCallback ? requestIdleCallback(start,{timeout:2000}) : setTimeout(start,300);
   if (document.readyState === 'complete') defer();
   else addEventListener('load',defer,{once:true});
